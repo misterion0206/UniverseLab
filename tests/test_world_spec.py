@@ -164,3 +164,40 @@ def test_round_trip_preserves_identity_and_every_shared_step(rule, seed):
             np.testing.assert_array_equal(got, expected, strict=True, err_msg=f"step {tick}")
         assert restored.to_bytes() == saved
         assert restored.world_id == identity
+
+
+def test_spec_exposes_every_physical_field_from_the_pilot(document):
+    from dataclasses import asdict
+
+    spec = expand(document["rule"], document["seed"])
+    document["shape_yx"] = tuple(document["shape_yx"])
+    init = document["initialization"]
+    init["shift_order"] = tuple(init["shift_order"])
+    assert asdict(spec) == document
+
+
+def test_spec_nested_values_are_immutable():
+    spec = expand("B/S", 2**32 - 1)
+    with pytest.raises(AttributeError):
+        spec.initialization.on_if_below = 1
+    with pytest.raises(TypeError):
+        spec.initialization.shift_order[0] = "left 12"
+    with pytest.raises(TypeError):
+        spec.shape_yx[0] = 1
+    assert spec.to_world() == engine.World("B/S", 2**32 - 1)
+
+
+@pytest.mark.parametrize("rule", [None, 3, ["B3/S23"]])
+def test_spec_rejects_non_text_rules(rule):
+    with pytest.raises(ValueError, match="rule"):
+        expand(rule, 1)
+
+
+@pytest.mark.parametrize(("name", "value"), [("VERSION", "2"), ("H", 73), ("W", 129)])
+def test_spec_refuses_incompatible_runtime(monkeypatch, name, value):
+    spec = expand("B3/S23", 1)
+    monkeypatch.setattr(engine, name, value)
+    assert spec.engine == "1"
+    assert spec.shape_yx == (72, 128)
+    with pytest.raises(ValueError, match="engine"):
+        spec.to_world()

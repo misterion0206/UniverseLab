@@ -33,3 +33,11 @@
 - 教訓：用 python -m pytest -q tests/test_world_spec.py -x 可重現 test_expansion_is_read_only_and_resolves_original_world 的首個失敗。錯在尚無新入口，各項行為斷言仍待實作後驗證。讀取 v1 必須保留 B/S 空出生集合，不能套用探索器的抽樣限制。
 - 下一步：UL-002 在同一分支建立 lab.world_spec.WorldSpec.from_legacy 與 to_world。依先導規格展開不可變的 v1 2D 法則，拒絕非法種子、非規範或非 2D 規則及未知引擎。保持資料庫、排程、畫面、原引擎與先導資料不變。
 - 驗收：python -m pytest -q tests/test_world_spec.py -k "pilot_example or expansion or legacy or canonical_v1" 的 15 例應通過，原 25 例仍通過。全套其餘失敗只可來自 UL-003 尚缺的 to_bytes、from_bytes 或 world_id。UL-004 才驗收 640 條新路徑與共同前綴。
+
+## 2026-12-30 | M1 | UL-002 · 不可變的 v1 2D 世界規格
+
+- 完成：G11 的 WorldSpec.from_legacy 展開固定的 v1 物理欄位，to_world 可還原舊版 2D 輸入。凍結尺寸與亂數移位次序，排除觀測期限。沿用舊引擎驗證種子及規則，另拒絕非 2D 模型、未知版本及不相容的執行環境。未修改引擎、資料庫、排程、畫面或先導資料。
+- 證據：[規格](../lab/world_spec.py) · [測試](../tests/test_world_spec.py) · [凍結參照](../reference/pilot-v1.json)。Windows 執行 UL-001 所列 15 例與新增 8 例均通過。640 組 rule、seed 透過 from_legacy 再 to_world 皆相同。python -m lab.verify 在舊路徑逐欄通過 640 條及 1,280 個摘要。python -m pytest -q 共 69 例，48 通過（含原 25 例），21 預期失敗，無跳過或其他錯誤。
+- 教訓：不可變物件內部也要避免可寫的列表。640 組舊參數還原成功仍未證明序列化後可重演。逐案核對失敗均為尚缺 from_bytes（16）、to_bytes（4）或 world_id（1）。分支繼續隔離，尚不合併。
+- 下一步：UL-003 在 feature/m1a-world-spec 實作規範化 UTF-8 JSON 位元組、嚴格讀回與世界身分。用既有測試固定排序、欄位與版本，不讓觀測設定進入規格。
+- 驗收：python -m pytest -q tests/test_world_spec.py 需 44 例全綠。不同 JSON 鍵序仍同身分，規則或種子變化要能區分，錯誤版本、缺欄與不支援的物理變化必須拒絕，共同前綴逐格相同。重跑完整測試、lab.verify 與交接檢查，UL-004 再核對全部 640 條的新讀取路徑。
