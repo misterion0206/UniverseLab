@@ -201,3 +201,60 @@ def test_spec_refuses_incompatible_runtime(monkeypatch, name, value):
     assert spec.shape_yx == (72, 128)
     with pytest.raises(ValueError, match="engine"):
         spec.to_world()
+
+
+def test_v1_world_id_matches_frozen_pilot_example(document):
+    # Independent of WorldSpec.to_bytes() and Python's process-local hash().
+    expected = "fe1d7edfac355eb39e6932067ff9ed2f5ad957bec1b78993a5af620bcd931c9b"
+    spec = decode(json.dumps(document, indent=4).encode("utf-8"))
+    assert spec.world_id == expected == sha256(spec.to_bytes()).hexdigest()
+
+
+@pytest.mark.parametrize(("key", "value"), [
+    ("schema", True), ("family_version", 1.0), ("shape_yx", [72.0, 128]),
+    ("step_ticks", True), ("seed", 1.0), ("engine", 1),
+])
+def test_reader_distinguishes_json_types(document, key, value):
+    document[key] = value
+    with pytest.raises(ValueError):
+        decode(json.dumps(document).encode("utf-8"))
+
+
+@pytest.mark.parametrize("key", ["rule", "seed", "engine", "schema", "family_version"])
+def test_reader_never_fills_in_missing_identity_fields(document, key):
+    del document[key]
+    with pytest.raises(ValueError, match=key):
+        decode(json.dumps(document).encode("utf-8"))
+
+
+@pytest.mark.parametrize("key", ["last_step", "sample_interval", "playback_speed"])
+def test_observation_settings_do_not_belong_in_world_bytes(document, key):
+    document[key] = 256
+    with pytest.raises(ValueError, match=key):
+        decode(json.dumps(document).encode("utf-8"))
+
+
+def test_reader_rejects_unknown_nested_fields(document):
+    document["initialization"]["offset"] = 1
+    with pytest.raises(ValueError, match="offset"):
+        decode(json.dumps(document).encode("utf-8"))
+
+
+@pytest.mark.parametrize("key", ["seed", "generator"])
+def test_reader_rejects_duplicate_keys_at_any_depth(document, key):
+    # A last-key-wins parser would silently accept the original document.
+    name = json.dumps(key) + ":"
+    payload = json.dumps(document).replace(name, name + "null," + name, 1)
+    with pytest.raises(ValueError, match=key):
+        decode(payload.encode("utf-8"))
+
+
+@pytest.mark.parametrize("payload", [b"[]", b"null", b"{", b"\xff"])
+def test_reader_rejects_non_documents(payload):
+    with pytest.raises(ValueError):
+        decode(payload)
+
+
+def test_reader_requires_utf8_even_when_json_can_detect_other_encodings(document):
+    with pytest.raises(ValueError):
+        decode(json.dumps(document).encode("utf-16"))

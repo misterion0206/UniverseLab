@@ -41,3 +41,11 @@
 - 教訓：不可變物件內部也要避免可寫的列表。640 組舊參數還原成功仍未證明序列化後可重演。逐案核對失敗均為尚缺 from_bytes（16）、to_bytes（4）或 world_id（1）。分支繼續隔離，尚不合併。
 - 下一步：UL-003 在 feature/m1a-world-spec 實作規範化 UTF-8 JSON 位元組、嚴格讀回與世界身分。用既有測試固定排序、欄位與版本，不讓觀測設定進入規格。
 - 驗收：python -m pytest -q tests/test_world_spec.py 需 44 例全綠。不同 JSON 鍵序仍同身分，規則或種子變化要能區分，錯誤版本、缺欄與不支援的物理變化必須拒絕，共同前綴逐格相同。重跑完整測試、lab.verify 與交接檢查，UL-004 再核對全部 640 條的新讀取路徑。
+
+## 2026-12-30 | M1 | UL-003 · v1 序列化與世界身分
+
+- 完成：G11 的 WorldSpec.to_bytes、from_bytes 及 world_id。嚴格驗證 UTF-8 JSON、版本、完整欄位與型別。保留舊 44 項規格測試，新增 23 項，含固定識別碼、重複鍵、非整數、缺欄、額外觀測設定與錯誤編碼。引擎與先導資料未變。
+- 證據：[程式](../lab/world_spec.py) · [規格測試](../tests/test_world_spec.py) · [格式與識別碼](ARCHITECTURE.md)。Windows 執行 python -m pytest -q tests/test_world_spec.py 通過 67 項，完整 python -m pytest -q 通過 92 項，python -m lab.verify 舊路徑逐欄通過 640 條與 1,280 個摘要。Python 3.11.15 和 3.12.16 各將 640 份規格反轉頂層鍵序並縮排後讀回，規格與規範化位元組均相同，各有 640 個不同 ID，排序後無分隔串接的 SHA-256 皆為 dc9c4fef9ab07b38fc3862ce83cd018859138714c3e82bd0fd7ed130164e99ec。
+- 教訓：JSON 的布林、浮點與整數須分開核對。規格全部讀回與少數共同前綴測試通過，仍需驗證完整新重演路徑。
+- 下一步：只做 UL-004。在 feature/m1a-world-spec 對 640 條先導案例逐一經 from_legacy、to_bytes、from_bytes、to_world 後重演，保留舊驗證器與原 CSV 為對照。
+- 驗收：新路徑 640 筆逐欄零差異，1,280 個摘要及不同窗口共同前綴一致。記錄實際路徑、指令與差異，重跑完整測試、lab.verify 和交接檢查。未通過前不合併 M1a。
