@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP-001",
+  "engine": "1",
+  "input": "universe_observations.csv",
+  "sha256": "521a038accdf134031d0e5fabfc2298e12d3766cda615a54edd1d480041003a9",
+  "rows": 640,
+  "distinct_rules": 68,
+  "world": {
+    "family": "binary-outer-totalistic-2d",
+    "rule_column": "rule",
+    "seed_column": "seed",
+    "shape_yx": [72, 128],
+    "dtype": "uint8",
+    "boundary": "periodic",
+    "neighborhood": "Moore radius 1, center excluded",
+    "update": "synchronous",
+    "initialization": {
+      "generator": "xorshift32",
+      "shift_order": ["left 13", "right 17", "left 5"],
+      "order": "row-major, advance before comparison",
+      "on_if_below": 1202590843
+    }
+  },
+  "observation": {
+    "last_step": 256,
+    "digest_steps": [64, 256],
+    "activity_transition_windows_inclusive": [[49, 64], [241, 256]],
+    "early_low_if_below": 0.05,
+    "initial_period_search_max_lag": 16
+  }
+}

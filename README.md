@@ -5,6 +5,11 @@
 
 [繁體中文](docs/README.zh-Hant.md) · [Pilot study](docs/RESEARCH.md) · [Contributing](CONTRIBUTING.md)
 
+**Research direction** · [Long-term plan (繁中)](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Current handoff](docs/PROGRESS.md)
+
+Run `python tools/resume.py` to see the latest evidence, current milestone, next test
+and changes since the handoff. On Windows you can also open **Resume.cmd**.
+
 An offline, observer-only laboratory for studying patterns that emerge from simple
 mathematical rules. A world's laws are frozen at creation. You can replay its history,
 compare states and inspect its geometry without intervening in the simulation.
