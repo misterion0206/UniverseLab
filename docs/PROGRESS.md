@@ -25,3 +25,11 @@
 - 教訓：能離線執行與模型完全自研需要分開驗收。舊基準通過不保證新讀取路徑正確。規劃分數無法替代功能測試。M1a、EXP-002、無人部署、模型移交與長測均未完成。
 - 下一步：只做 M1a，先寫舊版 2D 規格來回、共同前綴及未知版本失敗測試，再實作唯讀 v1 解析器。保持資料庫、排程、畫面與物理法則不變。
 - 驗收：新讀取路徑逐欄重演 640 條並比對 1,280 個摘要，改期限不改身分和共同前綴，未知版本拒絕。執行 python -m lab.verify、python -m pytest -q、python tools/resume.py --check，保留新路徑的獨立證據。
+
+## 2026-12-30 | M1 | UL-001 · v1 2D 規格先行測試
+
+- 完成：以 91c38f1 為基準，在 feature/m1a-world-spec 加入 G11 的 36 個測試案例。只新增測試及本次交接。這是 M1a 預期失敗的中間提交，UL-001 至 UL-004 共用此分支，未全綠前不合併。
+- 證據：[規格測試](../tests/test_world_spec.py) · [先導規格](../reference/pilot-v1.json) · [M1a 工作單](ARCHITECTURE.md)。Windows Python 3.11.15 基準 python -m pytest -q 為 25 通過，python -m lab.verify 逐欄通過 640 條與 1,280 個摘要。新增後全套 61 例，26 通過（含 pilot 第 64 步對照），35 預期失敗。逐案核對均為 ModuleNotFoundError: No module named 'lab.world_spec'，沒有其他失敗、收集錯誤或跳過。
+- 教訓：用 python -m pytest -q tests/test_world_spec.py -x 可重現 test_expansion_is_read_only_and_resolves_original_world 的首個失敗。錯在尚無新入口，各項行為斷言仍待實作後驗證。讀取 v1 必須保留 B/S 空出生集合，不能套用探索器的抽樣限制。
+- 下一步：UL-002 在同一分支建立 lab.world_spec.WorldSpec.from_legacy 與 to_world。依先導規格展開不可變的 v1 2D 法則，拒絕非法種子、非規範或非 2D 規則及未知引擎。保持資料庫、排程、畫面、原引擎與先導資料不變。
+- 驗收：python -m pytest -q tests/test_world_spec.py -k "pilot_example or expansion or legacy or canonical_v1" 的 15 例應通過，原 25 例仍通過。全套其餘失敗只可來自 UL-003 尚缺的 to_bytes、from_bytes 或 world_id。UL-004 才驗收 640 條新路徑與共同前綴。
