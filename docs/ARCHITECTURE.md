@@ -143,3 +143,13 @@ M1a 不改資料庫、前端、排程、物理規則或開始長窗口批次。�
 - 版本為整數 schema 1、整數 family_version 1、字串 engine "1"。seed 為 1 到 4,294,967,295 的整數。布林與浮點不能代替整數。rule 採舊版規範 B/S，B 僅允許 1–8，S 僅允許 0–8，各自升序且不重複，兩邊皆可空。
 - family、shape_yx、dtype、boundary、neighborhood、update 與完整 initialization 取 [先導檔](../reference/pilot-v1.json) 的 world 定義。以實際 rule 與 seed 取代兩個來源欄名，另固定 step_ticks 為整數 1、encoding 為字串 row-major-uint8。觀測窗口、抽樣、播放設定及執行紀錄另存。
 - world_id 為規範化位元組的 SHA-256 小寫十六進位字串。以 B3/S23、種子 1 為例，固定值為 `fe1d7edfac355eb39e6932067ff9ed2f5ad957bec1b78993a5af620bcd931c9b`。此值供索引及跨程序比對，保留完整規格做精確核對。若日後索引命中而規格位元組不同，停止該筆關聯並記錄差異。任何改變正規化輸出的設計都須另訂版本並保留舊讀法。
+
+### M1a 驗收重跑（UL-004）
+
+在專案根目錄啟用專案的 Python 環境後執行 `python -m pytest -q -s tests/test_world_spec_replay.py`。這項[全表測試](../tests/test_world_spec_replay.py)也會隨完整 pytest 套件執行。
+
+1. 先核對先導 CSV 的指紋、640 筆與 68 種規則。對每筆執行 `WorldSpec.from_legacy` 和 `to_bytes`，用世界 ID 命名暫存檔，從磁碟重新讀取並經 `from_bytes`、`to_world` 還原。核對 ID、規範化位元組及舊版輸入。
+2. 只用讀回後的世界重演至第 256 步，重算全部 13 欄。第 49–64、241–256 步的活動量、固定門檻、終點開啟格、16 步內週期、第 64 和 256 步摘要及有條件的追加檢查，都沿用 EXP-001 的定義。空白仍表示當時未填，不能換成零或事後結果。
+3. 從原始 rule、seed 另跑到第 257 步。第 0 至 256 步逐格比較形狀、型別與內容，核對多出的第 257 步確實存在。任一差異都使測試失敗，先保留規則、種子及失敗位置再排查，不更新原始 CSV。
+
+通過範圍限於此面板和 v1 2D。兩條路徑共用現有引擎，這項測試驗證的是新規格讀回與相容性。保留 `python -m lab.verify` 作舊路徑對照。舊資料庫及中斷快照的遷移另由 M1b 驗收。
