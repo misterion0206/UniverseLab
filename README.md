@@ -7,6 +7,14 @@
 
 **Research direction** · [Long-term plan (繁中)](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Current handoff](docs/PROGRESS.md)
 
+[Planning checklist](docs/COVERAGE.md) · [AI scientist](docs/SCIENTIST.md) · [Training from scratch](docs/FROM_SCRATCH.md) · [Operations](docs/OPERATIONS.md)
+
+Two long-term questions guide this project. What can emerge in worlds with minimal
+laws and no outside intervention? Can an independently trained AI scientist,
+including a general-purpose language model designed and trained from scratch,
+learn to investigate those worlds? These are research goals. Autonomous code
+deployment, publication and paid services are not active in this prototype.
+
 Run `python tools/resume.py` to see the latest evidence, current milestone, next test
 and changes since the handoff. On Windows you can also open **Resume.cmd**.
 

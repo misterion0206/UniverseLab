@@ -22,3 +22,7 @@ including failed attempts. Copy the last heading format and its five labels for
 completed work, evidence, lessons, one next action and its acceptance criteria.
 Run `python tools/resume.py --check` to validate the structure and local links.
 The check cannot judge scientific merit. A concise correction with evidence is welcome.
+
+## Research plan changes
+
+Trace affected requirements in the [planning checklist](docs/COVERAGE.md). State which evidence would disprove a new claim, how to roll back a failed change, and what remains untested. Keep operational evidence separate from design targets. Use the [publication and privacy checklist](docs/OPERATIONS.md) before sharing results.

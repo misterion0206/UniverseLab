@@ -41,7 +41,9 @@ argument may fail. The observations establish neither a general pruning rule nor
 of life or consciousness. A finite deterministic binary grid must eventually revisit a
 state. How the recurrence time scales with grid size is a separate question.
 
-## Next test
+## Proposed search comparison (scheduled for M4)
+
+This original follow-up is retained for provenance. [EXP-002](experiments/002.md) tests the observation horizon first. See the [current sequence](PLAN.md) and [handoff](PROGRESS.md).
 
 Freeze a fresh panel of rules and seeds. Under matched compute budgets compare
 uniform search, activity-based selection, and multi-scale selection with a random audit
