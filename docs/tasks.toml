@@ -1,0 +1,1287 @@
+# 正式工作的唯一追蹤來源。人工修改本檔，再執行 python tools/tasks.py --check。
+#
+# status  planned 未開始，active 進行中，blocked 受阻且 next 寫明原因，done 已驗收且有提交。
+# origin  對應的原始規劃。程式庫編號自 UL-029 起與原始提案不同，不能用編號推論完成。
+# gate    階段驗收項。該項完成前，階段不算完成。
+# UL-001 至 UL-030 的問題、測試、結果與教訓保存在 docs/PROGRESS.md 同編號的各節。
+# 原始提案 83 項的逐項去向在 docs/origin-tasks.toml，閱讀版是 docs/TRACEABILITY.md。
+# UL-074 至 UL-084 是對照後補回的項目，編號順序不代表執行順序，請看 depends。
+
+[[task]]
+id = "UL-001"
+title = "v1 2D 規格先行測試"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = []
+status = "done"
+commit = ["a334fa4"]
+
+[[task]]
+id = "UL-002"
+title = "不可變的 v1 2D 世界規格"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-001"]
+status = "done"
+commit = ["ae56d48"]
+
+[[task]]
+id = "UL-003"
+title = "v1 序列化與世界身分"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-002"]
+status = "done"
+commit = ["e523b27"]
+
+[[task]]
+id = "UL-004"
+title = "M1a 全表重演"
+stage = "M1"
+track = "A"
+origin = "與原案同編號。G11"
+depends = ["UL-003"]
+status = "done"
+commit = ["9dc21e5"]
+
+[[task]]
+id = "UL-005"
+title = "舊庫樣本與還原演練"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-004"]
+status = "done"
+commit = ["fd438fd"]
+
+[[task]]
+id = "UL-006"
+title = "舊庫唯讀索引"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-005"]
+status = "done"
+commit = ["979aca6"]
+
+[[task]]
+id = "UL-007"
+title = "觀察與主張分層"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-004"]
+status = "done"
+commit = ["d2c8298"]
+
+[[task]]
+id = "UL-008"
+title = "L0 樣本來源登錄"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-004"]
+status = "done"
+commit = ["81c75f1"]
+
+[[task]]
+id = "UL-009"
+title = "M1b 交接檢查"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-008"]
+status = "done"
+commit = ["9dc2b22"]
+
+[[task]]
+id = "UL-010"
+title = "分離觀測計畫與執行紀錄"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-004"]
+status = "done"
+commit = ["18b0ee2"]
+
+[[task]]
+id = "UL-011"
+title = "短窗口與尾段"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-010"]
+status = "done"
+commit = ["d49ac0c"]
+
+[[task]]
+id = "UL-012"
+title = "分開兩種活動率"
+stage = "M1"
+track = "A"
+origin = "與原案同編號。G12"
+depends = ["UL-011"]
+status = "done"
+commit = ["90d257f"]
+
+[[task]]
+id = "UL-013"
+title = "候選與選擇紀錄"
+stage = "M1"
+track = "A"
+origin = "與原案同編號。G04"
+depends = ["UL-010"]
+status = "done"
+commit = ["df93bbd"]
+
+[[task]]
+id = "UL-014"
+title = "M1c 不干預邊界"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-013"]
+status = "done"
+commit = ["cd86cd4"]
+
+[[task]]
+id = "UL-015"
+title = "快照提交與回退"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-014"]
+status = "done"
+commit = ["722ffb9"]
+
+[[task]]
+id = "UL-016"
+title = "單寫者與有限重試"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-015"]
+status = "done"
+commit = ["269822e"]
+
+[[task]]
+id = "UL-017"
+title = "容量與可重建性"
+stage = "M1"
+track = "A"
+origin = "與原案同編號。G23"
+depends = ["UL-016"]
+status = "done"
+commit = ["76908a3"]
+
+[[task]]
+id = "UL-018"
+title = "有限記憶體循環檢查"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-011"]
+status = "done"
+commit = ["14d0158"]
+
+[[task]]
+id = "UL-019"
+title = "唯讀區間與歷史索引"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-017"]
+status = "done"
+commit = ["06e85fc"]
+
+[[task]]
+id = "UL-020"
+title = "M1 隔離整合驗收"
+stage = "M1"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-006", "UL-007", "UL-009", "UL-012", "UL-018", "UL-019"]
+status = "done"
+commit = ["7f50a8e"]
+gate = true
+
+[[task]]
+id = "UL-021"
+title = "EXP-002 校準"
+stage = "M2"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-020"]
+status = "done"
+commit = ["36f232b"]
+
+[[task]]
+id = "UL-022"
+title = "EXP-002 可重跑抽樣"
+stage = "M2"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-021"]
+status = "done"
+commit = ["6bafea3"]
+
+[[task]]
+id = "UL-023"
+title = "EXP-002 預先登記"
+stage = "M2"
+track = "A"
+origin = "與原案同編號。G09、G10"
+depends = ["UL-022"]
+status = "done"
+commit = ["9154270"]
+
+[[task]]
+id = "UL-024"
+title = "EXP-002 正式觀測"
+stage = "M2"
+track = "A"
+origin = "與原案同編號。G13"
+depends = ["UL-023"]
+status = "done"
+commit = ["633f8f4"]
+
+[[task]]
+id = "UL-025"
+title = "EXP-002 獨立查證"
+stage = "M2"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-024"]
+status = "done"
+commit = ["2cb5414"]
+
+[[task]]
+id = "UL-026"
+title = "EXP-002 漏失比例"
+stage = "M2"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-025"]
+status = "done"
+commit = ["735bd13"]
+
+[[task]]
+id = "UL-027"
+title = "EXP-002 正式報告"
+stage = "M2"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-026"]
+status = "done"
+commit = ["7836fb9"]
+
+[[task]]
+id = "UL-028"
+title = "M2 整體驗收"
+stage = "M2"
+track = "A"
+origin = "與原案同編號"
+depends = ["UL-027"]
+status = "done"
+commit = ["649f4f0"]
+gate = true
+
+[[task]]
+id = "UL-029"
+title = "初始密度單因子設計"
+stage = "M3"
+track = "A"
+origin = "原案 UL-029 的設計部分"
+depends = ["UL-028"]
+status = "done"
+commit = ["54815e5"]
+
+[[task]]
+id = "UL-030"
+title = "EXP-003 批次執行器與設計凍結"
+stage = "M3"
+track = "A"
+origin = "原案 UL-029 的執行工具部分。與原案 UL-030（共用引擎界面）不是同一件事"
+depends = ["UL-029"]
+status = "done"
+commit = ["9c0a21e"]
+
+[[task]]
+id = "UL-031"
+title = "EXP-003 正式觀測、查證與報告"
+stage = "M3"
+track = "A"
+origin = "原案 UL-029 的正式比較部分。與原案 UL-031（3D）不是同一件事"
+depends = ["UL-030"]
+status = "done"
+question = "較低的初始密度是否提高 1024 步內的精確重複檢出數？"
+deliver = "公開表、分析、負對照、報告"
+accept = "768 例各計一次，逐幀與預選逐格全部相符，缺失與成本齊全，經另一代理覆核"
+falsify = "平均差不大於 0，或移除任一規則或種子後總和不再大於 0，即不支持預測"
+budget = "1200 CPU 秒、2 小時、256 MiB、128 MiB"
+tests = "tests/test_exp003_analysis.py、tests/test_exp003_controls.py、tests/test_exp003_recheck.py。第三份實作重算 787200 幀，零差異"
+result = "依凍結判準支持，但差異只來自 32 條規則中的 2 條。見 docs/experiments/003-results.md"
+next = "後續問題另立研究，不改本實驗判準"
+commit = ["99dba53", "bb6e4a9"]
+
+[[task]]
+id = "UL-032"
+title = "唯一任務追蹤表與新舊編號對照"
+stage = "M3"
+track = "A"
+origin = "任務書第三節。G28"
+depends = ["UL-030"]
+status = "active"
+question = "不讀聊天紀錄，能否知道每項需求在哪裡、做到哪裡？"
+deliver = "docs/tasks.toml、docs/origin-tasks.toml、docs/TRACEABILITY.md、tools/tasks.py、tools/origin.py"
+accept = "欄位與相依完整、無循環、已完成者有提交且見於交接、各階段分開計數。原始 83 項逐字保留且各有去向，缺少的明確標示並補成任務"
+falsify = "刪掉一項、改寫原文、改錯相依或把未提交者標完成時，檢查仍然通過"
+budget = "純文件，無運算批次"
+tests = ""
+result = ""
+next = "提交後改為完成"
+commit = []
+
+[[task]]
+id = "UL-033"
+title = "共用法則介面與 3D 離散世界接通"
+stage = "M3"
+track = "A"
+origin = "原案 UL-030 與 UL-031 的工程部分。任務書 M3-A、M3-B"
+depends = ["UL-032"]
+status = "active"
+question = "兩種形狀能否走同一條排程、快照與回放路徑，而不修改對方的法則？"
+deliver = "lab/worlds.py、lab/volume.py、reference/volume_reference.py"
+accept = "2D、密度、3D 由同一路徑完成排程、壞檔回退、續跑、區段回放，逐格等於獨立參照"
+falsify = "獨立參照在任一步不同，或舊版 2D 識別碼、快照摘要改變"
+budget = "測試一分鐘內，單程序"
+tests = ""
+result = ""
+next = "跑完整回歸與 CI 後驗收"
+commit = []
+
+[[task]]
+id = "UL-034"
+title = "共用批次執行器與資源計量"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-A Resource accounting。G14、G22、G24"
+depends = ["UL-031", "UL-033"]
+status = "planned"
+question = "同一套預算、讓步、續跑與查證能否服務所有世界族？"
+deliver = "lab/batch.py"
+accept = "用 EXP-003 校準案例得到與凍結執行器相同的紀錄。3D 案例可中止續跑且各計一次"
+falsify = "中斷後重複計數、漏記成本，或寫入未查證結果"
+budget = "測試一分鐘內"
+tests = ""
+result = ""
+next = "以凍結的 exp003_batch 為對照抽出共用部分"
+commit = []
+
+[[task]]
+id = "UL-035"
+title = "EXP-004 三維尺寸單因子設計與凍結"
+stage = "M3"
+track = "A"
+origin = "原案 UL-031 的研究部分。任務書 M3-B、G16"
+depends = ["UL-034"]
+status = "planned"
+question = "在相同規則與密度下，環面邊長是否改變精確重複的檢出？"
+deliver = "校準、面板、凍結設計"
+accept = "規則母體、抽樣、主要判準、反例、預算與查證方法在觀測前提交，校準案例不入正式面板"
+falsify = "凍結後任何一個指紋改變，或正式案例在凍結前被執行"
+budget = "先以校準決定，不超過 1200 CPU 秒"
+tests = ""
+result = ""
+next = "先量測不同邊長的每步成本"
+commit = []
+
+[[task]]
+id = "UL-036"
+title = "EXP-004 正式觀測、查證與報告"
+stage = "M3"
+track = "A"
+origin = "原案 UL-031 的研究部分"
+depends = ["UL-035"]
+status = "planned"
+question = "同 UL-035"
+deliver = "公開表、分析、報告"
+accept = "與 UL-031 相同的完整度與獨立覆核"
+falsify = "依 UL-035 凍結的判準"
+budget = "依 UL-035 凍結"
+tests = ""
+result = ""
+next = "等待 UL-035"
+commit = []
+
+[[task]]
+id = "UL-037"
+title = "連續場法則、原始狀態與誤差量測"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-C。G16、G17"
+depends = ["UL-034"]
+status = "planned"
+question = "數值結果有多少來自法則，多少來自步長與精度？"
+deliver = "連續場規格、浮點原值編碼、收斂報告"
+accept = "步長減半的誤差隨步長下降且階數與積分法一致。float32 與 float64 的分歧時間有紀錄。容差在正式試驗前凍結"
+falsify = "誤差不隨步長下降，或用量化畫面也能宣稱精確循環"
+budget = "校準 300 CPU 秒內"
+tests = ""
+result = ""
+next = "定義步長、積分法與狀態編碼"
+commit = []
+
+[[task]]
+id = "UL-038"
+title = "EXP-005 連續場正式研究"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-C"
+depends = ["UL-037"]
+status = "planned"
+question = "現象在步長減半後是否仍在？"
+deliver = "凍結設計、公開表、報告"
+accept = "只用容差或統計重現等級陳述，獨立實作相符"
+falsify = "步長減半後結論反轉"
+budget = "由 UL-037 校準後凍結"
+tests = ""
+result = ""
+next = "等待 UL-037"
+commit = []
+
+[[task]]
+id = "UL-039"
+title = "圖結構規格、節點置換與狀態恢復"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-D。G16"
+depends = ["UL-034"]
+status = "planned"
+question = "結果是否只取決於連接關係，而非編號或畫面位置？"
+deliver = "圖規格、拓樸生成器、獨立參照"
+accept = "節點置換後映回逐點相同，布局座標不在規格與轉移輸入內，中斷恢復相同"
+falsify = "改變編號或布局會改變映回後的狀態"
+budget = "測試一分鐘內"
+tests = ""
+result = ""
+next = "定義拓樸生成與隱藏狀態的保存"
+commit = []
+
+[[task]]
+id = "UL-040"
+title = "EXP-006 圖結構正式研究"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-D"
+depends = ["UL-039"]
+status = "planned"
+question = "在相同節點數與邊數下，連接方式是否改變重複行為？"
+deliver = "凍結設計、公開表、報告"
+accept = "保留度分布的重接對照，獨立實作相符"
+falsify = "差異在重接對照中同樣出現"
+budget = "由 UL-039 校準後凍結"
+tests = ""
+result = ""
+next = "等待 UL-039"
+commit = []
+
+[[task]]
+id = "UL-041"
+title = "觀測站接上四類世界與新版歷史"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-E。G18、G19、G20"
+depends = ["UL-033"]
+status = "planned"
+question = "觀看能否不改變任何世界？"
+deliver = "唯讀 API、即時跟隨、暫停、回到最新、時間軸、3D 切片"
+accept = "觀看前後帳本逐位元相同，四類皆可回放，瀏覽器測試通過。第 16、46 步範例可重現，不使用固定步數，原版與後算報告並列，斷線時不顯示假即時"
+falsify = "任一讀取操作改變帳本或狀態摘要"
+budget = "前端測試，單程序"
+tests = ""
+result = ""
+next = "由 archive_reader 提供四類的區段讀取"
+commit = []
+
+[[task]]
+id = "UL-042"
+title = "觀測站的研究脈絡頁"
+stage = "M3"
+track = "A"
+origin = "任務書 M3-E。G21"
+depends = ["UL-041"]
+status = "planned"
+question = "讀者能否從結論追到原始證據？"
+deliver = "假設、結論、參數、初態、比較、異常、資源與證據來源"
+accept = "每個數字可連回公開表或帳本，繁中五問齊全，鍵盤與窄螢幕可用"
+falsify = "有任何數字找不到來源"
+budget = "前端測試，單程序"
+tests = ""
+result = ""
+next = "等待 UL-041"
+commit = []
+
+[[task]]
+id = "UL-043"
+title = "M3 整體驗收"
+stage = "M3"
+track = "A"
+origin = "PLAN M3 四類完成"
+depends = ["UL-031", "UL-036", "UL-038", "UL-040", "UL-042", "UL-074", "UL-075"]
+status = "planned"
+question = "四類是否各自通過正式研究流程？"
+deliver = "docs/M3-ACCEPTANCE.md"
+accept = "四類皆有凍結設計、正式結果、獨立覆核與負對照"
+falsify = "任一類只有展示、沒有正式流程"
+budget = "重跑關鍵測試"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+gate = true
+
+[[task]]
+id = "UL-044"
+title = "量測工具的對照組與可靠度"
+stage = "M4"
+track = "A"
+origin = "任務書第七節。METHODS M4、G15"
+depends = ["UL-034"]
+status = "planned"
+question = "複雜度、熵、可壓縮性、可預測性與新穎度在已知案例上是否量得對？"
+deliver = "描述器、對照產生器、校準報告"
+accept = "能分開全靜止、短長週期、平移、等密度打亂與隨機雜訊，並記錄每個描述器的失效案例"
+falsify = "描述器把等密度打亂排得和有結構者一樣高，或把平移當成新類別"
+budget = "校準 600 CPU 秒內"
+tests = ""
+result = ""
+next = "定義對照組與判準"
+commit = []
+
+[[task]]
+id = "UL-045"
+title = "持久結構、資訊傳遞與局部交互作用量測"
+stage = "M4"
+track = "A"
+origin = "任務書第七節"
+depends = ["UL-044"]
+status = "planned"
+question = "局部結構與資訊傳遞能否和共同輸入區分？"
+deliver = "追蹤器、傳遞熵類量測、替代資料檢定"
+accept = "在已知滑翔體與獨立雜訊上方向正確，替代資料給出接近零的結果"
+falsify = "打亂時間後指標不下降"
+budget = "校準 600 CPU 秒內"
+tests = ""
+result = ""
+next = "等待 UL-044"
+commit = []
+
+[[task]]
+id = "UL-046"
+title = "凍結持出面板與盲測隔離"
+stage = "M4"
+track = "A"
+origin = "G05、G32"
+depends = ["UL-044"]
+status = "planned"
+question = "評估樣本是否從未用於選擇？"
+deliver = "分割清單、存取紀錄"
+accept = "依規則整組分割，選擇器無法讀到持出答案。各族抽查下限、抽取機率與面板退役規則一併凍結，已曝光面板不再作盲測"
+falsify = "同一規則或種子同時出現在兩側"
+budget = "文件與測試"
+tests = ""
+result = ""
+next = "等待 UL-044"
+commit = []
+
+[[task]]
+id = "UL-047"
+title = "EXP-007 同成本搜尋比較"
+stage = "M4"
+track = "A"
+origin = "METHODS M4。G04、G14"
+depends = ["UL-045", "UL-046"]
+status = "planned"
+question = "多尺度搜尋是否勝過隨機與活動率？"
+deliver = "凍結設計、同一帳本、報告"
+accept = "三組同池同預算，計入所有成本，依規則與種子做敏感度。CPU、GPU 與讓步時間分列"
+falsify = "換一個描述器就失去優勢，或不如隨機"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-048"
+title = "少見類找回率與未分類事件流程"
+stage = "M4"
+track = "A"
+origin = "METHODS 選擇器漏失。G08、G15"
+depends = ["UL-047"]
+status = "planned"
+question = "選擇器是否系統性漏掉低分的少見類？"
+deliver = "找回率表、候選編號與重演流程"
+accept = "高分、低分抽查、隨機三來源各自的找回率與分母，零分母標示無法估計"
+falsify = "排序使整個類別消失"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待 UL-047"
+commit = []
+
+[[task]]
+id = "UL-049"
+title = "M4 整體驗收"
+stage = "M4"
+track = "A"
+origin = "PLAN M4"
+depends = ["UL-048", "UL-076", "UL-077"]
+status = "planned"
+question = "量測是否可靠到足以選擇研究方向？"
+deliver = "docs/M4-ACCEPTANCE.md"
+accept = "每個候選發現有重演、替代解釋與反證條件，並經獨立覆核"
+falsify = "以畫面、活動量或隨機性就能取得高分"
+budget = "重跑關鍵測試"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+gate = true
+
+[[task]]
+id = "UL-050"
+title = "結構化研究記憶與相似實驗檢索"
+stage = "M5"
+track = "B R1"
+origin = "任務書第八節 1–3。G27"
+depends = ["UL-034"]
+status = "planned"
+question = "給定新問題，能否找回已做過的相同實驗？"
+deliver = "實驗登錄、檢索"
+accept = "對改寫與近似條件的查詢，勝過關鍵字比對與隨機基準，回傳可查來源"
+falsify = "把不同條件的實驗判為重複，或漏掉完全相同者"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "定義查詢集與答案"
+commit = []
+
+[[task]]
+id = "UL-051"
+title = "決策前特徵資料集"
+stage = "M5"
+track = "B R3"
+origin = "任務書第八節 5。G05"
+depends = ["UL-046"]
+status = "planned"
+question = "特徵是否只含決策當時可見的資料？"
+deliver = "資料集、切點與規則分組切割"
+accept = "竄改未來狀態不改變特徵，規則不跨訓練與測試"
+falsify = "未來資料改變時特徵也改變"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "等待 UL-046"
+commit = []
+
+[[task]]
+id = "UL-052"
+title = "統計與非 AI 基準"
+stage = "M5"
+track = "B R3"
+origin = "任務書第八節 baseline"
+depends = ["UL-051"]
+status = "planned"
+question = "簡單方法能做到多好？"
+deliver = "基本率、邏輯迴歸、最近鄰"
+accept = "在持出規則上報告校準、辨別力與成本"
+falsify = "基準無法勝過基本率時如實記錄"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "等待 UL-051"
+commit = []
+
+[[task]]
+id = "UL-053"
+title = "從隨機權重訓練的狀態與結果預測"
+stage = "M5"
+track = "B R3 L1"
+origin = "任務書第八節 4–6"
+depends = ["UL-052"]
+status = "planned"
+question = "自訓模型能否在未見規則上勝過簡單基準？"
+deliver = "自寫訓練程式、權重譜系、消融"
+accept = "三個以上初始化、持出規則、同成本比較，優勢大於種子變動"
+falsify = "優勢在換種子或移除單一規則後消失"
+budget = "CPU 或既有 GPU 閒置時"
+tests = ""
+result = ""
+next = "等待 UL-052"
+commit = []
+
+[[task]]
+id = "UL-054"
+title = "假設產生、實驗設計與預算分配"
+stage = "M5"
+track = "B R2 R4"
+origin = "任務書第八節 7、8、11、12。G03"
+depends = ["UL-047", "UL-053"]
+status = "planned"
+question = "自動選題能否在相同成本下得到更多可驗證結論？"
+deliver = "提案器、設計器、選擇策略"
+accept = "對隨機與固定策略做同成本比較，含零結果與重複率"
+falsify = "不如隨機，或反覆選擇已否定的假設"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-055"
+title = "反證、結果評估與負結果學習"
+stage = "M5"
+track = "B R4"
+origin = "任務書第八節 9、10、13"
+depends = ["UL-054"]
+status = "planned"
+question = "系統能否找出植入的錯誤結論？"
+deliver = "反證模組、錯誤主張測試集"
+accept = "對植入的洩漏、錯分母與單一規則假象有預定的找回率與誤報率"
+falsify = "無法勝過固定檢查清單"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "等待 UL-054"
+commit = []
+
+[[task]]
+id = "UL-056"
+title = "可查證研究報告"
+stage = "M5"
+track = "B R4"
+origin = "任務書第八節 14。G07"
+depends = ["UL-055"]
+status = "planned"
+question = "報告中的每個數字能否由證據重算？"
+deliver = "報告產生器、數字查核"
+accept = "竄改任一數字會被擋下，負結果與限制必填"
+falsify = "錯誤數字通過查核"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "等待 UL-055"
+commit = []
+
+[[task]]
+id = "UL-057"
+title = "R5 離線閉環"
+stage = "M5"
+track = "B R5"
+origin = "SCIENTIST R5。G01"
+depends = ["UL-056"]
+status = "planned"
+question = "沒有外部服務能否完成一整輪研究？"
+deliver = "斷網執行紀錄"
+accept = "斷網下完成提問、設計、執行、分析、反證、報告與下一題選擇"
+falsify = "任一步驟需要外部服務"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待 UL-056"
+commit = []
+
+[[task]]
+id = "UL-058"
+title = "M5 能力矩陣與驗收"
+stage = "M5"
+track = "B R5"
+origin = "任務書第八節"
+depends = ["UL-050", "UL-057", "UL-079"]
+status = "planned"
+question = "十四項能力各自達標了嗎？"
+deliver = "docs/M5-ACCEPTANCE.md"
+accept = "每項列出統計、非 AI、外部模型、自研、未見資料、成本與成敗"
+falsify = "只有整體敘述，沒有逐項證據"
+budget = "重跑關鍵測試"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+gate = true
+
+[[task]]
+id = "UL-059"
+title = "常駐研究服務與資源讓步"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節。G22、G24、G26"
+depends = ["UL-043"]
+status = "planned"
+question = "研究能否全天運行而不影響主機上其他服務？"
+deliver = "排程、佇列、資源控制、每日與每週摘要"
+accept = "前景忙碌時在預定時間內讓步，付費額度為零時仍可運作。開關研究各量至少五次並輪換順序，以前景變慢不超過 5% 為初始目標"
+falsify = "其他服務的延遲或可用記憶體受到可量測影響"
+budget = "預設低優先、可用 RAM 不低於 2 GiB"
+tests = ""
+result = ""
+next = "先做受控短測"
+commit = []
+
+[[task]]
+id = "UL-060"
+title = "故障情境演練"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節情境。G24、G30"
+depends = ["UL-059"]
+status = "planned"
+question = "十一種故障後能否接續且不遺失證據？"
+deliver = "演練程式與紀錄"
+accept = "中斷、重開機、訓練終止、資料損壞、容量不足、模型不可用、額度用完、斷網、無新發現、重複問題、錯誤假設各有通過紀錄"
+falsify = "任一情境造成重複計數、覆寫或靜默缺失"
+budget = "隔離目錄，不重開使用者主機除非同意"
+tests = ""
+result = ""
+next = "等待 UL-059"
+commit = []
+
+[[task]]
+id = "UL-061"
+title = "備份、還原與換機重建"
+stage = "M6"
+track = "A B"
+origin = "G25、G29、G31"
+depends = ["UL-059"]
+status = "planned"
+question = "只有版本庫與備份時能否重建？"
+deliver = "備份工具、乾淨目錄重建紀錄"
+accept = "新目錄重算出相同摘要，隱私反例被擋下。舊前端產物與舊套件能被發現，啟停不遺留程序"
+falsify = "需要原機的未記錄狀態"
+budget = "隔離目錄"
+tests = ""
+result = ""
+next = "等待 UL-059"
+commit = []
+
+[[task]]
+id = "UL-062"
+title = "24 小時運行"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節。G25"
+depends = ["UL-060", "UL-061", "UL-073", "UL-080", "UL-082"]
+status = "planned"
+question = "能否無人值守一天？"
+deliver = "運行紀錄"
+accept = "實際經過 24 小時，記錄中止、讓步、成本與摘要"
+falsify = "以加速或拼接時間代替"
+budget = "低優先常駐"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-063"
+title = "72 小時運行"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節"
+depends = ["UL-062"]
+status = "planned"
+question = "同上，三天？"
+deliver = "運行紀錄"
+accept = "實際經過 72 小時"
+falsify = "同 UL-062"
+budget = "低優先常駐"
+tests = ""
+result = ""
+next = "等待 UL-062"
+commit = []
+
+[[task]]
+id = "UL-064"
+title = "7 天運行"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節。G25"
+depends = ["UL-063"]
+status = "planned"
+question = "同上，七天？"
+deliver = "運行紀錄"
+accept = "實際經過 7 天"
+falsify = "同 UL-062"
+budget = "低優先常駐"
+tests = ""
+result = ""
+next = "等待 UL-063"
+commit = []
+
+[[task]]
+id = "UL-065"
+title = "30 天運行與 M6 驗收"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節"
+depends = ["UL-064"]
+status = "planned"
+question = "長期運行是否仍產生可查證的研究？"
+deliver = "運行紀錄、docs/M6-ACCEPTANCE.md"
+accept = "實際經過 30 天，研究佇列、證據與摘要連續"
+falsify = "同 UL-062"
+budget = "低優先常駐"
+tests = ""
+result = ""
+next = "等待 UL-064"
+commit = []
+gate = true
+
+[[task]]
+id = "UL-066"
+title = "語料來源、權利與切割"
+stage = "M7"
+track = "B L0"
+origin = "FROM_SCRATCH L0。任務書第十節"
+depends = ["UL-008"]
+status = "planned"
+question = "每一段訓練文字的來源與用途是否合法且可查？"
+deliver = "來源清單、雜湊、去重、持出"
+accept = "無未知權利的內容，外部模型產生的資料分開標示，持出不與訓練重疊"
+falsify = "任一樣本查不到來源"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "選定可公開使用的語料"
+commit = []
+
+[[task]]
+id = "UL-067"
+title = "自研分詞器"
+stage = "M7"
+track = "B L1"
+origin = "FROM_SCRATCH L1"
+depends = ["UL-066"]
+status = "planned"
+question = "分詞能否無損還原繁中、英文與符號？"
+deliver = "訓練與編解碼程式"
+accept = "任意 UTF-8 往返一致，與位元組基準比較長度與速度"
+falsify = "任一輸入無法還原"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "等待 UL-066"
+commit = []
+
+[[task]]
+id = "UL-068"
+title = "自寫模型、訓練與推論程式"
+stage = "M7"
+track = "B L1 L2"
+origin = "FROM_SCRATCH L1–L2"
+depends = ["UL-066"]
+status = "planned"
+question = "訓練程式是否正確？"
+deliver = "模型、最佳化、檢查點、推論"
+accept = "梯度與數值差分相符，中斷續訓逐步一致，能過度擬合小樣本。先量吞吐、記憶體與檢查點大小，再選能執行的規模"
+falsify = "梯度不符或續訓分歧"
+budget = "CPU 或既有 GPU 閒置時"
+tests = ""
+result = ""
+next = "先做可用 CPU 驗證的小模型"
+commit = []
+
+[[task]]
+id = "UL-069"
+title = "小型語言模型訓練與消融"
+stage = "M7"
+track = "B L2 L3"
+origin = "FROM_SCRATCH L2–L3"
+depends = ["UL-067", "UL-068", "UL-084"]
+status = "planned"
+question = "從隨機權重能否學到勝過 n-gram 的語言？"
+deliver = "權重譜系、學習曲線、消融"
+accept = "持出文字上勝過同資料的 n-gram，多個初始化，完整成本"
+falsify = "優勢來自資料重疊"
+budget = "依主機實測後凍結，不購買資源"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-070"
+title = "語言理解與產生盲測"
+stage = "M7"
+track = "B L3 L4"
+origin = "FROM_SCRATCH L4"
+depends = ["UL-069"]
+status = "planned"
+question = "語言能力與記憶訓練資料能否分開？"
+deliver = "盲測題組、評分紀錄"
+accept = "題目未入訓練，分項報告失敗"
+falsify = "只在與訓練相近的題目得分"
+budget = "CPU 或既有 GPU 閒置時"
+tests = ""
+result = ""
+next = "等待 UL-069"
+commit = []
+
+[[task]]
+id = "UL-071"
+title = "自研模型的研究任務能力"
+stage = "M7"
+track = "B L4 L5"
+origin = "FROM_SCRATCH L4–L5"
+depends = ["UL-058", "UL-070", "UL-083"]
+status = "planned"
+question = "自研模型能否接手 R1–R4 的任務？"
+deliver = "專項訓練、逐任務比較"
+accept = "各任務對統計、外部與自研做未見資料比較，未達標者不移交"
+falsify = "依賴預訓練權重或外部推論"
+budget = "依主機實測後凍結"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-072"
+title = "R6 隔離環境完整研究循環"
+stage = "M7"
+track = "B R6 L5"
+origin = "PLAN M7、SCIENTIST R6"
+depends = ["UL-071", "UL-065"]
+status = "planned"
+question = "移除所有外部模型與服務後能否完成整輪研究？"
+deliver = "隔離環境紀錄、M7 驗收"
+accept = "乾淨環境、斷網、無外部權重，完成提問、設計、執行、分析、反證、報告與下一題選擇，並經獨立覆核。未見問題至少兩輪，一次成功，一次反證或證據不足"
+falsify = "偵測到任何外部推論、權重或人工代答"
+budget = "依主機實測後凍結"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+gate = true
+
+[[task]]
+id = "UL-073"
+title = "版本、模型與實驗登錄及自我改善演練"
+stage = "M6"
+track = "A B"
+origin = "任務書第九節 Model registry、Experiment registry、Version management。G02、G06"
+depends = ["UL-059"]
+status = "planned"
+question = "系統改善自己時，能否查出誰提案、誰驗收，並在變差時退回？"
+deliver = "登錄檔、隔離修補與退回紀錄"
+accept = "同一角色不能兼任唯一提案者與唯一驗收者。候選版本在凍結對照上變差時自動退回，舊版可重建"
+falsify = "變差的版本通過，或退回後結果不同"
+budget = "隔離目錄"
+tests = ""
+result = ""
+next = "等待 UL-059"
+commit = []
+
+[[task]]
+id = "UL-074"
+title = "外部協作分工、錯誤引用反例與空白交接"
+stage = "M3"
+track = "B R1"
+origin = "原案 UL-027、UL-028 未驗部分"
+depends = ["UL-032"]
+status = "planned"
+question = "外部協作者能否找出假引用，新對話能否只靠交接接手？"
+deliver = "去識別證據包、錯誤引用題組、模板報告、接手紀錄"
+accept = "植入的錯誤引用與數字全部被查出。拿掉模型時模板仍能產出報告。新對話只讀版本庫即可說出結論限制與下一步。現成模型的表現不算自研成果"
+falsify = "任一假引用通過，或接手時需要聊天紀錄"
+budget = "既有訂閱與本機，不新增費用"
+tests = ""
+result = ""
+next = "準備證據包與植入錯誤清單"
+commit = []
+
+[[task]]
+id = "UL-075"
+title = "真實本機模型旁路提案"
+stage = "M3"
+track = "B R2"
+origin = "原案 UL-036"
+depends = ["UL-036"]
+status = "planned"
+question = "真實本機模型能否提出可執行的提案，失效時能否退回？"
+deliver = "旁路提案紀錄、故障測試、報告"
+accept = "至少一輪真實模型提案可一路查到報告。離線、格式錯誤、逾時與缺模型都退回統計路徑。模板替代不算模型通過"
+falsify = "模型輸出能改動已出生的世界，或失效時研究停止"
+budget = "既有主機閒置時，不下載未經同意的付費資源"
+tests = ""
+result = ""
+next = "確認主機已有的本機模型"
+commit = []
+
+[[task]]
+id = "UL-076"
+title = "候選現象的假說與換條件重驗"
+stage = "M4"
+track = "A"
+origin = "原案 UL-045。G08"
+depends = ["UL-047", "UL-048"]
+status = "planned"
+question = "候選現象換初態與尺寸後是否仍在？"
+deliver = "假說、反例、重驗紀錄"
+accept = "持續、傳遞、記憶、複製等候選各有假說與反例，並換初態與尺寸重驗。沒有候選時列出已排除的條件"
+falsify = "換初態或尺寸後消失，卻仍寫成現象"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-077"
+title = "文獻比對、更正與撤回流程"
+stage = "M4"
+track = "A"
+origin = "原案 UL-046。G07、G08"
+depends = ["UL-044"]
+status = "planned"
+question = "主張能否追到最接近的研究，更正後能否找到舊版？"
+deliver = "文獻索引、更正與撤回紀錄"
+accept = "分開記錄本機未見與文獻未見。斷網與已撤回結論有測試。沒有來源時不稱原創"
+falsify = "撤回的結論仍被引用為證據"
+budget = "文件與測試"
+tests = ""
+result = ""
+next = "先索引 EXP-002 與 EXP-003 最接近的研究"
+commit = []
+
+[[task]]
+id = "UL-078"
+title = "續算決策的實際價值"
+stage = "M5"
+track = "B R3"
+origin = "原案 UL-050"
+depends = ["UL-053"]
+status = "planned"
+question = "用預測決定續算，能否在相同成本下得到更多證據？"
+deliver = "決策比較報告"
+accept = "在 M4 參照面板上比較覆蓋、漏失與全部成本，並與固定規則及隨機續算比較。未勝過者只留在旁路"
+falsify = "只報預測準確率，或收益在換面板後消失"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待 UL-053"
+commit = []
+
+[[task]]
+id = "UL-079"
+title = "R4 盲測、旁路試用與退回"
+stage = "M5"
+track = "B R4"
+origin = "原案 UL-055。G02"
+depends = ["UL-055", "UL-078"]
+status = "planned"
+question = "自研策略能否在新面板上接手，變差時能否退回？"
+deliver = "旁路紀錄、小批試用、移交或退回決定"
+accept = "先旁路再小批試用，至少兩批獨立面板，容許差事前凍結。未達標就不切換並保留失敗案例"
+falsify = "看過結果才定容許差，或退回後無法重建舊策略"
+budget = "由校準後凍結"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-080"
+title = "本機月額度帳本"
+stage = "M6"
+track = "A B"
+origin = "原案 UL-059。G26"
+depends = ["UL-043"]
+status = "planned"
+question = "帳本能否在付款前擋下超額？"
+deliver = "預留、待結、結算與跨月帳本"
+accept = "新增服務費預設為零。用模擬帳單測競爭、超額、重送、未知費用與降額，不做真實扣款"
+falsify = "任一情境超出上限仍放行，或同一費用重複扣除"
+budget = "模擬資料，不產生費用"
+tests = ""
+result = ""
+next = "定義帳本狀態"
+commit = []
+
+[[task]]
+id = "UL-081"
+title = "自動推送、合併、部署與回復演練"
+stage = "M6"
+track = "A B"
+origin = "原案 UL-064、UL-065。G06、G29、G30"
+depends = ["UL-073"]
+status = "planned"
+question = "自動改版能否擋住不合格的變更並回到舊版？"
+deliver = "隔離測試倉庫、部署與回復紀錄"
+accept = "虛構金鑰不外傳。舊提交綠燈、衝突與失敗的檢查都不能放行。故障版本退回後，舊資料與事件完整"
+falsify = "任一不合格變更被合併，或回復後摘要不同"
+budget = "隔離目錄，不碰正式服務"
+tests = ""
+result = ""
+next = "等待 UL-073"
+commit = []
+
+[[task]]
+id = "UL-082"
+title = "研究發布、更正與撤回"
+stage = "M6"
+track = "A B"
+origin = "原案 UL-066。G29、G31"
+depends = ["UL-061", "UL-081"]
+status = "planned"
+question = "只有允許清單內的檔案能否重建並公開研究？"
+deliver = "研究包建置、隱私與撤回測試"
+accept = "研究包可重建，重複發布不產生兩份，撤回後仍可追溯。植入的私人資料被擋下"
+falsify = "未列入清單的檔案進入研究包"
+budget = "隔離目錄，正式公開前另取得授權"
+tests = ""
+result = ""
+next = "等待相依項"
+commit = []
+
+[[task]]
+id = "UL-083"
+title = "自主架構假說與等成本消融"
+stage = "M7"
+track = "B L2 L3"
+origin = "原案 UL-075、UL-076"
+depends = ["UL-069"]
+status = "planned"
+question = "長期事件記憶能否在相同成本下帶來更多有效反例？"
+deliver = "架構規格、消融報告"
+accept = "列出張量形狀、資料流、成本與可推翻條件。比較移除長記憶、打亂檢索、短狀態與完整版本，並分清沿用方法與新猜想"
+falsify = "打亂記憶後表現不變，仍保留相關主張"
+budget = "依主機實測後凍結"
+tests = ""
+result = ""
+next = "等待 UL-069"
+commit = []
+
+[[task]]
+id = "UL-084"
+title = "通用能力評估題組凍結"
+stage = "M7"
+track = "B L3"
+origin = "原案 UL-077。G05、G32"
+depends = ["UL-066"]
+status = "planned"
+question = "合格線能否在訓練前定下？"
+deliver = "題組、合格線、保管紀錄"
+accept = "繁中與英文新題、至少三個非宇宙領域、跨格式與未知題。合格線由開發集定出，保留兩批未用過的盲測"
+falsify = "題目或合格線在看過模型表現後更動"
+budget = "CPU 離線"
+tests = ""
+result = ""
+next = "等待 UL-066"
+commit = []

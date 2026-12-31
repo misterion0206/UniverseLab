@@ -15,6 +15,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python tools/resume.py --check
+      - run: python tools/tasks.py --check
+      - run: python tools/origin.py --check
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
