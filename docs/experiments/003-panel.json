@@ -1,0 +1,1554 @@
+{
+  "cutoffs": {
+    "base": 1202590843,
+    "high": 2147483648,
+    "low": 268435456
+  },
+  "eligible": 130460,
+  "end": 1024,
+  "experiment": "EXP-003",
+  "pairs": [
+    {
+      "pair": "R01-S1",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R01-S2",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R01-S3",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R01-S4",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R01-S5",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R01-S6",
+      "rule": "B1458/S12467",
+      "scalar_check": true,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R01-S7",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R01-S8",
+      "rule": "B1458/S12467",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R02-S1",
+      "rule": "B23578/S1247",
+      "scalar_check": true,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R02-S2",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R02-S3",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R02-S4",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R02-S5",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R02-S6",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R02-S7",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R02-S8",
+      "rule": "B23578/S1247",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R03-S1",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R03-S2",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R03-S3",
+      "rule": "B1257/S457",
+      "scalar_check": true,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R03-S4",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R03-S5",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R03-S6",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R03-S7",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R03-S8",
+      "rule": "B1257/S457",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R04-S1",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R04-S2",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R04-S3",
+      "rule": "B34678/S01245678",
+      "scalar_check": true,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R04-S4",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R04-S5",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R04-S6",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R04-S7",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R04-S8",
+      "rule": "B34678/S01245678",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R05-S1",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R05-S2",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R05-S3",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R05-S4",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R05-S5",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R05-S6",
+      "rule": "B257/S0134567",
+      "scalar_check": true,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R05-S7",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R05-S8",
+      "rule": "B257/S0134567",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R06-S1",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R06-S2",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R06-S3",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R06-S4",
+      "rule": "B2457/S2356",
+      "scalar_check": true,
+      "seed": 412129720
+    },
+    {
+      "pair": "R06-S5",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R06-S6",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R06-S7",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R06-S8",
+      "rule": "B2457/S2356",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R07-S1",
+      "rule": "B8/S04567",
+      "scalar_check": true,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R07-S2",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R07-S3",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R07-S4",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R07-S5",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R07-S6",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R07-S7",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R07-S8",
+      "rule": "B8/S04567",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R08-S1",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R08-S2",
+      "rule": "B234/S02378",
+      "scalar_check": true,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R08-S3",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R08-S4",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R08-S5",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R08-S6",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R08-S7",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R08-S8",
+      "rule": "B234/S02378",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R09-S1",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R09-S2",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R09-S3",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R09-S4",
+      "rule": "B4568/S1678",
+      "scalar_check": true,
+      "seed": 412129720
+    },
+    {
+      "pair": "R09-S5",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R09-S6",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R09-S7",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R09-S8",
+      "rule": "B4568/S1678",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R10-S1",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R10-S2",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R10-S3",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R10-S4",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R10-S5",
+      "rule": "B1456/S234678",
+      "scalar_check": true,
+      "seed": 587565896
+    },
+    {
+      "pair": "R10-S6",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R10-S7",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R10-S8",
+      "rule": "B1456/S234678",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R11-S1",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R11-S2",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R11-S3",
+      "rule": "B34578/S0578",
+      "scalar_check": true,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R11-S4",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R11-S5",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R11-S6",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R11-S7",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R11-S8",
+      "rule": "B34578/S0578",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R12-S1",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R12-S2",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R12-S3",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R12-S4",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R12-S5",
+      "rule": "B124578/S138",
+      "scalar_check": true,
+      "seed": 587565896
+    },
+    {
+      "pair": "R12-S6",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R12-S7",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R12-S8",
+      "rule": "B124578/S138",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R13-S1",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R13-S2",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R13-S3",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R13-S4",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R13-S5",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R13-S6",
+      "rule": "B1245/S024578",
+      "scalar_check": true,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R13-S7",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R13-S8",
+      "rule": "B1245/S024578",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R14-S1",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R14-S2",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R14-S3",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R14-S4",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R14-S5",
+      "rule": "B256/S13678",
+      "scalar_check": true,
+      "seed": 587565896
+    },
+    {
+      "pair": "R14-S6",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R14-S7",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R14-S8",
+      "rule": "B256/S13678",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R15-S1",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R15-S2",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R15-S3",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R15-S4",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R15-S5",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R15-S6",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R15-S7",
+      "rule": "B1356/S02678",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R15-S8",
+      "rule": "B1356/S02678",
+      "scalar_check": true,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R16-S1",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R16-S2",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R16-S3",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R16-S4",
+      "rule": "B126/S13467",
+      "scalar_check": true,
+      "seed": 412129720
+    },
+    {
+      "pair": "R16-S5",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R16-S6",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R16-S7",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R16-S8",
+      "rule": "B126/S13467",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R17-S1",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R17-S2",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R17-S3",
+      "rule": "B124/S12467",
+      "scalar_check": true,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R17-S4",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R17-S5",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R17-S6",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R17-S7",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R17-S8",
+      "rule": "B124/S12467",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R18-S1",
+      "rule": "B3568/S01234",
+      "scalar_check": true,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R18-S2",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R18-S3",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R18-S4",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R18-S5",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R18-S6",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R18-S7",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R18-S8",
+      "rule": "B3568/S01234",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R19-S1",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R19-S2",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R19-S3",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R19-S4",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R19-S5",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R19-S6",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R19-S7",
+      "rule": "B1236/S125",
+      "scalar_check": true,
+      "seed": 604887511
+    },
+    {
+      "pair": "R19-S8",
+      "rule": "B1236/S125",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R20-S1",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R20-S2",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R20-S3",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R20-S4",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R20-S5",
+      "rule": "B167/S02578",
+      "scalar_check": true,
+      "seed": 587565896
+    },
+    {
+      "pair": "R20-S6",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R20-S7",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R20-S8",
+      "rule": "B167/S02578",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R21-S1",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R21-S2",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R21-S3",
+      "rule": "B3478/S0145",
+      "scalar_check": true,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R21-S4",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R21-S5",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R21-S6",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R21-S7",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R21-S8",
+      "rule": "B3478/S0145",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R22-S1",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R22-S2",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R22-S3",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R22-S4",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R22-S5",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R22-S6",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R22-S7",
+      "rule": "B1356/S078",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R22-S8",
+      "rule": "B1356/S078",
+      "scalar_check": true,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R23-S1",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R23-S2",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R23-S3",
+      "rule": "B23567/S38",
+      "scalar_check": true,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R23-S4",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R23-S5",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R23-S6",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R23-S7",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R23-S8",
+      "rule": "B23567/S38",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R24-S1",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R24-S2",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R24-S3",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R24-S4",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R24-S5",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R24-S6",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R24-S7",
+      "rule": "B2357/S03458",
+      "scalar_check": true,
+      "seed": 604887511
+    },
+    {
+      "pair": "R24-S8",
+      "rule": "B2357/S03458",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R25-S1",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R25-S2",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R25-S3",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R25-S4",
+      "rule": "B123/S01246",
+      "scalar_check": true,
+      "seed": 412129720
+    },
+    {
+      "pair": "R25-S5",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R25-S6",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R25-S7",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R25-S8",
+      "rule": "B123/S01246",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R26-S1",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R26-S2",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R26-S3",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R26-S4",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R26-S5",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R26-S6",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R26-S7",
+      "rule": "B12457/S128",
+      "scalar_check": true,
+      "seed": 604887511
+    },
+    {
+      "pair": "R26-S8",
+      "rule": "B12457/S128",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R27-S1",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R27-S2",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R27-S3",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R27-S4",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R27-S5",
+      "rule": "B678/S145678",
+      "scalar_check": true,
+      "seed": 587565896
+    },
+    {
+      "pair": "R27-S6",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R27-S7",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R27-S8",
+      "rule": "B678/S145678",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R28-S1",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R28-S2",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R28-S3",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R28-S4",
+      "rule": "B347/S456",
+      "scalar_check": true,
+      "seed": 412129720
+    },
+    {
+      "pair": "R28-S5",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R28-S6",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R28-S7",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R28-S8",
+      "rule": "B347/S456",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R29-S1",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R29-S2",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R29-S3",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R29-S4",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R29-S5",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R29-S6",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R29-S7",
+      "rule": "B257/S13457",
+      "scalar_check": true,
+      "seed": 604887511
+    },
+    {
+      "pair": "R29-S8",
+      "rule": "B257/S13457",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R30-S1",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R30-S2",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R30-S3",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R30-S4",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R30-S5",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R30-S6",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R30-S7",
+      "rule": "B2456/S2",
+      "scalar_check": true,
+      "seed": 604887511
+    },
+    {
+      "pair": "R30-S8",
+      "rule": "B2456/S2",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R31-S1",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R31-S2",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R31-S3",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R31-S4",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R31-S5",
+      "rule": "B17/S123468",
+      "scalar_check": true,
+      "seed": 587565896
+    },
+    {
+      "pair": "R31-S6",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R31-S7",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R31-S8",
+      "rule": "B17/S123468",
+      "scalar_check": false,
+      "seed": 1952572223
+    },
+    {
+      "pair": "R32-S1",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 1699701963
+    },
+    {
+      "pair": "R32-S2",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 4057114756
+    },
+    {
+      "pair": "R32-S3",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 3484112643
+    },
+    {
+      "pair": "R32-S4",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 412129720
+    },
+    {
+      "pair": "R32-S5",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 587565896
+    },
+    {
+      "pair": "R32-S6",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 1943724299
+    },
+    {
+      "pair": "R32-S7",
+      "rule": "B458/S0568",
+      "scalar_check": false,
+      "seed": 604887511
+    },
+    {
+      "pair": "R32-S8",
+      "rule": "B458/S0568",
+      "scalar_check": true,
+      "seed": 1952572223
+    }
+  ],
+  "starts": [
+    2026123104,
+    2026123105,
+    2026123106
+  ],
+  "version": 1
+}
