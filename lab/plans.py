@@ -80,9 +80,14 @@ def _start(db, job, spec, plan, tick):
         raise ValueError("Use a dedicated connection")
     with db:
         db.execute("BEGIN IMMEDIATE")
-        db.execute("INSERT INTO observations VALUES(?,?,?,?)",
-                   (job, spec.world_id, spec.to_bytes(), json.dumps(asdict(plan), sort_keys=True)))
-        return _record(db, job, 1, tick)
+        return _insert(db, job, spec, plan, tick)
+
+
+def _insert(db, job, spec, plan, tick):
+    """Caller holds the write transaction for the whole schedule."""
+    db.execute("INSERT INTO observations VALUES(?,?,?,?)",
+               (job, spec.world_id, spec.to_bytes(), json.dumps(asdict(plan), sort_keys=True)))
+    return _record(db, job, 1, tick)
 
 
 def start(db, job, spec, plan):

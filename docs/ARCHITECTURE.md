@@ -163,3 +163,14 @@ M1a 不改資料庫、前端、排程、物理規則或開始長窗口批次。�
 3. 另建目錄還原，比對資料庫結構、所有欄位、已提交步數、檔案及清單。對五筆已提交的 v1 工作從初態重演並核對指紋，缺檔時不回填。核對來源主檔、WAL、快照及孤兒檔的內容未變，排除 SQLite 即時鎖定使用的共享記憶體檔。
 
 範圍限於測試持有唯一寫入者且備份期間停寫的情境。SQLite 的備份介面無法凍結外部快照。實際遷移前仍須確認寫入者已停止、為真實資料另存一致備份並在隔離目錄驗證。
+
+### M1c 隔離執行與驗證（UL-010 至 UL-014）
+
+本階段提供獨立的 Python 執行路徑，使用新的 SQLite 資料庫。舊背景工作程序、HTTP 介面和既有資料目錄維持原樣。尚未通過長時間運轉及多寫者測試。
+
+1. 對同一個新連線呼叫 [plans.initialize](../lab/plans.py) 和 [selection.initialize](../lab/selection.py)。每個候選用穩定鍵記錄提案及成本，在交易中記錄每個決策點的可見資訊及理由，提交後才排程。查 dispositions 可見目前去向，choices 保留前次選擇。沒有觀察引用代表未知。
+2. 受信任的排程方指定一個候選鍵或事先配對的兩個候選鍵，交給 [scheduler.schedule](../lab/scheduler.py) 和已固定的 ObservationPlan。提案只能有 rule。驗證通過後才一次抽取非零種子，配對共用初態，在同一筆交易建立工作。使用者或模型不從這個提案入口選種子。舊資料另由 import_legacy 讀入已知 v1 工作，期限固定 256 步。
+3. [run_windows](../lab/windows.py) 依計畫執行，分段端點重疊一幀，回傳原始狀態位元組。重新嘗試使用 plans.advance(db, plans.latest(db, job)) 後再執行。恢復時由初態重演到提交步數。stride 是觀測取樣設定，計算轉移時不可略過中間狀態。執行進度與外部觀察寫入分開，尚無跨檔原子提交保證。
+4. [activity.measure](../lab/activity.py) 以連續二維狀態陣列量測，輸入需包含終點及最多 16 個直接前驅。跨段時去掉重複端點。兩個結果各保留指標、版本、終點、變化總數、分母、比率和缺值原因，可作為分析事件的內容。正式比較使用整數計數。5% 僅為事後回歸對照。
+
+在專案根目錄執行 `python -m pytest -q tests/test_plans.py tests/test_windows.py tests/test_activity.py tests/test_selection.py tests/test_scheduler.py`。先導資料只讀，執行樣本只寫入記憶體或暫存目錄。
