@@ -1,0 +1,64 @@
+"""Read-only, keyset-paged observation history. No frame cache or worker calls."""
+from contextlib import closing, contextmanager
+from itertools import islice
+from pathlib import Path
+import sqlite3
+
+from .engine import replay
+from .plans import latest, read_plan
+
+
+def initialize(db):
+    if db.in_transaction:
+        raise ValueError("Initialize outside a transaction")
+    # Index only known fields. Do not reconstruct a missing engine with defaults.
+    db.executescript("""
+    CREATE INDEX IF NOT EXISTS by_world ON observations(world,job);
+    CREATE INDEX IF NOT EXISTS by_version ON observations(json_extract(CAST(spec AS TEXT),'$.engine'),job);
+    CREATE INDEX IF NOT EXISTS by_seed ON observations(json_extract(CAST(spec AS TEXT),'$.seed'),job);
+    CREATE INDEX IF NOT EXISTS by_experiment ON candidates(experiment,id);
+    CREATE INDEX IF NOT EXISTS by_progress ON progress(job,sequence);
+    """)
+
+
+@contextmanager
+def open_history(root):
+    uri = (Path(root).resolve() / "runs.db").as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA cache_size=-512")
+        db.execute("BEGIN")
+        yield db
+
+
+def page(db, *, after="", limit=30, world=None, experiment=None, engine=None, seed=None):
+    if type(limit) is not int or not 1 <= limit <= 30:
+        raise ValueError("Expected 1 through 30 jobs")
+    filters = ["o.job > ?"]
+    values = [after]
+    for column, value in (("o.world", world), ("c.experiment", experiment),
+                          ("json_extract(CAST(o.spec AS TEXT),'$.engine')", engine),
+                          ("json_extract(CAST(o.spec AS TEXT),'$.seed')", seed)):
+        if value is not None:
+            filters.append(column + "=?")
+            values.append(value)
+    query = """SELECT o.job,o.world,c.experiment,json_extract(CAST(o.spec AS TEXT),'$.engine') AS engine,
+               json_extract(CAST(o.spec AS TEXT),'$.seed') AS seed,
+               (SELECT tick FROM progress p WHERE p.job=o.job ORDER BY sequence DESC LIMIT 1) AS tick
+               FROM observations o LEFT JOIN candidates c ON o.job=c.id WHERE """
+    return [dict(row) for row in db.execute(query + " AND ".join(filters) +
+                                            " ORDER BY o.job LIMIT ?", (*values, limit))]
+
+
+def frames(db, job, start, stop):
+    """Return at most 32 raw frames in [start, stop), through committed progress."""
+    if type(start) is not int or type(stop) is not int or start < 0 or not 1 <= stop-start <= 32:
+        raise ValueError("Invalid frame interval")
+    if stop > latest(db, job).tick + 1:
+        raise ValueError("Beyond committed progress")
+    try:
+        spec, _ = read_plan(db, job)
+        world = spec.to_world()
+    except (ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"Cannot replay {job}: {exc}") from exc
+    return tuple(a.tobytes() for a in islice(replay(world, stop-1), start, stop))
