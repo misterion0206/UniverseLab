@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import shutil
 
-from .engine import replay
+from .worlds import replay
 
 GIB = 1024**3
 RESERVE = 30 * GIB
@@ -39,7 +39,7 @@ def available(root):
     return min(LIMIT - used, shutil.disk_usage(root).free - RESERVE)
 
 
-def decide(db, root, job, spec, tick, raw):
+def decide(db, root, job, law, tick, raw):
     budget = available(root)
     if budget < METADATA:
         raise CapacityError("Insufficient capacity for minimum evidence")
@@ -53,7 +53,7 @@ def decide(db, root, job, spec, tick, raw):
     if source.strip().casefold() in ("", "unknown", "未知") or action not in ("select", "audit"):
         raise CapacityError("Keep unclassified evidence at full fidelity")
     # A lower tier is permissible only after exact regeneration from the frozen law.
-    for state in replay(spec.to_world(), tick):
+    for state in replay(law, tick):
         pass
     if state.tobytes() != raw:
         raise ValueError("Reconstruction mismatch")
@@ -61,9 +61,9 @@ def decide(db, root, job, spec, tick, raw):
     return Decision(tier, "capacity-replayed", budget, source, action, True)
 
 
-def record(db, run, digest, decision, cpu_ns, stop, raw):
+def record(db, run, digest, decision, cpu_ns, stop, raw, active):
     detailed = decision.tier != "B"
     db.execute("INSERT INTO retention VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                (run.job, run.tick, run.attempt, digest, decision.tier, decision.reason,
                 decision.budget, decision.source, decision.decision, decision.verified,
-                cpu_ns, stop, sum(raw) if detailed else None, raw[:128] if detailed else None))
+                cpu_ns, stop, active if detailed else None, raw[:128] if detailed else None))

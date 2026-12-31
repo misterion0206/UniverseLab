@@ -4,8 +4,8 @@ from itertools import islice
 from pathlib import Path
 import sqlite3
 
-from .engine import replay
 from .plans import latest, read_plan
+from .worlds import law, replay
 
 
 def initialize(db):
@@ -58,7 +58,7 @@ def frames(db, job, start, stop):
         raise ValueError("Beyond committed progress")
     try:
         spec, _ = read_plan(db, job)
-        world = spec.to_world()
+        world = law(spec)
     except (ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Cannot replay {job}: {exc}") from exc
-    return tuple(a.tobytes() for a in islice(replay(world, stop-1), start, stop))
+    return tuple(world.encode(a) for a in islice(replay(world, stop-1), start, stop))

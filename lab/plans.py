@@ -2,6 +2,7 @@
 from dataclasses import asdict, dataclass
 import json
 
+from . import worlds
 from .world_spec import WorldSpec
 
 
@@ -60,10 +61,13 @@ def latest(db, job):
 
 
 def read_plan(db, job):
-    row = db.execute("SELECT spec,plan FROM observations WHERE job=?", (job,)).fetchone()
+    row = db.execute("SELECT spec,plan,world FROM observations WHERE job=?", (job,)).fetchone()
     if row is None:
         raise KeyError(job)
-    return WorldSpec.from_bytes(row[0]), ObservationPlan(**json.loads(row[1]))
+    spec = worlds.load(row[0])
+    if spec.world_id != row[2]:
+        raise ValueError("Stored identity does not match its specification")
+    return spec, ObservationPlan(**json.loads(row[1]))
 
 
 def _record(db, job, attempt, tick):

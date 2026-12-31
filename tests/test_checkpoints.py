@@ -55,12 +55,15 @@ with writer.hold(db) as lease:
         assert recovered.state == expected[tick].tobytes()
         if phase in ("rename", "index"):
             assert len(list(cp.directory(db).glob("*.bin"))) == 2
+        strays = list(cp.directory(db).glob("*.tmp"))
+        assert len(strays) == (phase in ("write", "sync"))
         run = recovered.run
         with writer.hold(db) as lease:
             while run.tick < 65:
                 run = cp.commit_chunk(db, run, lease=lease)
         assert cp.recover(db, "a").state == expected[65].tobytes()
         assert db.execute("SELECT count(*) FROM checkpoints").fetchone() == (3,)
+        assert not list(cp.directory(db).glob("*.tmp"))
 
 
 def test_bad_checkpoints_and_stale_commit(tmp_path):

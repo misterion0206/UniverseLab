@@ -393,8 +393,8 @@ accept = "原 2D 基準不變，非矩陣狀態可接入，隱藏狀態能恢復
 to = ["UL-033", "UL-034"]
 relation = "拆分"
 note = "拆成法則介面與批次執行器。非矩陣狀態與隱藏狀態要到 UL-037、UL-039 才能驗。"
-code = []
-tests = []
+code = ["lab/worlds.py", "lab/batch.py", "lab/trace.py"]
+tests = ["tests/test_worlds.py", "tests/test_batch.py"]
 evidence = []
 
 [[origin]]
@@ -406,8 +406,8 @@ accept = "兩種形狀共用流程，3D 逐格參照通過，旋轉和切片不�
 to = ["UL-033", "UL-035", "UL-036"]
 relation = "拆分"
 note = "拆成工程接通、實驗設計與正式研究。切片畫面見 UL-041。"
-code = []
-tests = []
+code = ["lab/volume.py", "reference/volume_reference.py"]
+tests = ["tests/test_worlds.py"]
 evidence = []
 
 [[origin]]

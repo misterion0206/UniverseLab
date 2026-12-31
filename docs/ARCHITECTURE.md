@@ -43,15 +43,25 @@ flowchart TD
 
 **判斷一個欄位該放哪裡**　若更動它會使同一世界在同一步出現不同結果，它是世界法則或隱藏狀態的一部分。例如模擬的時間步長影響結果，播放速度只影響觀察。保存間距不應影響任何狀態。
 
-### 最小引擎介面（目標，尚未實作）
+### 共用法則介面（UL-033、UL-034）
 
 ```python
-resolve(spec) -> versioned_engine
-initial(spec) -> state
-advance(spec, state) -> next_state
-encode(spec, state) -> bytes
-decode(spec, payload) -> state
+load(payload) -> spec             # 未知的族或版本直接拒絕，不套用目前預設
+law(spec) -> Law                  # shape、dtype、encoding、grade 與下列函式
+law.initial() -> state
+law.step(state) -> next_state
+law.encode(state) / law.decode(raw)
+replay(law, end) -> states        # 觀察者只拿到不可改寫的複本
 ```
+
+| 實際位置 | 用途 |
+| --- | --- |
+| [worlds.py](../lab/worlds.py) | 族與版本的登記表。規劃、檢查點、保留、封存與窗口只使用這個介面 |
+| [volume.py](../lab/volume.py) | 3D 二元世界的規格、規則表與單步。規則寫成 `3D:B5/S4,5`，各邊 3 至 128 格 |
+| [batch.py](../lab/batch.py) | 實驗帳本：凍結檢查、預算、讓步、續跑、查證與計費。實驗只提供案例及純函式 |
+| [trace.py](../lab/trace.py) | 逐位元可重演世界的精確重複，以及用另一份實作查證 |
+
+目前接上 2D（schema 1、2）與 3D。連續場由 UL-037 接入，圖結構由 UL-039 接入。有隱藏狀態的世界還沒有案例，`grade` 不是 bitwise 時不能宣稱精確循環。2D 的規則表位於凍結的引擎，仍可被同一程序內的程式刻意改寫，靠獨立參照查出。
 
 只在具體模型需要時引入新型別。把純轉移與執行流程分開，允許模型內部自由表示。格網、圖及連續場不必繼承固定矩陣類別。檢驗器比較**所有會影響下一步的資訊**。例如含隨機生成器的演化僅有相同可見格子不足以證明循環。位元一致、指定誤差內一致、統計一致要分列。任何實驗定義都只是資料，不能從模型文字動態執行程式。
 

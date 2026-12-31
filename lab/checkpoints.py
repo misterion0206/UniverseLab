@@ -1,4 +1,4 @@
-"""Committed v1 grid checkpoints. Never infer progress from a directory listing."""
+"""Committed checkpoints for any registered family. Never infer progress from a directory listing."""
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -7,10 +7,7 @@ import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-import numpy as np
-
-from . import plans, writer, retention
-from .engine import initial, stepper
+from . import plans, writer, retention, worlds
 
 
 @dataclass(frozen=True)
@@ -36,8 +33,8 @@ def directory(db):
     return Path(path).parent / "checkpoints"
 
 
-def _digest(spec, job, attempt, tick, raw):
-    header = json.dumps([1, spec.world_id, spec.encoding, job, attempt, tick]).encode()
+def _digest(law, job, attempt, tick, raw):
+    header = json.dumps([1, law.spec.world_id, law.encoding, job, attempt, tick]).encode()
     return sha256(header + raw).hexdigest()
 
 
@@ -46,9 +43,8 @@ def recover(db, job):
     spec, plan = plans.read_plan(db, job)
     if not 0 <= run.tick <= plan.end:
         raise ValueError("Invalid progress")
-    world = spec.to_world()
+    law = worlds.law(spec)
     folder = directory(db)
-    size = int(np.prod(spec.shape_yx))
     rows = db.execute("""SELECT c.tick,c.attempt,c.digest FROM checkpoints c
         JOIN progress p USING(job,attempt,tick)
         WHERE c.job=? AND c.tick BETWEEN 1 AND ? ORDER BY c.tick DESC""", (job, run.tick))
@@ -58,22 +54,21 @@ def recover(db, job):
             continue
         try:
             with (folder / (digest + ".bin")).open("rb") as stream:
-                raw = stream.read(size + 1)
+                raw = stream.read(law.size + 1)
         except OSError:
             continue
-        if len(raw) == size and _digest(spec, job, attempt, base, raw) == digest:
-            state = np.frombuffer(raw, dtype=np.uint8).reshape(spec.shape_yx)
+        if len(raw) == law.size and _digest(law, job, attempt, base, raw) == digest:
+            state = law.decode(raw)
             break
     else:
         base = 0
-        state = initial(world)
-    step = stepper(world)
+        state = law.initial()
     for _ in range(base, run.tick):
-        state = step(state)
-    raw = state.tobytes()
+        state = law.step(state)
+    raw = law.encode(state)
     evidence = db.execute("SELECT attempt,digest FROM retention WHERE job=? AND tick=?",
                           (job, run.tick)).fetchone()
-    if evidence and _digest(spec, job, evidence[0], run.tick, raw) != evidence[1]:
+    if evidence and _digest(law, job, evidence[0], run.tick, raw) != evidence[1]:
         raise ValueError("Recovered state differs from committed evidence")
     return Recovery(run, base, raw)
 
@@ -88,15 +83,22 @@ def commit_chunk(db, previous, *, lease, boundary=lambda phase: None):
     recovered = recover(db, previous.job)
     if recovered.run != previous or previous.tick >= plan.end:
         raise ValueError("Stale or completed run")
-    state = np.frombuffer(recovered.state, dtype=np.uint8).reshape(spec.shape_yx)
-    step = stepper(spec.to_world())
+    law = worlds.law(spec)
+    state = law.decode(recovered.state)
     tick = min(previous.tick + 32, plan.end)
     for _ in range(previous.tick, tick):
-        state = step(state)
-    raw = state.tobytes()
-    digest = _digest(spec, previous.job, previous.attempt, tick, raw)
+        state = law.step(state)
+    raw = law.encode(state)
+    digest = _digest(law, previous.job, previous.attempt, tick, raw)
     folder = directory(db)
-    decision = retention.decide(db, folder.parent, previous.job, spec, tick, raw)
+    # A killed writer leaves its unfinished file behind, which would use up the capacity.
+    writer.check(db, lease)
+    for stray in folder.glob("tmp*.tmp"):
+        try:
+            stray.unlink()
+        except OSError:
+            pass  # Still open elsewhere. Try again at the next chunk.
+    decision = retention.decide(db, folder.parent, previous.job, law, tick, raw)
     if decision.tier == "D":
         folder.mkdir(exist_ok=True)
         with NamedTemporaryFile(dir=folder, suffix=".tmp", delete=False) as stream:
@@ -122,7 +124,8 @@ def commit_chunk(db, previous, *, lease, boundary=lambda phase: None):
             db.execute("INSERT INTO checkpoints VALUES(?,?,?,?)",
                        (result.job, result.attempt, tick, digest))
         retention.record(db, result, digest, decision, time.process_time_ns() - started,
-                         "complete" if tick == plan.end else "chunk", raw)
+                         "complete" if tick == plan.end else "chunk", raw,
+                         law.active(state))
         boundary("index")
         writer.check(db, lease)
     boundary("commit")

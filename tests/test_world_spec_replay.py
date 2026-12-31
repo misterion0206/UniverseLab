@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 
 import numpy as np
+import pytest
 
 from lab import engine
 from lab.verify import REFERENCE
@@ -49,13 +50,33 @@ def _pilot_fields(world, frames):
     }
 
 
-def test_full_pilot_from_saved_specs(tmp_path):
+# Every row belongs to exactly one part, so the parts can run side by side.
+PARTS = 4
+
+
+def _pilot():
     pilot = json.loads(REFERENCE.with_name("pilot-v1.json").read_text(encoding="utf-8"))
     assert sha256(REFERENCE.read_bytes()).hexdigest() == pilot["sha256"]
     with REFERENCE.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+        return pilot, list(csv.DictReader(f))
+
+
+def test_parts_cover_every_distinct_world():
+    pilot, rows = _pilot()
     assert len(rows) == pilot["rows"] == 640
     assert len({r["rule"] for r in rows}) == pilot["distinct_rules"] == 68
+    parts = [(r["rule"], int(r["seed"])) for k in range(PARTS) for r in rows[k::PARTS]]
+    assert sorted(parts) == sorted((r["rule"], int(r["seed"])) for r in rows)
+    ids = {WorldSpec.from_legacy(rule, seed, engine_version=pilot["engine"]).world_id
+           for rule, seed in parts}
+    assert len(ids) == 640
+
+
+@pytest.mark.parametrize("part", range(PARTS))
+def test_full_pilot_from_saved_specs(tmp_path, part):
+    pilot, rows = _pilot()
+    rows = rows[part::PARTS]
+    assert len(rows) == 640 // PARTS
 
     ids = set()
     for row in rows:

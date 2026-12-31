@@ -36,14 +36,19 @@ def check():
             else:
                 raise RuntimeError("No job completed. Check free disk (30 GiB), RAM and CPU.")
             if os.name == "nt":
-                subprocess.run(["cmd", "/c", "Stop.cmd"], env=env, check=True)
+                subprocess.run(["cmd", "/c", r".\Stop.cmd"], env=env, check=True)
             else:
                 Path(folder, ".stop").touch()
             assert server.wait(15) == 0
         finally:
             if server.poll() is None:
-                server.terminate()
-                server.wait()
+                # A killed server would leave its worker behind, so ask first.
+                Path(folder, ".stop").touch()
+                try:
+                    server.wait(15)
+                except subprocess.TimeoutExpired:
+                    server.terminate()
+                    server.wait()
 
 
 if __name__ == "__main__":

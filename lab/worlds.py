@@ -1,0 +1,117 @@
+"""One execution interface for every world family. Specifications stay pure data.
+
+Planning, checkpoints, retention and replay use only load, law and replay. A new family adds
+its own module and one FAMILIES entry. It never edits the law of another family.
+"""
+from collections.abc import Callable
+from dataclasses import dataclass
+import json
+from math import prod
+
+import numpy as np
+
+from . import engine, volume
+from .density import DensityWorld
+from .volume import VolumeWorld
+from .world_spec import WorldSpec
+
+GRID = "binary-outer-totalistic-2d"
+
+
+@dataclass(frozen=True)
+class Law:
+    """Executable view of one immutable specification."""
+    spec: object
+    shape: tuple[int, ...]
+    dtype: str      # Explicit byte order, for example |u1 or <f8.
+    encoding: str
+    grade: str      # bitwise, tolerance or statistical. See docs/METHODS.md.
+    initial: Callable
+    step: Callable
+    valid: Callable   # Whether decoded values belong to the family.
+    active: Callable  # Count of active cells, or None where that has no meaning.
+
+    @property
+    def size(self):
+        return prod(self.shape) * np.dtype(self.dtype).itemsize
+
+    def encode(self, state):
+        if state.dtype.str != self.dtype or state.shape != self.shape:
+            raise ValueError("State does not match its family")
+        if not self.valid(state):
+            raise ValueError("State outside its family's domain")
+        return state.tobytes()
+
+    def decode(self, raw):
+        if len(raw) != self.size:
+            raise ValueError("Wrong state size")
+        state = np.frombuffer(raw, dtype=self.dtype).reshape(self.shape)
+        if not self.valid(state):
+            raise ValueError("State outside its family's domain")
+        return state
+
+
+def _binary(spec, shape, initial, step):
+    return Law(spec, shape, "|u1", "row-major-uint8", "bitwise", initial, step,
+               valid=lambda a: bool((a <= 1).all()), active=lambda a: int(a.sum()))
+
+
+def _grid(spec):
+    world = spec.to_world()
+    return _binary(spec, spec.shape_yx, lambda: engine.initial(world), engine.stepper(world))
+
+
+def _density(spec):
+    lut = engine.table(spec.rule)
+    return _binary(spec, (engine.H, engine.W), spec.initial, lambda a: engine.grid_step(a, lut))
+
+
+def _volume(spec):
+    lut = volume.table(spec.rule)
+    return _binary(spec, spec.shape_zyx, spec.initial, lambda a: volume.step(a, lut))
+
+
+# (family, schema) of the stored document -> specification type and builder.
+FAMILIES = {
+    (GRID, 1): (WorldSpec, _grid),
+    (GRID, 2): (DensityWorld, _density),
+    (volume.FAMILY, 1): (VolumeWorld, _volume),
+}
+# What a researcher may propose. The host adds the seed. Starts and sizes stay at the default.
+PROPOSABLE = {GRID: WorldSpec, volume.FAMILY: VolumeWorld}
+
+
+def load(payload):
+    """Restore a specification. Unknown families never fall back to a current default."""
+    try:
+        document = json.loads(payload)
+        key = document["family"], document["schema"]
+        kind = FAMILIES.get(key)
+    except (ValueError, KeyError, TypeError, RecursionError) as error:
+        raise ValueError("Unreadable world specification") from error
+    if kind is None:
+        raise ValueError(f"Unsupported world family or schema: {key!r}")
+    return kind[0].from_bytes(payload)
+
+
+def law(spec):
+    for kind, build in FAMILIES.values():
+        if type(spec) is kind:
+            return build(spec)
+    raise ValueError(f"No law for {type(spec).__name__}")
+
+
+def replay(law, end):
+    """Every state from birth to end, inclusive.
+
+    The observer gets a copy over immutable bytes, so nothing it does can steer the world.
+    """
+    state = law.initial()
+    yield _copy(state)
+    for _ in range(end):
+        state = law.step(state)
+        yield _copy(state)
+
+
+def _copy(state):
+    return np.frombuffer(state.tobytes(), dtype=state.dtype).reshape(state.shape)

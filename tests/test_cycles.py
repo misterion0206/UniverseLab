@@ -39,10 +39,19 @@ def test_index_limit():
         scan(WorldSpec("B3/S23", 1), 512, index_limit=16384)
 
 
-def test_posthoc_recurrence():
+# Rows 0, 4, 8 and so on form part 0. Found and not found within 256 steps.
+PARTS = ((42, 118), (42, 118), (41, 119), (41, 119))
+
+
+def test_parts_add_up():
+    assert tuple(map(sum, zip(*PARTS))) == (166, 474)
+
+
+@pytest.mark.parametrize("part", range(len(PARTS)))
+def test_posthoc_recurrence(part):
     found = absent = peak = 0
     with REFERENCE.open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
+        for row in list(csv.DictReader(stream))[part::len(PARTS)]:
             spec = WorldSpec(row["rule"], int(row["seed"]))
             result = scan(spec, 256)
             assert result.cycle == reference(spec, 256), spec
@@ -52,4 +61,4 @@ def test_posthoc_recurrence():
             else:
                 absent += 1
     print(f"repeated={found} undetected={absent} peak_index_bytes={peak}")
-    assert (found, absent) == (166, 474)
+    assert (found, absent) == PARTS[part]
