@@ -11,7 +11,8 @@ from lab.world_spec import WorldSpec
 
 
 @pytest.fixture
-def db(tmp_path):
+def db(tmp_path, monkeypatch):
+    monkeypatch.setattr(cp.retention, 'RESERVE', 0)
     with closing(sqlite3.connect(tmp_path / "runs.db")) as db:
         cp.initialize(db)
         for i, job in enumerate(("a", "b"), 1):

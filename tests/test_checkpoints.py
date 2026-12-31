@@ -13,6 +13,11 @@ from lab.world_spec import WorldSpec
 SPEC = WorldSpec("B3/S23", 1)
 
 
+@pytest.fixture(autouse=True)
+def isolated_capacity(monkeypatch):
+    monkeypatch.setattr(cp.retention, "RESERVE", 0)
+
+
 def prepare(path):
     with closing(sqlite3.connect(path)) as db:
         cp.initialize(db)
@@ -33,6 +38,7 @@ cp.initialize(db)
 def interrupt(phase):
     if phase == sys.argv[2]:
         os._exit(42)
+cp.retention.RESERVE = 0
 writer.time.time = lambda: 1000  # Expired when the parent reopens the database.
 with writer.hold(db) as lease:
     cp.commit_chunk(db, plans.latest(db, 'a'), lease=lease, boundary=interrupt)

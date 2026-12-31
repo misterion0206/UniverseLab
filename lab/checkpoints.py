@@ -3,12 +3,13 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import os
+import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-from . import plans, writer
+from . import plans, writer, retention
 from .engine import initial, stepper
 
 
@@ -22,6 +23,7 @@ class Recovery:
 def initialize(db):
     plans.initialize(db)
     writer.initialize(db)
+    retention.initialize(db)
     db.execute("""CREATE TABLE IF NOT EXISTS checkpoints(
         job TEXT NOT NULL REFERENCES observations(job), attempt INTEGER NOT NULL,
         tick INTEGER NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(job,tick))""")
@@ -68,7 +70,12 @@ def recover(db, job):
     step = stepper(world)
     for _ in range(base, run.tick):
         state = step(state)
-    return Recovery(run, base, state.tobytes())
+    raw = state.tobytes()
+    evidence = db.execute("SELECT attempt,digest FROM retention WHERE job=? AND tick=?",
+                          (job, run.tick)).fetchone()
+    if evidence and _digest(spec, job, evidence[0], run.tick, raw) != evidence[1]:
+        raise ValueError("Recovered state differs from committed evidence")
+    return Recovery(run, base, raw)
 
 
 def commit_chunk(db, previous, *, lease, boundary=lambda phase: None):
@@ -76,6 +83,7 @@ def commit_chunk(db, previous, *, lease, boundary=lambda phase: None):
     if db.in_transaction:
         raise ValueError("Dedicated connection required")
     writer.check(db, lease)
+    started = time.process_time_ns()
     spec, plan = plans.read_plan(db, previous.job)
     recovered = recover(db, previous.job)
     if recovered.run != previous or previous.tick >= plan.end:
@@ -88,27 +96,33 @@ def commit_chunk(db, previous, *, lease, boundary=lambda phase: None):
     raw = state.tobytes()
     digest = _digest(spec, previous.job, previous.attempt, tick, raw)
     folder = directory(db)
-    folder.mkdir(exist_ok=True)
-    with NamedTemporaryFile(dir=folder, suffix=".tmp", delete=False) as stream:
-        stream.write(raw)
-        boundary("write")
-        stream.flush()
-        os.fsync(stream.fileno())
-        boundary("sync")
-    target = folder / (digest + ".bin")
+    decision = retention.decide(db, folder.parent, previous.job, spec, tick, raw)
+    if decision.tier == "D":
+        folder.mkdir(exist_ok=True)
+        with NamedTemporaryFile(dir=folder, suffix=".tmp", delete=False) as stream:
+            stream.write(raw)
+            boundary("write")
+            stream.flush()
+            os.fsync(stream.fileno())
+            boundary("sync")
+        target = folder / (digest + ".bin")
     with db:
         db.execute("BEGIN IMMEDIATE")
         if plans.latest(db, previous.job) != previous:
             raise ValueError("Stale run")
         writer.check(db, lease)
-        os.replace(stream.name, target)
-        boundary("rename")
-        with target.open("rb") as saved:
-            if saved.read(len(raw) + 1) != raw:
-                raise ValueError("Checkpoint verification failed")
+        if decision.tier == "D":
+            os.replace(stream.name, target)
+            boundary("rename")
+            with target.open("rb") as saved:
+                if saved.read(len(raw) + 1) != raw:
+                    raise ValueError("Checkpoint verification failed")
         result = plans._record(db, previous.job, previous.attempt, tick)
-        db.execute("INSERT INTO checkpoints VALUES(?,?,?,?)",
-                   (result.job, result.attempt, tick, digest))
+        if decision.tier == "D":
+            db.execute("INSERT INTO checkpoints VALUES(?,?,?,?)",
+                       (result.job, result.attempt, tick, digest))
+        retention.record(db, result, digest, decision, time.process_time_ns() - started,
+                         "complete" if tick == plan.end else "chunk", raw)
         boundary("index")
         writer.check(db, lease)
     boundary("commit")
