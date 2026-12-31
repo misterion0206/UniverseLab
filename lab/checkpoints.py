@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-from . import plans
+from . import plans, writer
 from .engine import initial, stepper
 
 
@@ -21,6 +21,7 @@ class Recovery:
 
 def initialize(db):
     plans.initialize(db)
+    writer.initialize(db)
     db.execute("""CREATE TABLE IF NOT EXISTS checkpoints(
         job TEXT NOT NULL REFERENCES observations(job), attempt INTEGER NOT NULL,
         tick INTEGER NOT NULL, digest TEXT NOT NULL, PRIMARY KEY(job,tick))""")
@@ -70,10 +71,11 @@ def recover(db, job):
     return Recovery(run, base, state.tobytes())
 
 
-def commit_chunk(db, previous, *, boundary=lambda phase: None):
+def commit_chunk(db, previous, *, lease, boundary=lambda phase: None):
     """Execute at most 32 transitions. Boundary hook is for fault injection."""
     if db.in_transaction:
         raise ValueError("Dedicated connection required")
+    writer.check(db, lease)
     spec, plan = plans.read_plan(db, previous.job)
     recovered = recover(db, previous.job)
     if recovered.run != previous or previous.tick >= plan.end:
@@ -98,6 +100,7 @@ def commit_chunk(db, previous, *, boundary=lambda phase: None):
         db.execute("BEGIN IMMEDIATE")
         if plans.latest(db, previous.job) != previous:
             raise ValueError("Stale run")
+        writer.check(db, lease)
         os.replace(stream.name, target)
         boundary("rename")
         with target.open("rb") as saved:
@@ -107,5 +110,6 @@ def commit_chunk(db, previous, *, boundary=lambda phase: None):
         db.execute("INSERT INTO checkpoints VALUES(?,?,?,?)",
                    (result.job, result.attempt, tick, digest))
         boundary("index")
+        writer.check(db, lease)
     boundary("commit")
     return result

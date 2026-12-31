@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from lab import checkpoints as cp, plans
+from lab import checkpoints as cp, plans, writer
 from lab.engine import replay
 from lab.world_spec import WorldSpec
 
@@ -17,7 +17,8 @@ def prepare(path):
     with closing(sqlite3.connect(path)) as db:
         cp.initialize(db)
         run = plans.start(db, "a", SPEC, plans.ObservationPlan(65))
-        return cp.commit_chunk(db, run)
+        with writer.hold(db) as lease:
+            return cp.commit_chunk(db, run, lease=lease)
 
 
 @pytest.mark.parametrize("phase", ["write", "sync", "rename", "index", "commit"])
@@ -26,13 +27,15 @@ def test_process_loss(tmp_path, phase):
     prepare(path)
     script = """
 import os, sqlite3, sys
-from lab import checkpoints as cp, plans
+from lab import checkpoints as cp, plans, writer
 db = sqlite3.connect(sys.argv[1])
 cp.initialize(db)
 def interrupt(phase):
     if phase == sys.argv[2]:
         os._exit(42)
-cp.commit_chunk(db, plans.latest(db, 'a'), boundary=interrupt)
+writer.time.time = lambda: 1000  # Expired when the parent reopens the database.
+with writer.hold(db) as lease:
+    cp.commit_chunk(db, plans.latest(db, 'a'), lease=lease, boundary=interrupt)
 """
     child = subprocess.run([sys.executable, "-c", script, str(path), phase], timeout=30)
     assert child.returncode == 42
@@ -47,8 +50,9 @@ cp.commit_chunk(db, plans.latest(db, 'a'), boundary=interrupt)
         if phase in ("rename", "index"):
             assert len(list(cp.directory(db).glob("*.bin"))) == 2
         run = recovered.run
-        while run.tick < 65:
-            run = cp.commit_chunk(db, run)
+        with writer.hold(db) as lease:
+            while run.tick < 65:
+                run = cp.commit_chunk(db, run, lease=lease)
         assert cp.recover(db, "a").state == expected[65].tobytes()
         assert db.execute("SELECT count(*) FROM checkpoints").fetchone() == (3,)
 
@@ -58,7 +62,8 @@ def test_bad_checkpoints_and_stale_commit(tmp_path):
     first = prepare(path)
     with closing(sqlite3.connect(path)) as db:
         cp.initialize(db)
-        second = cp.commit_chunk(db, first)
+        with writer.hold(db) as lease:
+            second = cp.commit_chunk(db, first, lease=lease)
         paths = [cp.directory(db) / (r[0] + ".bin") for r in
                  db.execute("SELECT digest FROM checkpoints ORDER BY tick")]
         paths[1].write_bytes(paths[0].read_bytes())
@@ -66,8 +71,8 @@ def test_bad_checkpoints_and_stale_commit(tmp_path):
         assert cp.recover(db, "a") == cp.Recovery(second, 32, state)
         paths[0].unlink()
         assert cp.recover(db, "a") == cp.Recovery(second, 0, state)
-        with pytest.raises(ValueError, match="Stale"):
-            cp.commit_chunk(db, first)
+        with writer.hold(db) as lease, pytest.raises(ValueError, match="Stale"):
+            cp.commit_chunk(db, first, lease=lease)
 
         def corrupt(phase):
             if phase == "rename":
@@ -75,6 +80,6 @@ def test_bad_checkpoints_and_stale_commit(tmp_path):
                     if p not in paths:
                         p.write_bytes(b"partial")
 
-        with pytest.raises(ValueError, match="verification"):
-            cp.commit_chunk(db, second, boundary=corrupt)
+        with writer.hold(db) as lease, pytest.raises(ValueError, match="verification"):
+            cp.commit_chunk(db, second, lease=lease, boundary=corrupt)
         assert cp.recover(db, "a") == cp.Recovery(second, 0, state)
