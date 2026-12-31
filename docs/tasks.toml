@@ -406,7 +406,7 @@ stage = "M3"
 track = "A"
 origin = "原案 UL-031 的研究部分"
 depends = ["UL-035"]
-status = "active"
+status = "done"
 question = "同 UL-035"
 deliver = "docs/experiments/004-results.md、004-results.csv、004-ledger.json、004-analysis.json、reference/exp004_recheck.py"
 accept = "與 UL-031 相同的完整度與獨立覆核"
@@ -414,8 +414,8 @@ falsify = "依 UL-035 凍結的判準"
 budget = "依 UL-035 凍結"
 tests = "tests/test_exp004_recheck.py。第三份實作重算 3542400 幀，零差異"
 result = "依凍結判準三項都支持。39 條規則增加、0 條減少、249 條沒有檢出差別。覆核推翻初稿對全滅的歸因，已更正。見 docs/experiments/004-results.md"
-next = "整合到 main 並驗收後改為完成。後續問題是固定初始開啟格數，另立研究"
-commit = []
+next = "後續問題是固定初始開啟格數，另立研究，不改本實驗判準"
+commit = ["1f8aa47"]
 
 [[task]]
 id = "UL-037"
@@ -424,15 +424,15 @@ stage = "M3"
 track = "A"
 origin = "任務書 M3-C。G16、G17"
 depends = ["UL-034"]
-status = "planned"
+status = "active"
 question = "數值結果有多少來自法則，多少來自步長與精度？"
-deliver = "連續場規格、浮點原值編碼、收斂報告"
+deliver = "lab/field.py、lab/field_calibration.py、reference/field_reference.py、docs/experiments/field-calibration.md"
 accept = "步長減半的誤差隨步長下降且階數與積分法一致。float32 與 float64 的分歧時間有紀錄。容差在正式試驗前凍結"
 falsify = "誤差不隨步長下降，或用量化畫面也能宣稱精確循環"
 budget = "校準 300 CPU 秒內"
-tests = ""
-result = ""
-next = "定義步長、積分法與狀態編碼"
+tests = "tests/test_field.py"
+result = "24 組隨機參數的步長減半階數為 4.03 至 4.25。float32 首次分歧最早在 2192 步。容差 0.001 與 1024 步期限已固定"
+next = "通過 CI 並整合後改為完成"
 commit = []
 
 [[task]]
@@ -460,15 +460,15 @@ stage = "M3"
 track = "A"
 origin = "任務書 M3-D。G16"
 depends = ["UL-034"]
-status = "planned"
+status = "active"
 question = "結果是否只取決於連接關係，而非編號或畫面位置？"
-deliver = "圖規格、拓樸生成器、獨立參照"
+deliver = "lab/graph.py、reference/graph_reference.py"
 accept = "節點置換後映回逐點相同，布局座標不在規格與轉移輸入內，中斷恢復相同"
 falsify = "改變編號或布局會改變映回後的狀態"
 budget = "測試一分鐘內"
-tests = ""
-result = ""
-next = "定義拓樸生成與隱藏狀態的保存"
+tests = "tests/test_graph.py"
+result = "三種拓樸與一層隱藏狀態接入共用介面。節點重新編號後逐點相同，隱藏層隨檢查點恢復"
+next = "通過 CI 並整合後改為完成"
 commit = []
 
 [[task]]

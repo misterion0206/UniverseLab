@@ -10,8 +10,10 @@ from math import prod
 
 import numpy as np
 
-from . import engine, volume
+from . import engine, field, graph, volume
 from .density import DensityWorld
+from .field import FieldWorld
+from .graph import GraphWorld
 from .volume import VolumeWorld
 from .world_spec import WorldSpec
 
@@ -71,11 +73,27 @@ def _volume(spec):
     return _binary(spec, spec.shape_zyx, spec.initial, lambda a: volume.step(a, lut))
 
 
+def _field(spec):
+    # Raw floating-point values are the state. A rounded picture never stands in for them.
+    return Law(spec, spec.shape, field.DTYPES[spec.precision], "species-row-major-ieee754",
+               "tolerance", spec.initial, field.stepper(spec), valid=field.valid,
+               active=lambda a: None)
+
+
+def _graph(spec):
+    # The hidden earlier layer belongs to the state. Only the visible one counts as active.
+    step = graph.stepper(spec.edges(), spec.shape[1], spec.rule, spec.memory)
+    return Law(spec, spec.shape, "|u1", "layers-by-node-uint8", "bitwise", spec.initial, step,
+               valid=lambda a: bool((a <= 1).all()), active=lambda a: int(a[0].sum()))
+
+
 # (family, schema) of the stored document -> specification type and builder.
 FAMILIES = {
     (GRID, 1): (WorldSpec, _grid),
     (GRID, 2): (DensityWorld, _density),
     (volume.FAMILY, 1): (VolumeWorld, _volume),
+    (field.FAMILY, 1): (FieldWorld, _field),
+    (graph.FAMILY, 1): (GraphWorld, _graph),
 }
 # What a researcher may propose. The host adds the seed. Starts and sizes stay at the default.
 PROPOSABLE = {GRID: WorldSpec, volume.FAMILY: VolumeWorld}
