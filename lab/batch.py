@@ -142,6 +142,11 @@ def read(db, experiment, row):
     return record, stream, sha256(sha256(text.encode()).digest() + stream).hexdigest()
 
 
+def sealed(evidence, report):
+    """One digest over the verified evidence and the stored text of its report."""
+    return sha256(f"{evidence}\n{report}".encode()).hexdigest()
+
+
 def pressure(folder):
     """Name the first shared resource the batch must yield, if any."""
     if psutil.cpu_percent() > 80:
@@ -172,13 +177,14 @@ def verified(db, experiment, rows):
         raise ValueError("Ledger belongs to another design")
     done = {key for key, in db.execute(
         "SELECT key FROM attempts WHERE phase='verify' AND status='done'")}
-    checked, out = dict(db.execute("SELECT key,evidence FROM checks")), {}
+    checked, out = {k: v for k, *v in db.execute("SELECT key,evidence,report FROM checks")}, {}
     for row in rows:
         key = row["key"]
         out[key] = None
         if key in done:
             out[key], _, evidence = read(db, experiment, row)
-            if checked.get(key) != evidence:
+            seal, report = checked.get(key, (None, ""))
+            if seal != sealed(evidence, report):
                 raise ValueError(f"Evidence of {key} is not what was verified")
     return out
 
@@ -213,6 +219,13 @@ def run(experiment, folder, phase, *, patience=60, poll=5):
                 return db.execute("INSERT INTO attempts(phase,key,status,design) VALUES(?,?,?,?)",
                                   (kind, key, "running", design)).lastrowid
 
+        def halt(reason):
+            """Stop before a case begins. Kept in the ledger, at no cost of its own."""
+            with db:
+                db.execute("""INSERT INTO attempts(phase,key,status,detail,cpu,elapsed,design)
+                              VALUES('setup','','stopped',?,0,0,?)""", (f"{phase}: {reason}", design))
+            raise Stopped(reason)
+
         ident = begin("setup", "")
         with db:
             finish(ident, "overhead", phase)
@@ -222,7 +235,7 @@ def run(experiment, folder, phase, *, patience=60, poll=5):
             observed = {key for key, in db.execute(
                 "SELECT key FROM attempts WHERE phase='observe' AND status='done'")}
             if not {row["key"] for row in rows} <= observed:
-                raise Stopped("Observe every case first")
+                halt("Observe every case first")
             stored = {key for key, in db.execute("SELECT key FROM observations")}
             for row in rows:
                 if row["key"] not in stored:
@@ -240,7 +253,7 @@ def run(experiment, folder, phase, *, patience=60, poll=5):
             waited = 0
             while True:
                 if (folder / "pause").exists():
-                    raise Stopped("Paused")
+                    halt("Paused")
                 if waited == 0 and sampled is not None and monotonic() - sampled < poll:
                     break
                 reason = pressure(folder)
@@ -248,7 +261,7 @@ def run(experiment, folder, phase, *, patience=60, poll=5):
                 if reason is None:
                     break
                 if waited >= patience:
-                    raise Stopped(f"Yielded to {reason}")
+                    halt(f"Yielded to {reason}")
                 pause = min(poll, patience - waited)
                 sleep(pause)
                 waited += pause
@@ -256,10 +269,10 @@ def run(experiment, folder, phase, *, patience=60, poll=5):
             cpu, wall = db.execute("SELECT total(cpu),total(elapsed) FROM attempts").fetchone()
             used = sum(p.stat().st_size for p in folder.rglob("*") if p.is_file())
             if used > budget.storage - MiB:
-                raise Stopped("Storage budget reached")
+                halt("Storage budget reached")
             # Leave room for a whole case, because a lost one is charged at its limit.
             if cpu + budget.case_cpu_s > budget.cpu_s or wall + budget.case_wall_s > budget.wall_s:
-                raise Stopped("Time budget reached")
+                halt("Time budget reached")
 
             def guard():
                 case_cpu, case_wall = spent()
@@ -290,7 +303,8 @@ def run(experiment, folder, phase, *, patience=60, poll=5):
                         report = json.dumps(experiment.verify(row, record, stream, guard),
                                             allow_nan=False)
                         fits(len(report))
-                        db.execute("INSERT INTO checks VALUES(?,?,?)", (key, evidence, report))
+                        db.execute("INSERT INTO checks VALUES(?,?,?)",
+                                   (key, sealed(evidence, report), report))
                     guard()
                     finish(ident, "done", None)
             except BaseException as error:
@@ -308,6 +322,18 @@ def connect(folder):
     """Read-only view of a ledger."""
     path = Path(folder).resolve() / "ledger.db"
     return closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True))
+
+
+def summary(db):
+    """Whole-ledger use, start-up included, and every stop or unfinished attempt."""
+    names = ("phase", "status", "attempts", "cpu_s", "elapsed_s", "peak_bytes")
+    use = db.execute("""SELECT phase,status,count(*),round(total(cpu),6),round(total(elapsed),6),
+                        max(peak) FROM attempts GROUP BY 1,2 ORDER BY 1,2""").fetchall()
+    unfinished = db.execute("""SELECT id,phase,key,status,detail FROM attempts
+                               WHERE status NOT IN ('done','overhead') ORDER BY id""").fetchall()
+    return dict(use=[dict(zip(names, line)) for line in use],
+                unfinished=[dict(zip(("id", "phase", "key", "status", "detail"), line))
+                            for line in unfinished])
 
 
 def status(folder):

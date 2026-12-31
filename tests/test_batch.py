@@ -164,7 +164,9 @@ def test_damage_and_false_claims_are_quarantined(tmp_path, sql, message):
     "UPDATE observations SET record=json_set(record,'$.final_on',9999)",
     "UPDATE observations SET record=json_remove(record,'$.cycle')",
     "UPDATE observations SET record='[]'",
-    "DELETE FROM observations", "DELETE FROM checks", "UPDATE checks SET evidence='x'"])
+    "DELETE FROM observations", "DELETE FROM checks",
+    "UPDATE checks SET evidence='x'",
+    "UPDATE checks SET report='{}'"])
 def test_evidence_changed_after_verification_is_never_exported(tmp_path, sql):
     batch.run(experiment(CUBES), tmp_path, "observe")
     batch.run(experiment(CUBES), tmp_path, "verify")
@@ -292,6 +294,9 @@ def test_pressure_is_checked_before_the_first_case(tmp_path, monkeypatch):
     monkeypatch.setattr(batch, "pressure", lambda folder: "CPU")
     with pytest.raises(batch.Stopped, match="Yielded"):
         batch.run(experiment(CUBES), tmp_path, "observe", patience=0)
+    with batch.connect(tmp_path) as db:
+        stop, = batch.summary(db)["unfinished"]
+    assert (stop["status"], stop["detail"]) == ("stopped", "observe: Yielded to CPU")
     assert query(tmp_path, "SELECT count(*) FROM observations") == [(0,)]
 
 
