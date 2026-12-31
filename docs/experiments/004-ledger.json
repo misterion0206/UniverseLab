@@ -1,0 +1,29 @@
+{
+ "use": [
+  {
+   "phase": "observe",
+   "status": "done",
+   "attempts": 3456,
+   "cpu_s": 288.5625,
+   "elapsed_s": 315.999,
+   "peak_bytes": 70619136
+  },
+  {
+   "phase": "setup",
+   "status": "overhead",
+   "attempts": 2,
+   "cpu_s": 0.75,
+   "elapsed_s": 1.765,
+   "peak_bytes": 70975488
+  },
+  {
+   "phase": "verify",
+   "status": "done",
+   "attempts": 3456,
+   "cpu_s": 670.515625,
+   "elapsed_s": 730.667,
+   "peak_bytes": 70975488
+  }
+ ],
+ "unfinished": []
+}

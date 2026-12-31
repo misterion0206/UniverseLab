@@ -1,0 +1,145 @@
+{
+ "experiment": "EXP-004",
+ "end": 1024,
+ "alpha": 0.01,
+ "margin": 0.05,
+ "margin_alpha": 0.025,
+ "stake": 0.7,
+ "missing": 0,
+ "primary": {
+  "verdict": "supported",
+  "pair": [
+   "small",
+   "base"
+  ],
+  "complete": true,
+  "rules": 288,
+  "positive": 39,
+  "negative": 0,
+  "zero": 249,
+  "mean": 0.08246527777777778,
+  "approximate_interval": [
+   0.05553529043504935,
+   0.10939526512050621
+  ],
+  "sign_p": 3.637978807091713e-12,
+  "margin_p": {
+   "below_upper": 1.0,
+   "above_lower": 1.0261824235471169e-10,
+   "above_upper": 0.02702856648128872,
+   "below_lower": 1.0
+  }
+ },
+ "secondary": {
+  "count": {
+   "verdict": "supported",
+   "pair": [
+    "small",
+    "flat"
+   ],
+   "complete": true,
+   "rules": 288,
+   "positive": 37,
+   "negative": 0,
+   "zero": 251,
+   "mean": 0.06944444444444445,
+   "approximate_interval": [
+    0.04559706922140139,
+    0.09329181966748751
+   ],
+   "sign_p": 1.4551915228366852e-11,
+   "margin_p": {
+    "below_upper": 1.0,
+    "above_lower": 6.872826733794465e-10,
+    "above_upper": 0.2007562534550013,
+    "below_lower": 1.0
+   }
+  },
+  "form": {
+   "verdict": "supported",
+   "pair": [
+    "flat",
+    "base"
+   ],
+   "complete": true,
+   "rules": 288,
+   "positive": 13,
+   "negative": 6,
+   "zero": 269,
+   "mean": 0.013020833333333334,
+   "approximate_interval": [
+    -0.00020505208651246803,
+    0.026246718753179136
+   ],
+   "sign_p": 0.1670684814453125,
+   "margin_p": {
+    "below_upper": 0.002468995749187264,
+    "above_lower": 8.084102976818869e-06,
+    "above_upper": 1.0,
+    "below_lower": 1.0
+   }
+  }
+ },
+ "controls": {
+  "cases": 864,
+  "told_apart": {
+   "open_boundary": 686,
+   "birth_at_4": 864,
+   "birth_edge": 386,
+   "other_start": 864
+  }
+ },
+ "descriptive": {
+  "note": "Registered as description. Cannot change a verdict.",
+  "detected": {
+   "small": 974,
+   "flat": 894,
+   "base": 879
+  },
+  "end_state": {
+   "small": {
+    "fixed_empty": 542,
+    "fixed_nonempty": 290,
+    "not_detected": 178,
+    "period_2": 82,
+    "period_3_or_more": 60
+   },
+   "flat": {
+    "fixed_empty": 442,
+    "fixed_nonempty": 281,
+    "not_detected": 258,
+    "period_2": 80,
+    "period_3_or_more": 91
+   },
+   "base": {
+    "fixed_empty": 442,
+    "fixed_nonempty": 282,
+    "not_detected": 273,
+    "period_2": 74,
+    "period_3_or_more": 81
+   }
+  },
+  "windows": {
+   "128": {
+    "size": 0.0703125,
+    "count": 0.0720486111111111,
+    "form": -0.001736111111111111
+   },
+   "256": {
+    "size": 0.0720486111111111,
+    "count": 0.06684027777777778,
+    "form": 0.005208333333333333
+   },
+   "512": {
+    "size": 0.0763888888888889,
+    "count": 0.06684027777777778,
+    "form": 0.009548611111111112
+   },
+   "1024": {
+    "size": 0.08246527777777778,
+    "count": 0.06944444444444445,
+    "form": 0.013020833333333334
+   }
+  }
+ }
+}

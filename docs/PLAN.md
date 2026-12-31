@@ -19,7 +19,7 @@ A 提供可追溯資料，B 只能設計新世界與安排觀測。B 改善時�
 | 你要回答的問題 | 規格與驗收 |
 |---|---|
 | 世界如何保持不受干預，舊實驗如何延續？ | [架構與 M1 工作單](ARCHITECTURE.md) · [歷史決策](DECISIONS.md) |
-| 觀測有沒有漏失？如何辨認新現象？ | [先導研究](RESEARCH.md) · [EXP-002 結果](experiments/002-results.md) · [EXP-003 結果](experiments/003-results.md) · [研究方法](METHODS.md) |
+| 觀測有沒有漏失？如何辨認新現象？ | [先導研究](RESEARCH.md) · [EXP-002 結果](experiments/002-results.md) · [EXP-003 結果](experiments/003-results.md) · [EXP-004 結果](experiments/004-results.md) · [研究方法](METHODS.md) |
 | 現成工具如何交棒？誰可以改程式？ | [自主研究員](SCIENTIST.md) · [預算和自動發布](OPERATIONS.md) |
 | 從隨機權重到自研通用語言模型的路怎麼走？ | [自研模型與獨立性驗收](FROM_SCRATCH.md) |
 | 如何全天運行、看懂結果、從失敗接續？ | [運行與復原](OPERATIONS.md) · [觀測、學習與傳承](CONTINUITY.md) |
