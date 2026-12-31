@@ -2,6 +2,8 @@
 from contextlib import closing
 import csv
 import io
+import json
+from pathlib import Path
 import sqlite3
 
 import pytest
@@ -94,3 +96,21 @@ def test_export_matches_ledger(tmp_path, monkeypatch):
         db.execute("UPDATE attempts SET status='failed' WHERE phase='verify' AND key='C0-low'")
     with pytest.raises(ValueError, match="Unreconciled"):
         public()
+
+
+def test_published_files_agree():
+    root = Path(__file__).resolve().parents[1] / "docs/experiments"
+    load = lambda name: json.loads((root / name).read_text(encoding="utf-8"))
+    pairs = load("003-panel.json")["pairs"]
+    with (root / "003-results.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    result = analyze(pairs, rows)
+    assert json.loads(json.dumps(result)) == load("003-analysis.json")
+    assert len(rows) == len({row["world"] for row in rows}) == 768
+    changed = [rule for rule, gain in result["primary"]["by_rule"].items() if gain]
+    assert changed == ["B34578/S0578", "B347/S456"]
+    cases = load("003-controls.json")["cases"]
+    assert set(cases) == {f"{p['pair']}-{level}" for p in pairs if p["scalar_check"] for level in CUTOFFS}
+    assert all(c["right_law"] is None and c["other_density"] == 0 for c in cases.values())
+    # This start has no cell that depends on the wrap, so it cannot tell the borders apart.
+    assert [k for k, c in cases.items() if c["dead_border"] != 1] == ["R07-S1-low"]

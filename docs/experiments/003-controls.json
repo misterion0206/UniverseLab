@@ -1,0 +1,486 @@
+{
+ "note": "Added after the freeze. Value is the first rejecting step, null means accepted.",
+ "steps": 64,
+ "cases": {
+  "R01-S6-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R01-S6-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R01-S6-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R02-S1-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R02-S1-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R02-S1-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R03-S3-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R03-S3-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R03-S3-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R04-S3-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R04-S3-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R04-S3-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R05-S6-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R05-S6-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R05-S6-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R06-S4-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R06-S4-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R06-S4-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R07-S1-low": {
+   "right_law": null,
+   "dead_border": null,
+   "other_density": 0
+  },
+  "R07-S1-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R07-S1-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R08-S2-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R08-S2-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R08-S2-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R09-S4-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R09-S4-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R09-S4-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R10-S5-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R10-S5-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R10-S5-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R11-S3-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R11-S3-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R11-S3-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R12-S5-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R12-S5-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R12-S5-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R13-S6-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R13-S6-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R13-S6-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R14-S5-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R14-S5-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R14-S5-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R15-S8-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R15-S8-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R15-S8-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R16-S4-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R16-S4-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R16-S4-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R17-S3-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R17-S3-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R17-S3-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R18-S1-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R18-S1-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R18-S1-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R19-S7-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R19-S7-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R19-S7-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R20-S5-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R20-S5-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R20-S5-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R21-S3-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R21-S3-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R21-S3-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R22-S8-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R22-S8-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R22-S8-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R23-S3-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R23-S3-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R23-S3-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R24-S7-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R24-S7-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R24-S7-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R25-S4-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R25-S4-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R25-S4-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R26-S7-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R26-S7-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R26-S7-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R27-S5-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R27-S5-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R27-S5-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R28-S4-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R28-S4-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R28-S4-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R29-S7-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R29-S7-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R29-S7-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R30-S7-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R30-S7-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R30-S7-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R31-S5-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R31-S5-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R31-S5-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R32-S8-low": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R32-S8-base": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  },
+  "R32-S8-high": {
+   "right_law": null,
+   "dead_border": 1,
+   "other_density": 0
+  }
+ }
+}
