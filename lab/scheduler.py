@@ -6,20 +6,24 @@ from . import plans, worlds
 
 
 def validate(proposal):
-    """Return the family and rule. A proposal without a family is the original 2D grid."""
-    if type(proposal) is not dict or set(proposal) not in ({"rule"}, {"family", "rule"}):
+    """Return the family and its law parameters. Without a family it is the original 2D grid."""
+    if type(proposal) is not dict:
         raise ValueError("Only a rule and its family may be proposed")
-    family, rule = proposal.get("family", worlds.GRID), proposal["rule"]
+    data = dict(proposal)
+    family = data.pop("family", worlds.GRID)
     if type(family) is not str or family not in worlds.PROPOSABLE:
         raise ValueError("Unknown rule family")
-    if type(rule) is not str or len(rule) > 128:
+    fields, build = worlds.PROPOSABLE[family]
+    if set(data) != set(fields):
+        raise ValueError("Only a rule and its family may be proposed")
+    if any(type(value) not in (str, int) or len(str(value)) > 128 for value in data.values()):
         raise ValueError("Invalid rule data")
     # Validate syntax before drawing the actual seed.
     try:
-        worlds.PROPOSABLE[family](rule, 1)
+        build(data, 1, 1)
     except ValueError as error:
         raise ValueError(f'Invalid rule: {error}') from error
-    return family, rule
+    return family, tuple(data[name] for name in fields)
 
 
 def schedule(db, keys, plan):
@@ -47,6 +51,8 @@ def schedule(db, keys, plan):
         # A shared seed means a shared start only within one family.
         if len({family for family, _ in laws}) != 1:
             raise ValueError("Paired laws must share a family")
-        seed = 1 + secrets.randbelow(2**32 - 1)
-        return tuple(plans._insert(db, key, worlds.PROPOSABLE[family](rule, seed), plan, 0)
-                     for key, (family, rule) in zip(keys, laws))
+        fields, build = worlds.PROPOSABLE[laws[0][0]]
+        # A pair shares its start and, where the family has one, its network draw.
+        seed, network = (1 + secrets.randbelow(2**32 - 1) for _ in range(2))
+        return tuple(plans._insert(db, key, build(dict(zip(fields, law)), seed, network), plan, 0)
+                     for key, (_, law) in zip(keys, laws))

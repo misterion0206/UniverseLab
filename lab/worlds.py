@@ -95,8 +95,23 @@ FAMILIES = {
     (field.FAMILY, 1): (FieldWorld, _field),
     (graph.FAMILY, 1): (GraphWorld, _graph),
 }
-# What a researcher may propose. The host adds the seed. Starts and sizes stay at the default.
-PROPOSABLE = {GRID: WorldSpec, volume.FAMILY: VolumeWorld}
+
+
+def _proposed_graph(data, seed, network):
+    kind = data["topology"]
+    return GraphWorld(data["rule"], seed, kind, (256,) if kind == "random" else (16, 16),
+                      None if kind == "lattice" else network)
+
+
+# What a researcher may propose, and how the host completes it. The host alone draws the seed of
+# the start and of the network. Starts, sizes, diffusion and time step stay as written here.
+PROPOSABLE = {
+    GRID: (("rule",), lambda data, seed, network: WorldSpec(data["rule"], seed)),
+    volume.FAMILY: (("rule",), lambda data, seed, network: VolumeWorld(data["rule"], seed)),
+    field.FAMILY: (("feed", "kill"), lambda data, seed, network: FieldWorld(
+        160_000, 80_000, data["feed"], data["kill"], seed, 4, shape_yx=(48, 48), grain=4)),
+    graph.FAMILY: (("rule", "topology"), _proposed_graph),
+}
 
 
 def load(payload):

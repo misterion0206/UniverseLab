@@ -1,0 +1,41 @@
+# Fingerprints of the public evidence of each finished experiment, read by tools/data_check.py.
+# freeze is the commit that preregistered the design. Every file is unchanged since its first
+# publication (checked 2027-01-02). A later correction is a new file, or a new line here with its
+# reason in docs/PROGRESS.md. Never replace a fingerprint to make a check pass.
+
+[EXP-002]
+freeze = "9154270804fda7b26c53082731b4ba53c80f4241"
+
+[EXP-002.files]
+"002.md" = "5da87f16d60c0a1e0ff9497d6253a116252901027ba27477081a7d50cf27b86a"
+"002-panel.json" = "51e3ac62129b2941c32ab51975f6c5f6451510fa1a9b5df595d1e4ac4161c70d"
+"002-calibration.json" = "864510db920af0ef69a885b015fee0bb5f1c35f088ca63c9567ca107f6eebed3"
+"002-calibration.md" = "972c3ec7d1f4d7d7134917785c282cc08420a22611a6f3b9d18bfca17ad9a8f6"
+"002-observe.csv" = "82eef77d468e8578ebcfbb175585c36b0cf133f3e943264d383704d8d95295f3"
+"002-verify.csv" = "47b285c71643153dc5ab8c883b4e1c4bdedc00810b47c1f9a16e6e24f9aae932"
+"002-analysis.json" = "8cedc4074bb2c5a9f86dd5a22198fe9721da1760b6fa718d49a9caa3fbbcd74e"
+"002-results.md" = "475e58401a0b9f84ea79682740e4cc304cfa9f764cdec8fa7b6814b769a99c97"
+
+[EXP-003]
+freeze = "9c0a21ebfa4af83abdb18ead8ccaa37e729b4995"
+
+[EXP-003.files]
+"003.md" = "cb179d886db9cc0488c81105a983f721c178a994e1fe1dea745e46809f97dba3"
+"003-panel.json" = "b908e60b372672588b9dc83045f7fff817d1186fe47d055327486d0a8b570654"
+"003-calibration.json" = "3d649cc93352f6a4192fd413b7f693fc397038bf5bc2a93a9b2843db607efe3a"
+"003-results.csv" = "bf08c6e98dd624404fd46d9586762351e4af395a510acb7156093f2759ea6adc"
+"003-controls.json" = "0db7cd3c0c91cd2fd0c8f0f8a54cc686914d016092109e8fc3b3000847a011f8"
+"003-analysis.json" = "f7f41d3607b6516bf47aa584b1707a85b56b6427f2e6161c0d27c094567c9699"
+"003-results.md" = "052be03cd0b22d1d1b0c17862fdee8933ac2cee37ce390460911e7635ad991cd"
+
+[EXP-004]
+freeze = "d044a4c9ba1203df2bbd618b5f12557a2ea26856"
+
+[EXP-004.files]
+"004.md" = "ff458c3913b07ba0e4742f617ccdd838391d3b636000ada66d5df30abfe15a2f"
+"004-panel.json" = "e76e9008aefef01465e473d49557308a38c26c32dee78124427780e410ff9340"
+"004-calibration.json" = "d7848755d514f480278ab9080c01a3cf0fd8d90412afbf0882d5a934d61bdea8"
+"004-results.csv" = "878d59745617e4b6514b237561fa47acc736988f80a39ec1ce58bf572725c185"
+"004-ledger.json" = "22dbbb82867d39575c6c9df3cc510d10252584e7e2386208b98a875c8b12f81a"
+"004-analysis.json" = "12668836c38149ffc48b59557b6862dfe655602c50a9454e7520e3c078624de7"
+"004-results.md" = "e709ec32d5cf776e0a14ecfddfcb150b98c33e6e62c0d77eb2f27dc47f2cfdda"

@@ -5,7 +5,7 @@
 # gate    階段驗收項。該項完成前，階段不算完成。
 # UL-001 至 UL-030 的問題、測試、結果與教訓保存在 docs/PROGRESS.md 同編號的各節。
 # 原始提案 83 項的逐項去向在 docs/origin-tasks.toml，閱讀版是 docs/TRACEABILITY.md。
-# UL-074 至 UL-084 是對照後補回的項目，編號順序不代表執行順序，請看 depends。
+# UL-074 至 UL-084 是對照後補回的項目，UL-085 起是後來新增的，編號順序不代表執行順序，請看 depends。
 
 [[task]]
 id = "UL-001"
@@ -531,7 +531,7 @@ title = "M3 整體驗收"
 stage = "M3"
 track = "A"
 origin = "PLAN M3 四類完成"
-depends = ["UL-031", "UL-036", "UL-038", "UL-040", "UL-042", "UL-074", "UL-075"]
+depends = ["UL-031", "UL-036", "UL-038", "UL-040", "UL-042", "UL-074", "UL-075", "UL-085"]
 status = "planned"
 question = "四類是否各自通過正式研究流程？"
 deliver = "docs/M3-ACCEPTANCE.md"
@@ -1284,4 +1284,22 @@ budget = "CPU 離線"
 tests = ""
 result = ""
 next = "等待 UL-066"
+commit = []
+
+[[task]]
+id = "UL-085"
+title = "公開研究證據的獨立驗證入口"
+stage = "M3"
+track = "A"
+origin = "2027-01-02 外部檢查：EXP-004 凍結分析會接受不可能的格數、識別碼與摘要。G07、G14"
+depends = ["UL-036"]
+status = "active"
+question = "公開表被改壞時，後續分析之前能否擋下並指出原因？"
+deliver = "tools/data_check.py、docs/experiments/evidence.toml"
+accept = "EXP-002、003、004 依各自契約通過，歷史檔案與凍結程式不變。每一欄留空、改成文字或負數都被擋下，錯置、重複、缺漏、未完成冒充陰性、報告數字不符也被擋下，訊息寫出案例與欄位"
+falsify = "任一必要欄位損壞後仍通過，或必須改動歷史資料才能通過"
+budget = "CPU 一分鐘內"
+tests = "tests/test_data_check.py"
+result = "EXP-002 至 004 都通過，EXP-003、004 的本機帳本逐幀摘要也相符。看似合理的錯誤步數只有指紋或重演能發現，已寫明"
+next = "通過 CI 並整合後改為完成。EXP-005、EXP-006 完成後加入各自的契約"
 commit = []

@@ -54,8 +54,12 @@ def _agree(record, cycle):
         raise ValueError("Cycle disagreement")
 
 
-def verify(states, record, stream, guard):
-    """Compare an independent replay with the evidence. states yields uint8 arrays from step 0."""
+def verify(states, record, stream, guard, active=np.sum):
+    """Compare an independent replay with the evidence. states yields uint8 arrays from step 0.
+
+    active counts what the family calls active. A world with a hidden layer counts only the
+    visible one, while digests and cycles always cover the complete state.
+    """
     end, order = record["actual_steps"], []
     for tick, state in enumerate(states):
         if tick % 32 == 0:
@@ -65,7 +69,7 @@ def verify(states, record, stream, guard):
             raise ValueError(f"Independent replay differs at {tick}")
         order.append(np.packbits(state).tobytes())
         for name, when in (("initial_on", 0), ("final_on", end)):
-            if tick == when and int(state.sum()) != record[name]:
+            if tick == when and int(active(state)) != record[name]:
                 raise ValueError(f"Active count differs at {tick}")
     if len(order) != end + 1:
         raise ValueError("Independent replay is incomplete")

@@ -88,6 +88,7 @@ python -m lab.verify
 python -m pytest -q
 python tests/smoke.py
 python tools/tasks.py --check
+python tools/data_check.py
 python tools/origin.py --check
 cd web
 npx playwright install chromium
