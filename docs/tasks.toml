@@ -1149,15 +1149,15 @@ stage = "M4"
 track = "A"
 origin = "原案 UL-046。G07、G08"
 depends = ["UL-044"]
-status = "planned"
+status = "active"
 question = "主張能否追到最接近的研究，更正後能否找到舊版？"
 deliver = "文獻索引、更正與撤回紀錄"
 accept = "分開記錄本機未見與文獻未見。斷網與已撤回結論有測試。沒有來源時不稱原創"
 falsify = "撤回的結論仍被引用為證據"
 budget = "文件與測試"
-tests = ""
-result = ""
-next = "先索引 EXP-002 與 EXP-003 最接近的研究"
+tests = "tests/test_literature.py"
+result = "十則主張都有出處與證據，五個已完成實驗都對照了最接近的研究。EXP-002、EXP-005 是已知現象，其餘是已知方向的變體，沒有任何一項原創。EXP-006 找到 2003 年的直接前例，方向看似不同，原文還沒讀到。更正與撤回的舊版查得到，但不能再當證據"
+next = "由沒有參與者覆核差異的說法，並讀到 2003 年的原文"
 commit = []
 
 [[task]]

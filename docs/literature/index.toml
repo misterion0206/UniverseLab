@@ -1,0 +1,382 @@
+# 主張、文獻與更正。格式與規則由 tools/literature.py 檢查，做法見同資料夾的 README.md。
+# 只追加。更正是新的一則加上 replaces，舊的一則只改 state。
+
+# ── 查過的檢索詞 ──────────────────────────────────────────
+# hit 寫這次檢索有沒有找到相同的問題。沒找到只代表這一次、這個檢索詞沒找到。
+
+[[search]]
+id = "Q01"
+asked = "2027-01-02"
+mode = "standard"
+query = "life-like outer-totalistic cellular automata transient length cycle length random rules statistics initial density survey"
+hit = "沒有找到逐規則比較初始密度與重複比例的研究"
+
+[[search]]
+id = "Q02"
+asked = "2027-01-02"
+mode = "standard"
+query = "cellular automata game of life rewired network topology small-world lattice random graph dynamics density periodic attractors"
+hit = "沒有找到相同的比較，找到提到改接格網的教科書習題"
+
+[[search]]
+id = "Q03"
+asked = "2027-01-02"
+mode = "standard"
+query = "Gray-Scott model pattern formation dependence on initial conditions perturbation size localized versus uniform state basin of attraction"
+hit = "找到同一方向的研究"
+
+[[search]]
+id = "Q04"
+asked = "2027-01-02"
+mode = "standard"
+query = "three-dimensional life-like cellular automata finite size effects lattice size transient period torus Bays"
+hit = "沒有找到三維尺寸與重複比例的比較"
+
+[[search]]
+id = "Q05"
+asked = "2027-01-02"
+mode = "standard"
+query = "neural network predict cellular automaton long-term behavior halting periodic from early steps machine learning classification of rules"
+hit = "找到預測下一步的研究，沒有找到由前幾步預測多久後重複的研究"
+
+[[search]]
+id = "Q06"
+asked = "2027-01-02"
+mode = "standard"
+query = "\"Game of Life\" small-world network nonequilibrium phase transition rewiring Huang Zou Tan Shao Jin Physical Review E"
+hit = "找到 2003 年的直接前例"
+
+[[search]]
+id = "Q07"
+asked = "2027-01-02"
+mode = "standard"
+query = "cellular automata finite lattice size dependence transient length cycle period random initial density \"Game of Life\" finite-size scaling time to stationary state"
+hit = "找到生命遊戲的尺寸效應，以及改變鄰居關係的研究"
+
+[[search]]
+id = "Q08"
+asked = "2027-01-02"
+mode = "standard"
+query = "automated search cellular automata rule space late emerging periodic behaviour novelty search versus random search interesting rules \"cellular automata\" intrinsically motivated discovery"
+hit = "沒有找到以相同成本比較選擇方法、並以晚發循環計分的研究"
+
+[[search]]
+id = "Q09"
+asked = "2027-01-02"
+mode = "standard"
+query = "quantitative measure of structure in cellular automata compared with shuffled randomised control false positives coherent structures filter local complexity compression"
+hit = "找到不預設形狀的結構偵測方法"
+
+# ── 文獻 ──────────────────────────────────────────────────
+# read：full 逐節讀過全文，abstract 只讀過摘要或工具對頁面的整理，cited 只在別人的文章裡看到引用。
+# 目前沒有一篇是 full。
+
+[[source]]
+id = "S-HUANG-2003"
+title = "Network-induced nonequilibrium phase transition in the game of life"
+authors = "S.-Y. Huang, X.-W. Zou, Z.-J. Tan, Z.-Z. Jin"
+dated = "2003"
+url = "https://doi.org/10.1103/PhysRevE.67.026107"
+read = "cited"
+via = "S-VIEIRA-2021"
+says = "把生命遊戲格網的近鄰連線改接成遠距連線，改接機率升高時，由稀疏的不活動狀態連續轉變為密集的活動狀態"
+
+[[source]]
+id = "S-VIEIRA-2021"
+title = "Phase transitions in a conservative Game of Life"
+authors = "André P. Vieira, Eric Goles, Hans J. Herrmann"
+dated = "2021-01-18"
+url = "https://arxiv.org/abs/2101.07225"
+read = "abstract"
+via = ""
+says = "細胞數守恆的生命遊戲有兩次相變。文中轉述 2003 年的小世界網路結果"
+
+[[source]]
+id = "S-FATES-2004"
+title = "Perturbing the topology of the Game of Life increases its robustness to asynchrony"
+authors = "Nazim A. Fatès, Michel Morvan"
+dated = "2004-05-27"
+url = "https://arxiv.org/abs/nlin/0405061"
+read = "abstract"
+via = ""
+says = "非同步生命遊戲的相變取決於初始密度、同步率與缺少的連線比例"
+
+[[source]]
+id = "S-CORNU-2018"
+title = "Density decay and growth of correlations in the Game of Life"
+authors = "F. Cornu, H. J. Hilhorst"
+dated = "2018-09-10"
+url = "https://arxiv.org/abs/1809.03266"
+read = "abstract"
+via = ""
+says = "二維生命遊戲的鬆弛時間隨邊長以冪次增加，大到一定程度後不再增加。到達靜止狀態的時間是隨機的"
+
+[[source]]
+id = "S-HUDCOVA-2021"
+title = "Classification of Discrete Dynamical Systems Based on Transients"
+authors = "Barbora Hudcová, Tomáš Mikolov"
+dated = "2021-08-03"
+url = "https://arxiv.org/abs/2108.01573"
+read = "abstract"
+via = ""
+says = "以進入循環前的平均步數如何隨尺寸增長來分類系統，包括二維細胞自動機與隨機布林網路"
+
+[[source]]
+id = "S-KOLLER-2025"
+title = "Statistical Mechanics of Short Trajectories in Elementary Cellular Automata"
+authors = "Cédric Koller, Barbora Hudcová"
+dated = "2025-08-13"
+url = "https://arxiv.org/abs/2508.09768"
+read = "abstract"
+via = ""
+says = "對一維規則精確計算前段長度與循環長度的統計，成本隨長度指數增加，只能用在短時間"
+
+[[source]]
+id = "S-REIA-2014"
+title = "Conway's game of life is a near-critical metastable state in the multiverse of cellular automata"
+authors = "Sandro M. Reia, Osame Kinouchi"
+dated = "2014-07-03"
+url = "https://arxiv.org/abs/1407.1006"
+read = "abstract"
+via = ""
+says = "對 6144 條外總和規則比較平均場預測與格網結果，多數規則相符"
+
+[[source]]
+id = "S-PEARSON-1993"
+title = "Complex Patterns in a Simple System"
+authors = "John E. Pearson"
+dated = "1993-04-17"
+url = "https://arxiv.org/abs/patt-sol/9304003"
+read = "abstract"
+via = ""
+says = "反應擴散模型對有限幅度的擾動產生多種不規則圖樣，過度擁擠的斑點會一起衰退成均勻背景"
+
+[[source]]
+id = "S-STICH-2013"
+title = "Parametric Pattern Selection in a Reaction-Diffusion Model"
+authors = "Michael Stich, Gourab Ghoshal, Juan Pérez-Mercader"
+dated = "2013"
+url = "https://doi.org/10.1371/journal.pone.0077337"
+read = "abstract"
+via = ""
+says = "與 Gray–Scott 相近的模型中，初始條件決定走哪條路徑與最後的斑點數"
+
+[[source]]
+id = "S-SHALIZI-2005"
+title = "Automatic Filters for the Detection of Coherent Structure in Spatiotemporal Systems"
+authors = "Cosma Rohilla Shalizi, Robert Haslinger, Jean-Baptiste Rouquier, Kristina Lisa Klinkner, Cristopher Moore"
+dated = "2005-07-29"
+url = "https://arxiv.org/abs/nlin/0508001"
+read = "abstract"
+via = ""
+says = "兩種不預設形狀的結構偵測：局部敏感度，以及預測某點附近所需的資訊量"
+
+[[source]]
+id = "S-GUO-2026"
+title = "Why Do Conventional World Models Fail to Learn Cellular Automata?"
+authors = "Shaoyang Guo, Ziming Liu"
+dated = "2026-09-30"
+url = "https://arxiv.org/abs/2609.39604"
+read = "abstract"
+via = ""
+says = "常見的世界模型能猜對多數格子，卻很少能完整推演細胞自動機"
+
+[[source]]
+id = "S-BURTSEV-2024"
+title = "Learning Elementary Cellular Automata with Transformers"
+authors = "Mikhail Burtsev"
+dated = "2024-12-02"
+url = "https://arxiv.org/abs/2412.01417"
+read = "abstract"
+via = ""
+says = "由狀態序列學一維規則，預測下一步很準，跳過中間步驟時明顯變差"
+
+# ── 主張 ──────────────────────────────────────────────────
+# local：本機資料有沒有見過。standing：文獻對照的結果。兩者分開，互不推論。
+
+[[claim]]
+id = "C-002"
+about = "EXP-002"
+state = "current"
+text = "256 例全部完成並驗證。86 例短窗已重複，2 例晚發，168 例長窗未檢出。"
+source = "docs/experiments/002-results.md"
+evidence = ["docs/experiments/002-observe.csv", "docs/experiments/002-verify.csv"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "seen"
+local_how = "先導研究已見過晚發循環，正式面板用新規則複驗"
+standing = "known"
+searches = ["Q01", "Q07"]
+near = [
+  { source = "S-CORNU-2018", relation = "同方向", differs = "只有生命遊戲一條規則，量的是靜止前的時間。本實驗抽 32 條規則，量短窗口漏看多少" },
+  { source = "S-HUDCOVA-2021", relation = "同方向", differs = "以平均前段長度隨尺寸的增長分類，沒有固定窗口的漏失率" },
+]
+
+[[claim]]
+id = "C-003"
+about = "EXP-003"
+state = "current"
+text = "低密度檢出 80／256，原密度 64／256，高密度 64／256。逐規則差值平均為 +0.5 顆。2 條規則各增加 8 顆，30 條為 0，沒有規則減少。"
+source = "docs/experiments/003-results.md"
+evidence = ["docs/experiments/003-results.csv", "docs/experiments/003-controls.json"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "正式面板凍結前沒有跑過這 32 條規則的低密度"
+standing = "variant"
+searches = ["Q01", "Q07"]
+near = [
+  { source = "S-FATES-2004", relation = "同方向", differs = "研究初始密度對非同步生命遊戲相變的影響。本實驗是同步更新、多條規則，量重複" },
+  { source = "S-REIA-2014", relation = "背景", differs = "比較多條規則的平均密度，不改變初始密度，也不量重複" },
+]
+
+[[claim]]
+id = "C-004a"
+about = "EXP-004"
+state = "corrected"
+text = "多出來的檢出在淨值上來自全滅"
+source = "docs/experiments/004-results.md"
+evidence = ["docs/experiments/004-results.csv"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "覆核前的初稿說法"
+standing = "unsearched"
+searches = []
+near = []
+
+[[claim]]
+id = "C-004"
+about = "EXP-004"
+state = "current"
+text = "但 288 條規則中有 249 條在四顆種子下沒有檢出差別。增加的 39 條規則共多 95 個檢出，淨值上 47 個是全滅，20 個是非空固定，28 個是週期 2 以上。"
+source = "docs/experiments/004-results.md"
+evidence = ["docs/experiments/004-results.csv", "docs/experiments/004-ledger.json"]
+rests_on = []
+replaces = "C-004a"
+reason = "初稿寫「多出來的檢出在淨值上來自全滅」，那是把不同規則的增減互相抵銷的結果。"
+reason_source = "docs/experiments/004-results.md"
+local = "unseen"
+local_how = "288 條規則在凍結前沒有跑過"
+standing = "variant"
+searches = ["Q04", "Q07"]
+near = [
+  { source = "S-CORNU-2018", relation = "同方向", differs = "二維生命遊戲，小格網較快靜止。本實驗是三維、288 條規則，只比較兩種大小與一種形狀" },
+  { source = "S-HUDCOVA-2021", relation = "同方向", differs = "把尺寸與前段長度的關係當作分類依據，沒有三維的結果" },
+]
+
+[[claim]]
+id = "C-005"
+about = "EXP-005"
+state = "current"
+text = "coarse 有結構 57／128，fine 21／128。平均差 +0.28，兩種步長完全相同，沒有缺失。"
+source = "docs/experiments/005-results.md"
+evidence = ["docs/experiments/005-results.csv", "docs/experiments/005-ledger.json"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "64 組參數在凍結前沒有跑過"
+standing = "known"
+searches = ["Q03"]
+near = [
+  { source = "S-PEARSON-1993", relation = "同方向", differs = "以有限幅度的局部擾動為起點，沒有比較亂數塊的大小" },
+  { source = "S-STICH-2013", relation = "同方向", differs = "相近但不同的模型，改變斑點數與參數歷程，不是亂數塊的大小" },
+]
+
+[[claim]]
+id = "C-006"
+about = "EXP-006"
+state = "current"
+text = "檢出 lattice 1483／2048，rewired 1677／2048，random 1531／2048，沒有缺失。"
+source = "docs/experiments/006-results.md"
+evidence = ["docs/experiments/006-results.csv", "docs/experiments/006-ledger.json"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "512 條規則在凍結前沒有跑過"
+standing = "variant"
+searches = ["Q02", "Q06", "Q07"]
+near = [
+  { source = "S-HUANG-2003", relation = "看似相反", differs = "只有生命遊戲，改接後變得活躍。本實驗是 512 條規則的平均，打散後較常停下或循環。原文還沒讀到，不能判斷是否矛盾" },
+  { source = "S-FATES-2004", relation = "同方向", differs = "拿掉連線並使用非同步更新。本實驗保持每個節點 8 個鄰居並同步更新" },
+]
+
+[[claim]]
+id = "C-044a"
+about = "UL-044"
+state = "withdrawn"
+text = "描述器評分：七項條件全部通過，其中一項剛好及格"
+source = "docs/descriptors/RESULT-1.md"
+evidence = ["docs/descriptors/result-1.json"]
+rests_on = []
+replaces = ""
+reason = "原頁結論「描述器可用」撤回。"
+reason_source = "docs/descriptors/RESULT-1.md"
+local = "unseen"
+local_how = "七項條件的數字可以重現，撤回的是由它推出的可用性"
+standing = "unsearched"
+searches = []
+near = []
+
+[[claim]]
+id = "C-044"
+about = "UL-044"
+state = "current"
+text = "「有結構」不得用來支持任何發現。"
+source = "docs/descriptors/RESULT-3.md"
+evidence = ["docs/descriptors/known-3.json", "docs/descriptors/drawn-3.json"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "抽籤規則與種子在評分前固定"
+standing = "variant"
+searches = ["Q09"]
+near = [
+  { source = "S-SHALIZI-2005", relation = "已有更成熟的方法", differs = "以預測所需的資訊量找結構，不需打亂對照。本專案的量尺較簡單，還沒有和它比較過" },
+]
+
+[[claim]]
+id = "C-045a"
+about = "UL-045"
+state = "corrected"
+text = "資訊傳遞量測評分：六項條件全部通過"
+source = "docs/descriptors/INFLUENCE-RESULT-1.md"
+evidence = ["docs/descriptors/influence-1.json"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "評分用的種子在條件固定後才使用"
+standing = "unsearched"
+searches = []
+near = []
+
+[[claim]]
+id = "C-045"
+about = "UL-045"
+state = "current"
+text = "依事先寫定的條件，這個指標不能用於 M4 的選擇。"
+source = "docs/descriptors/INFLUENCE-RESULT-2.md"
+evidence = ["docs/descriptors/influence-2.json"]
+rests_on = []
+replaces = "C-045a"
+reason = "全體同步變動、又會維持數步的密度會被第一版當成傳遞，當時沒有測。"
+reason_source = "docs/descriptors/INFLUENCE-RESULT-1.md"
+local = "unseen"
+local_how = "評分用的種子在條件固定後才使用"
+standing = "unsearched"
+searches = []
+near = []

@@ -818,9 +818,9 @@ package = "M4b　搜尋比較與科學主張"
 goal = "索引最接近研究、差異、日期、限制及反證。測無網路和已撤回結論。"
 accept = "本地未見與文獻查新分開。可從主張回查證據與更正，無來源不得稱原創。"
 clauses = [
-  { text = "本地未見與文獻查新分開", task = "UL-077", proof = [] },
-  { text = "可從主張回查證據與更正", task = "UL-077", proof = ["tests/test_evidence.py::test_versions_and_history"], missing = "已有部分基礎，承接的任務尚未開始" },
-  { text = "無來源不得稱原創", task = "UL-077", proof = [] },
+  { text = "本地未見與文獻查新分開", task = "UL-077", proof = ["tests/test_literature.py::test_local_novelty_says_nothing_about_the_literature", "docs/literature/index.toml"] },
+  { text = "可從主張回查證據與更正", task = "UL-077", proof = ["tests/test_literature.py::test_old_versions_stay_findable_but_cannot_be_evidence", "tests/test_literature.py::test_nothing_may_rest_on_a_withdrawn_claim"] },
+  { text = "無來源不得稱原創", task = "UL-077", proof = ["tests/test_literature.py::test_originality_needs_sources_that_were_read", "tests/test_literature.py::test_pages_may_not_claim_what_no_claim_earned"] },
 ]
 to = ["UL-077"]
 relation = "缺失"
