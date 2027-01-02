@@ -907,9 +907,9 @@ package = "M5b　R4 自研研究策略"
 goal = "串接問題、證據、錯誤、撤回、相近研究和待查事項。"
 accept = "遇同名實驗能辨正版本，缺證據時答未知，盲測答案不進檢索。"
 clauses = [
-  { text = "遇同名實驗能辨正版本", task = "UL-050", proof = [] },
+  { text = "遇同名實驗能辨正版本", task = "UL-050", proof = ["tests/test_memory.py::test_versions_with_the_same_name_stay_apart"] },
   { text = "缺證據時答未知", task = "UL-050", proof = [] },
-  { text = "盲測答案不進檢索", task = "UL-050", proof = [] },
+  { text = "盲測答案不進檢索", task = "UL-050", proof = ["tests/test_memory.py::test_sealed_answers_never_enter"] },
 ]
 to = ["UL-050"]
 relation = "對應"
