@@ -249,7 +249,7 @@ goal = "把種子抽取交給排程器，拒絕指定圖樣、從歷史改寫、
 accept = "惡意或錯誤輸入有拒因。觀測、換模型和暫停不能改變世界，預先配對的新世界可運行。"
 clauses = [
   { text = "惡意或錯誤輸入有拒因", task = "UL-014", proof = ["tests/test_scheduler.py::test_refuse_before_draw"] },
-  { text = "觀測、換模型和暫停不能改變世界", task = "UL-075", proof = ["tests/test_scheduler.py::test_pair_and_paused_resume", "tests/test_observer_contract.py::test_observation_and_horizon_do_not_change_the_world"], missing = "測試中的換模型只是另一個候選代號，沒有模型參與" },
+  { text = "觀測、換模型和暫停不能改變世界", task = "UL-075", proof = ["tests/test_bypass.py::test_no_reply_and_no_change_of_model_touches_an_existing_world", "tests/test_scheduler.py::test_pair_and_paused_resume", "tests/test_observer_contract.py::test_observation_and_horizon_do_not_change_the_world"] },
   { text = "預先配對的新世界可運行", task = "UL-014", proof = ["tests/test_scheduler.py::test_pair_and_paused_resume"] },
 ]
 to = ["UL-014", "UL-075"]
@@ -644,9 +644,9 @@ package = "M3b　觀測站與 R2 本機提案"
 goal = "讓真實本機模型旁路提案，測離線、格式錯誤、逾時、缺模型與回退。"
 accept = "至少一輪真實模型提案到報告可查。模板替代只算韌性通過，原模型仍標未驗。"
 clauses = [
-  { text = "至少一輪真實模型提案到報告可查", task = "UL-075", proof = [] },
-  { text = "模板替代只算韌性通過", task = "UL-075", proof = [] },
-  { text = "原模型仍標未驗", task = "UL-075", proof = [] },
+  { text = "至少一輪真實模型提案到報告可查", task = "UL-075", proof = ["tests/test_bypass.py::test_a_proposal_can_be_followed_from_reply_to_report"], missing = "流程只用假的模型服務測過，主機沒有本機模型" },
+  { text = "模板替代只算韌性通過", task = "UL-075", proof = ["tests/test_bypass.py::test_every_failure_falls_back_and_says_why"] },
+  { text = "原模型仍標未驗", task = "UL-075", proof = ["tests/test_bypass.py::test_every_failure_falls_back_and_says_why"] },
 ]
 to = ["UL-075"]
 relation = "缺失"

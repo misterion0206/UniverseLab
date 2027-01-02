@@ -1113,15 +1113,15 @@ stage = "M3"
 track = "B R2"
 origin = "原案 UL-036"
 depends = ["UL-036"]
-status = "planned"
+status = "blocked"
 question = "真實本機模型能否提出可執行的提案，失效時能否退回？"
-deliver = "旁路提案紀錄、故障測試、報告"
+deliver = "lab/bypass.py：旁路提案、退回與逐輪報告"
 accept = "至少一輪真實模型提案可一路查到報告。離線、格式錯誤、逾時與缺模型都退回統計路徑。模板替代不算模型通過"
 falsify = "模型輸出能改動已出生的世界，或失效時研究停止"
 budget = "既有主機閒置時，不下載未經同意的付費資源"
-tests = ""
-result = ""
-next = "確認主機已有的本機模型"
+tests = "tests/test_bypass.py"
+result = "提案、排程、執行、查證到報告的流程，以及 22 種失效都已用假的模型服務測過。沒有任何真實模型跑過，模型能力仍是未驗"
+next = "主機沒有本機模型。需要使用者同意安裝 Ollama 並下載一個免費的開放權重模型"
 commit = []
 
 [[task]]

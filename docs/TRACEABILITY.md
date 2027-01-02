@@ -25,7 +25,7 @@
 | 011 | **支援不同期限與不完整尾段**<br>移除固定終點假設，測試 0、1、31、32、33、255、256、257 步。 | UL-011 | 對應 | 011 短窗口與尾段 | 無 |
 | 012 | **固定兩種活動率定義**<br>分開最後一次轉移與最近 16 次轉移，保存分母、終點、指標版本和缺值。 | UL-012 | 對應 | 012 分開兩種活動率 | 無 |
 | 013 | **記錄完整候選與取捨**<br>提案連接假設、成本、決策前特徵、抽樣機率與入選、拒絕、延後或抽查原因。 | UL-013 | 對應 | 013 候選與選擇紀錄 | 無 |
-| 014 | **測試不干預邊界**<br>把種子抽取交給排程器，拒絕指定圖樣、從歷史改寫、動態程式與越權提案。 | UL-014<br>UL-075 | 對應 | 014 M1c 不干預邊界<br>075 旁路提案紀錄、故障測試、報告 | 換模型以模擬輸入測試，真實模型見 UL-075。 |
+| 014 | **測試不干預邊界**<br>把種子抽取交給排程器，拒絕指定圖樣、從歷史改寫、動態程式與越權提案。 | UL-014<br>UL-075 | 對應 | 014 M1c 不干預邊界<br>075 lab/bypass.py：旁路提案、退回與逐輪報告 | 換模型以模擬輸入測試，真實模型見 UL-075。 |
 | 015 | **驗證快照提交與復原**<br>實作暫存寫入、同步、更名、提交索引和有效快照回退。 | UL-015 | 對應 | 015 快照提交與回退 | 無 |
 | 016 | **建立單寫者與有限重試**<br>加入資料目錄寫入權、租約世代、逾時及錯誤隔離。 | UL-016 | 對應 | 016 單寫者與有限重試 | 無 |
 | 017 | **按可重建性管理 B／C／D**<br>寫入前計算暫存與可用磁碟，降級前驗證較低保存層。 | UL-017 | 對應 | 017 容量與可重建性 | 無 |
@@ -50,7 +50,7 @@
 | 011 | 已驗收 | [windows.py](../lab/windows.py) | [test_windows.py](../tests/test_windows.py) | 尚無 | ✓ 每案正好停在目標步<br>✓ 重啟與不中斷版本共同前綴相同<br>✓ 無前幀時不捏造數值 | UL-020 | d49ac0c | 無 |
 | 012 | 已驗收 | [activity.py](../lab/activity.py) | [test_activity.py](../tests/test_activity.py) | [universe_observations.csv](../reference/universe_observations.csv) | ✓ 用舊面板獨立複查 504 筆差異、9 筆跨過 5% 的事後分析<br>✓ 若不同先解釋差異<br>✓ 不改原 CSV | UL-020 | 90d257f | 無 |
 | 013 | 已驗收 | [selection.py](../lab/selection.py) | [test_selection.py](../tests/test_selection.py) | 尚無 | ✓ 能重建所有候選去向<br>✓ 未觀測結局標未知<br>✓ 重送不重算樣本或成本 | UL-020 | df93bbd | 無 |
-| 014 | 進行中 | [plans.py](../lab/plans.py)<br>[scheduler.py](../lab/scheduler.py) | [test_scheduler.py](../tests/test_scheduler.py) | 尚無 | ✓ 惡意或錯誤輸入有拒因<br>✗ 觀測、換模型和暫停不能改變世界（UL-075，測試中的換模型只是另一個候選代號，沒有模型參與）<br>✓ 預先配對的新世界可運行 | UL-020<br>UL-043 | cd86cd4 | UL-075 確認主機已有的本機模型 |
+| 014 | 受阻 | [plans.py](../lab/plans.py)<br>[scheduler.py](../lab/scheduler.py) | [test_scheduler.py](../tests/test_scheduler.py) | 尚無 | ✓ 惡意或錯誤輸入有拒因<br>✓ 觀測、換模型和暫停不能改變世界<br>✓ 預先配對的新世界可運行 | UL-020<br>UL-043 | cd86cd4 | UL-075 主機沒有本機模型。需要使用者同意安裝 Ollama 並下載一個免費的開放權重模型 |
 | 015 | 已驗收 | [checkpoints.py](../lab/checkpoints.py) | [test_checkpoints.py](../tests/test_checkpoints.py) | 尚無 | ✓ 在各寫入點中止或破壞檔案<br>✓ 只恢復到可信步數<br>✓ 孤兒檔不當作證據 | UL-020 | 722ffb9 | 無 |
 | 016 | 已驗收 | [checkpoints.py](../lab/checkpoints.py)<br>[writer.py](../lab/writer.py) | [test_checkpoints.py](../tests/test_checkpoints.py)<br>[test_writer.py](../tests/test_writer.py) | 尚無 | ✓ 不同埠搶同一目錄時只有一個寫者<br>✓ 過期程序不能提交<br>✓ 壞工作不阻塞其他世界 | UL-020 | 269822e | 無 |
 | 017 | 已驗收 | [checkpoints.py](../lab/checkpoints.py)<br>[retention.py](../lab/retention.py) | [test_checkpoints.py](../tests/test_checkpoints.py)<br>[test_retention.py](../tests/test_retention.py)<br>[test_writer.py](../tests/test_writer.py) | 尚無 | ✓ 容量不足時停止新增<br>✓ 無法重建的唯一證據保留<br>✓ 抽查與淘汰紀錄可追溯 | UL-020 | 76908a3 | 無 |
@@ -99,7 +99,7 @@
 | 033 | **接通圖結構研究**<br>保存生成器、拓樸與節點狀態，測節點置換及還原。 | UL-039<br>UL-040 | 拆分 | 039 lab/graph.py、reference/graph_reference.py<br>040 docs/experiments/006.md、006-panel.json、006-calibration.json、lab/exp006.py、lab/exp006_analysis.py，以及之後的公開表與報告 | 拆成規格與恢復、正式研究。 |
 | 034 | **加入即時跟隨與返回最新**<br>顯示最新提交步、查看步、延遲與斷線狀態，分開畫面暫停和研究暫停。 | UL-041 | 合併 | 041 lab/observatory.py、lab/api.py、lab/archive_reader.py、web/src：唯讀 API、即時跟隨、暫停觀看、回到最新、時間軸、3D 旋轉與切片、四格比較 | 與原案 035 合併。 |
 | 035 | **移除示範畫面的固定步數**<br>按真實期限選比較錨點，顯示原版與後算報告、精度和資料缺口。 | UL-041 | 合併 | 041 lab/observatory.py、lab/api.py、lab/archive_reader.py、web/src：唯讀 API、即時跟隨、暫停觀看、回到最新、時間軸、3D 旋轉與切片、四格比較 | 與原案 034 合併。現行表原先漏列第 16、46 步範例與兩版報告並列，已補進驗收。 |
-| 036 | **實測 R2 本機模型**<br>讓真實本機模型旁路提案，測離線、格式錯誤、逾時、缺模型與回退。 | UL-075 | 缺失 | 075 旁路提案紀錄、故障測試、報告 | 現行表原先沒有對應項，補為 UL-075。 |
+| 036 | **實測 R2 本機模型**<br>讓真實本機模型旁路提案，測離線、格式錯誤、逾時、缺模型與回退。 | UL-075 | 缺失 | 075 lab/bypass.py：旁路提案、退回與逐輪報告 | 現行表原先沒有對應項，補為 UL-075。 |
 | 037 | **驗收四類世界**<br>逐類檢查搜尋、拒因、恢復、降級、重演與顯示。 | UL-043 | 對應 | 043 docs/M3-ACCEPTANCE.md | 無 |
 
 ### 證據與進度
@@ -113,7 +113,7 @@
 | 033 | 進行中 | [graph.py](../lab/graph.py)<br>[graph_reference.py](../reference/graph_reference.py) | [test_graph.py](../tests/test_graph.py) | [006.md](../docs/experiments/006.md) | ✓ 映回原編號得到相同轉移<br>✓ 布局不影響法則<br>✓ 斷點可續算 | UL-043 | d7037c6 | UL-040 EXP-005 完成後，由凍結提交執行觀測與查證 |
 | 034 | 已驗收 | [observatory.py](../lab/observatory.py)<br>[observe.tsx](../web/src/observe.tsx)<br>[pane.tsx](../web/src/pane.tsx) | [test_observatory.py](../tests/test_observatory.py)<br>[replay.spec.js](../web/tests/replay.spec.js) | 尚無 | ✓ 回看再返回最新不倒退作業<br>✓ 斷線不顯示假即時<br>✓ 所有模型可查歷史 | UL-043 | f86a518 | 無 |
 | 035 | 已驗收 | [observatory.py](../lab/observatory.py)<br>[observe.tsx](../web/src/observe.tsx)<br>[pane.tsx](../web/src/pane.tsx) | [test_observatory.py](../tests/test_observatory.py)<br>[replay.spec.js](../web/tests/replay.spec.js)<br>[test_lab.py](../tests/test_lab.py) | 尚無 | ✓ 短窗口與長窗口均不越界<br>✓ 第 16、46 步範例仍可重現 | UL-043 | f86a518 | 無 |
-| 036 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 至少一輪真實模型提案到報告可查（UL-075，尚無證據）<br>✗ 模板替代只算韌性通過（UL-075，尚無證據）<br>✗ 原模型仍標未驗（UL-075，尚無證據） | UL-043 | 尚無 | UL-075 確認主機已有的本機模型 |
+| 036 | 受阻 | 尚無 | 尚無 | 尚無 | ✗ 至少一輪真實模型提案到報告可查（UL-075，流程只用假的模型服務測過，主機沒有本機模型）<br>✓ 模板替代只算韌性通過<br>✓ 原模型仍標未驗 | UL-043 | 尚無 | UL-075 主機沒有本機模型。需要使用者同意安裝 Ollama 並下載一個免費的開放權重模型 |
 | 037 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 四份驗收紀錄分開列出（UL-043，尚無證據）<br>✗ 只接通兩種形狀不能宣告四類完成（UL-043，尚無證據） | UL-043 | 尚無 | UL-043 等待相依項 |
 
 ## M4
