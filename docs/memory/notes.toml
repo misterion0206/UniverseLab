@@ -1,0 +1,1263 @@
+# 結構化研究記憶。格式由 tools/memory_check.py 檢查；每則 text 都是來源檔的逐字引文。
+
+[[study]]
+id = "EXP-001"
+names = ["EXP-001", "實驗 001", "先導研究", "活動與重複", "original pilot", "Activity and recurrence"]
+state = "published"
+family = "2D 二元網格"
+factor = "規則與種子（探索性，無預先登記的單一因子）"
+levels = ["先導 4 條規則", "追加 64 條規則"]
+size = "128×72 環面"
+steps = "256"
+density = "約 28%"
+rules = "68"
+seeds = "1–32；33–40"
+source = "docs/RESEARCH.md"
+
+[[study]]
+id = "EXP-002"
+names = ["EXP-002", "實驗 002", "觀測窗口研究", "晚發循環", "256 對 4096 步", "observation horizon"]
+state = "published"
+family = "2D 二元網格"
+factor = "觀測期限"
+levels = ["256 步", "4096 步"]
+size = "128×72 環面"
+steps = "4096"
+density = "約 28%"
+rules = "32"
+seeds = "8 顆共用種子"
+source = "docs/experiments/002-results.md"
+
+[[study]]
+id = "EXP-003"
+names = ["EXP-003", "實驗 003", "初始密度研究", "密度實驗", "initial density", "UL-029"]
+state = "published"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["low 1/16", "base 約 28%", "high 1/2"]
+size = "128×72 環面"
+steps = "1024"
+density = "1/16、約 28%、1/2"
+rules = "32"
+seeds = "8 顆共用種子"
+source = "docs/experiments/003-results.md"
+
+[[study]]
+id = "EXP-004"
+names = ["EXP-004", "實驗 004", "三維尺寸研究", "3D size study", "8×8×8 小世界"]
+state = "published"
+family = "3D 二元網格"
+factor = "環面尺寸"
+levels = ["small 8×8×8", "flat 8×16×32", "base 16×16×16"]
+size = "512 與 4096 格"
+steps = "1024"
+density = "約 14%"
+rules = "288"
+seeds = "每條規則每種尺寸 4 顆"
+source = "docs/experiments/004-results.md"
+
+[[study]]
+id = "FIELD-CAL"
+names = ["連續場校準", "步長與精度校準", "field calibration", "UL-037", "Gray–Scott 校準"]
+state = "published"
+family = "2D 連續場"
+factor = "步長與精度"
+levels = ["每步 4、8、16 小步", "float32、float64"]
+size = "48×48；64×64"
+steps = "256；8192"
+density = ""
+rules = "24 組隨機參數；6 個長期案例"
+seeds = "3、5（長期案例）"
+source = "docs/experiments/field-calibration.md"
+
+[[study]]
+id = "EXP-005"
+names = ["EXP-005", "實驗 005", "初態粗細研究", "連續場實驗", "coarse 對 fine", "UL-038"]
+state = "frozen"
+family = "2D 連續場"
+factor = "初始亂數塊邊長"
+levels = ["coarse 16 格", "fine 4 格"]
+size = "48×48 環面"
+steps = "1024"
+density = ""
+rules = "64 組參數"
+seeds = "每組參數每種粗細 2 顆"
+source = "docs/experiments/005.md"
+
+[[study]]
+id = "EXP-006"
+names = ["EXP-006", "實驗 006", "圖連法研究", "網路拓樸實驗", "graph arrangement", "UL-040"]
+state = "frozen"
+family = "圖結構"
+factor = "節點連法"
+levels = ["lattice", "rewired", "random"]
+size = "256 節點、1024 條邊"
+steps = "1024"
+density = "約 28%"
+rules = "512"
+seeds = "每條規則每種連法 4 顆"
+source = "docs/experiments/006.md"
+
+[[study]]
+id = "CAND-DENSITY-4096"
+names = ["候選研究：更長窗口與一致翻轉的密度比較", "原稿自編 UL-029", "EXP-003 草案（未執行）", "density-4096"]
+state = "candidate"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["14%", "28%", "56%"]
+size = "128×72 環面"
+steps = "4096"
+density = "14%、28%、56%"
+rules = "32"
+seeds = "8 顆共用種子"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[study]]
+id = "CAND-LOW-DENSITY-ENDINGS"
+names = ["候選研究：低密度多出的重複", "低密度結局分類", "low-density endings"]
+state = "candidate"
+family = "2D 二元網格"
+factor = "低密度下的終態與活動擴散"
+levels = ["完全熄滅", "非空固定", "簡單週期", "長週期", "期限內未重複"]
+size = ""
+steps = "1024（部分 4096）"
+density = ""
+rules = ""
+seeds = ""
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N001"
+about = "EXP-001"
+kind = "fact"
+state = "current"
+text = "Every case ran through step 256 before applying the early 5% threshold."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N002"
+about = "EXP-001"
+kind = "data"
+state = "current"
+text = "Pilot | 128 | 32 | 0"
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N003"
+about = "EXP-001"
+kind = "data"
+state = "current"
+text = "Follow-up | 512 | 96 | 0"
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N004"
+about = "EXP-001"
+kind = "data"
+state = "posthoc"
+text = "Of the 128 quiet cases, 67 ended stationary. Another 56 exhibited cycles of length\n2–16."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N005"
+about = "EXP-001"
+kind = "fact"
+state = "posthoc"
+text = "Seed 33 entered a period-30 cycle at step 16."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N006"
+about = "EXP-001"
+kind = "explanation"
+state = "current"
+text = "Exact repetition implies future repetition given fixed deterministic rules and complete\nstate."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N007"
+about = "EXP-001"
+kind = "counterexample"
+state = "current"
+text = "The observations establish neither a general pruning rule nor evidence\nof life or consciousness."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N008"
+about = "EXP-001"
+kind = "counterexample"
+state = "current"
+text = "早期平靜仍可有後期活動。只看最後 16 步漏掉五個 30 或 60 步的循環。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N009"
+about = "EXP-001"
+kind = "rejected"
+state = "current"
+text = "先導研究中，早期低活動的 128 例裡有 61 例在末段仍有變化，全都能找到週期。這項結果不足以支持通用淘汰門檻。"
+source = "docs/DECISIONS.md"
+
+[[note]]
+id = "N010"
+about = "EXP-001"
+kind = "open"
+state = "current"
+text = "How the recurrence time scales with grid size is a separate question."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N011"
+about = "EXP-001"
+kind = "rejected"
+state = "superseded"
+text = "This original follow-up is retained for provenance. EXP-002 tests the observation horizon first."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N012"
+about = "EXP-001"
+kind = "data"
+state = "posthoc"
+text = "獨立核對 166 條重複、474 條未檢出，以及兩種活動率 504 條不同、9 條跨過 5%。"
+source = "docs/METHODS.md"
+
+[[note]]
+id = "N013"
+about = "EXP-001"
+kind = "knowledge"
+state = "current"
+text = "A seed may be reused across rules, so the 640 records do not represent 640\nindependently sampled laws."
+source = "docs/RESEARCH.md"
+
+[[note]]
+id = "N014"
+about = "EXP-002"
+kind = "hypothesis"
+state = "current"
+text = "預測至少有一個樣本在第 257 至 4096 步首次出現已見狀態。"
+source = "docs/experiments/002.md"
+
+[[note]]
+id = "N015"
+about = "EXP-002"
+kind = "fact"
+state = "current"
+text = "256 例全部完成並驗證。86 例短窗已重複，2 例晚發，168 例長窗未檢出。"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N016"
+about = "EXP-002"
+kind = "data"
+state = "current"
+text = "N=2、D=170、U=0，N/D=1.17647%，缺失上下界相同"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N017"
+about = "EXP-002"
+kind = "data"
+state = "current"
+text = "R06-S7 | 872 | 32 | 840"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N018"
+about = "EXP-002"
+kind = "data"
+state = "current"
+text = "R06-S8 | 877 | 37 | 840"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N019"
+about = "EXP-002"
+kind = "support"
+state = "current"
+text = "支持本面板預先登記的至少一例晚發預測。"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N020"
+about = "EXP-002"
+kind = "counterexample"
+state = "current"
+text = "兩例均為 B238/S145678，不能視為兩條獨立規則的發現"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N021"
+about = "EXP-002"
+kind = "explanation"
+state = "current"
+text = "有限窗口未檢出不代表永不循環，也不能推論生命、意識或所有規則的漏失率。"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N022"
+about = "EXP-002"
+kind = "open"
+state = "current"
+text = "下一步：另行預先登記延長觀測成本與漏失的比較，以新面板驗證"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N023"
+about = "EXP-002"
+kind = "knowledge"
+state = "current"
+text = "不得將本面板當未見資料。"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N024"
+about = "EXP-002"
+kind = "knowledge"
+state = "current"
+text = "同一規則及共用種子的樣本相關，先報逐規則配對差異，避免將所有樣本當成獨立觀察。"
+source = "docs/experiments/002.md"
+
+[[note]]
+id = "N025"
+about = "EXP-002"
+kind = "knowledge"
+state = "current"
+text = "摘要碰撞只能觸發候選，需核對全部位元才可判定相同。"
+source = "docs/experiments/002.md"
+
+[[note]]
+id = "N026"
+about = "EXP-002"
+kind = "cost"
+state = "current"
+text = "觀測共 1048576 實算步、零推導步，另有 1377 比對重演步；128.74 CPU 秒。"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N027"
+about = "EXP-002"
+kind = "cost"
+state = "current"
+text = "合計 283.54 CPU 秒，低於 2400 CPU 秒上限。"
+source = "docs/experiments/002-results.md"
+
+[[note]]
+id = "N028"
+about = "EXP-002"
+kind = "cost"
+state = "current"
+text = "Windows 全程 10.67 秒，峰值工作集 37,089,280 bytes。"
+source = "docs/experiments/002-calibration.md"
+
+[[note]]
+id = "N029"
+about = "EXP-002"
+kind = "counterexample"
+state = "current"
+text = "逐格參照覆蓋指定案例的短窗口。長窗口使用獨立向量化實作，並未對每一格都執行純 Python 雙重驗證。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N030"
+about = "EXP-003"
+kind = "hypothesis"
+state = "current"
+text = "預測為會。主要指標是逐規則差值：該規則八顆種子中，低密度檢出重複的顆數減去原密度的顆數，再對 32 條規則取平均。"
+source = "docs/experiments/003.md"
+
+[[note]]
+id = "N031"
+about = "EXP-003"
+kind = "data"
+state = "current"
+text = "低密度檢出 80／256，原密度 64／256，高密度 64／256。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N032"
+about = "EXP-003"
+kind = "data"
+state = "current"
+text = "low − base（主要） | +0.5 | 2／0／30 | 0.258 至 0.516 | 0.4375 | 支持"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N033"
+about = "EXP-003"
+kind = "data"
+state = "current"
+text = "high − base（次要） | 0 | 0／0／32 | 0 | 0 | 未達同一判準（無事前預測）"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N034"
+about = "EXP-003"
+kind = "support"
+state = "current"
+text = "依凍結判準，這個面板支持預測：開啟率從約 28% 降到 1/16 後，1024 步內檢出精確重複的案例變多。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N035"
+about = "EXP-003"
+kind = "counterexample"
+state = "current"
+text = "但檢出數的差異全部來自 32 條規則中的 2 條，其餘 30 條的檢出顆數不變。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N036"
+about = "EXP-003"
+kind = "rejected"
+state = "current"
+text = "結果不能說成低密度普遍帶來更多循環。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N037"
+about = "EXP-003"
+kind = "fact"
+state = "current"
+text = "兩條規則在低密度下 18 步內就進入稀疏的不動點或短週期。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N038"
+about = "EXP-003"
+kind = "fact"
+state = "current"
+text = "B34578/S0578 是週期 4，並未靜止。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N039"
+about = "EXP-003"
+kind = "hypothesis"
+state = "posthoc"
+text = "這與「活動沒有擴散開來」相符，但這是看過結果後的假說。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N040"
+about = "EXP-003"
+kind = "open"
+state = "current"
+text = "本實驗沒有量測擴散，也沒有排除其他解釋。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N041"
+about = "EXP-003"
+kind = "counterexample"
+state = "posthoc"
+text = "判準偏寬。 它只要求移除任何一條規則或任何一顆種子後仍為正。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N042"
+about = "EXP-003"
+kind = "knowledge"
+state = "current"
+text = "判準不因此回頭修改，下一個實驗應預先登記更嚴的要求。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N043"
+about = "EXP-003"
+kind = "knowledge"
+state = "current"
+text = "256 組配對並不是 256 個獨立證據，有效單位至多是 32 條規則"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N044"
+about = "EXP-003"
+kind = "data"
+state = "posthoc"
+text = "觀測窗口縮短到 64、256、512 步時，主要差值平均為 0.406、0.469、0.5，方向相同。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N045"
+about = "EXP-003"
+kind = "fact"
+state = "posthoc"
+text = "768 例中只有一例在 256 步後才首次重複：R05-S2 低密度，第 360 步。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N046"
+about = "EXP-003"
+kind = "counterexample"
+state = "current"
+text = "R07-S1-low 沒有拒絕錯誤邊界。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N047"
+about = "EXP-003"
+kind = "counterexample"
+state = "current"
+text = "這些對照沒有檢驗錯誤的 B/S 規則，也沒有檢驗循環偵測的漏報與誤報。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N048"
+about = "EXP-003"
+kind = "fact"
+state = "current"
+text = "768 個世界的 787200 幀，獨立重演後 SHA-256 全部相符。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N049"
+about = "EXP-003"
+kind = "cost"
+state = "current"
+text = "合計約 227.6 CPU 秒，上限 1200。峰值記憶體約 47 MiB，資料檔約 25 MiB，新增服務費為零。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N050"
+about = "EXP-003"
+kind = "explanation"
+state = "current"
+text = "1024 步的期限參考過 EXP-002 已知的晚發循環（872 與 877 步），並非獨立選定，會漏掉更晚的循環。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N051"
+about = "EXP-003"
+kind = "rejected"
+state = "superseded"
+text = "初稿把週期 4 的規則寫成停下，並把事後數值與凍結判準混在同一張表。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N052"
+about = "EXP-003"
+kind = "knowledge"
+state = "current"
+text = "往後實驗編號在凍結提交時才生效，草案放在 candidates 資料夾。"
+source = "docs/DECISIONS.md"
+
+[[note]]
+id = "N053"
+about = "EXP-003"
+kind = "support"
+state = "posthoc"
+text = "只在低密度檢出的配對 16 組，只在原密度檢出的 0 組。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N054"
+about = "EXP-003"
+kind = "support"
+state = "posthoc"
+text = "首次重複、進入步、週期及初末格數都與公開表相符。這是事後補強，不改變判定。"
+source = "docs/experiments/003-results.md"
+
+[[note]]
+id = "N055"
+about = "EXP-004"
+kind = "hypothesis"
+state = "current"
+text = "主要 small 減 base | 小世界較常檢出"
+source = "docs/experiments/004.md"
+
+[[note]]
+id = "N056"
+about = "EXP-004"
+kind = "data"
+state = "current"
+text = "small 檢出 974／1152，flat 894／1152，base 879／1152。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N057"
+about = "EXP-004"
+kind = "data"
+state = "current"
+text = "主要 small 減 base | +0.0825 | 39／0／249 | 符號檢定 p = 3.6e-12 | 支持"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N058"
+about = "EXP-004"
+kind = "data"
+state = "current"
+text = "次要一 small 減 flat | +0.0694 | 37／0／251 | 符號檢定 p = 1.5e-11 | 支持"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N059"
+about = "EXP-004"
+kind = "support"
+state = "current"
+text = "依凍結判準，三項預測都得到支持：8×8×8 的小世界在 1024 步內較常檢出精確重複"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N060"
+about = "EXP-004"
+kind = "counterexample"
+state = "current"
+text = "但 288 條規則中有 249 條在四顆種子下沒有檢出差別。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N061"
+about = "EXP-004"
+kind = "counterexample"
+state = "current"
+text = "主要比較支持方向，沒有證實幅度超過 0.05。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N062"
+about = "EXP-004"
+kind = "explanation"
+state = "current"
+text = "次要二支持的是平均差很小，不是形狀沒有影響。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N063"
+about = "EXP-004"
+kind = "open"
+state = "current"
+text = "差異的原因可能是格數少，也可能是小世界的初始開啟率起伏較大，本實驗沒有分開這兩者。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N064"
+about = "EXP-004"
+kind = "hypothesis"
+state = "unrun"
+text = "下一步：以未見過的規則固定初始開啟格數，仍以重複檢出為主要指標，全滅為次要。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N065"
+about = "EXP-004"
+kind = "data"
+state = "posthoc"
+text = "只看全滅，small 減 base 的平均差是 +0.0868，55 條規則增加、0 條減少。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N066"
+about = "EXP-004"
+kind = "data"
+state = "posthoc"
+text = "檢出增加的 39 條 | +47 | +20 | +28 | +95"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N067"
+about = "EXP-004"
+kind = "rejected"
+state = "superseded"
+text = "初稿寫「多出來的檢出在淨值上來自全滅」，那是把不同規則的增減互相抵銷的結果。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N068"
+about = "EXP-004"
+kind = "knowledge"
+state = "current"
+text = "跨規則的淨值不能當成任何一條規則的機制。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N069"
+about = "EXP-004"
+kind = "counterexample"
+state = "current"
+text = "出生上緣的對照超過半數沒有鑑別力"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N070"
+about = "EXP-004"
+kind = "fact"
+state = "current"
+text = "3456 個世界、3542400 幀由參照重演，SHA-256 全部相符，首次重複與週期也由參照狀態重算。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N071"
+about = "EXP-004"
+kind = "cost"
+state = "current"
+text = "合計 959.8 CPU 秒，上限 1200，比預估的 870 多約一成。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N072"
+about = "EXP-004"
+kind = "cost"
+state = "current"
+text = "峰值記憶體約 68 MiB，帳本約 111 MiB，新增服務費為零。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N073"
+about = "EXP-004"
+kind = "knowledge"
+state = "current"
+text = "尺寸不同時初態無法逐格配對，所以每個世界用自己的種子，不宣稱配對。"
+source = "docs/experiments/004.md"
+
+[[note]]
+id = "N074"
+about = "EXP-004"
+kind = "knowledge"
+state = "current"
+text = "多數規則沒有差別時，常態近似的等效檢定在邊界誤判約 5% 至 11%，不是名目的 2.5%，因此改用不靠分布假設的乘積檢定。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N075"
+about = "EXP-004"
+kind = "counterexample"
+state = "current"
+text = "覆核者是現成的 AI 模型，不是人，也不是本專案自研的研究員。它與設計者可能有相同的盲點。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N076"
+about = "EXP-004"
+kind = "data"
+state = "current"
+text = "small 對 base 為 37 比 0，平均差 0.091。"
+source = "docs/experiments/004.md"
+
+[[note]]
+id = "N077"
+about = "EXP-004"
+kind = "support"
+state = "current"
+text = "依設計事先固定的解讀：這個規則母體內的差異與總格數一致，而兩種形狀的平均檢出比例差小於實用門檻。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N078"
+about = "EXP-004"
+kind = "support"
+state = "current"
+text = "三種錯誤版本的首次不同步數也逐例相同，再由自己算出的重複得到相同的三項判定。"
+source = "docs/experiments/004-results.md"
+
+[[note]]
+id = "N079"
+about = "FIELD-CAL"
+kind = "data"
+state = "current"
+text = "步長減半的觀測階數，應接近 4 | 4.03 至 4.25"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N080"
+about = "FIELD-CAL"
+kind = "data"
+state = "current"
+text = "float32 與 float64 的最大差 | 2.6e-7 至 1.1e-5"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N081"
+about = "FIELD-CAL"
+kind = "data"
+state = "current"
+text = "另一份程式、另一種積分法，前 16 步的最大差 | 7.2e-8 至 1.2e-6"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N082"
+about = "FIELD-CAL"
+kind = "counterexample"
+state = "current"
+text = "錯誤的開放邊界，前 16 步的最大差（負對照） | 0.28 至 0.76"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N083"
+about = "FIELD-CAL"
+kind = "data"
+state = "current"
+text = "0.026 | 0.051 | 5 | 2192 | 4402"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N084"
+about = "FIELD-CAL"
+kind = "fact"
+state = "current"
+text = "grain 為 1 時，試過的文獻參數也全部變成均勻，因為擴散很快抹平逐格雜訊。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N085"
+about = "FIELD-CAL"
+kind = "explanation"
+state = "current"
+text = "初態的粗細會改變結果，這是初態的影響，不能說成法則的影響。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N086"
+about = "FIELD-CAL"
+kind = "counterexample"
+state = "current"
+text = "24 組隨機參數最後大多趨於均勻，它們的小誤差不能代表會持續變動的世界。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N087"
+about = "FIELD-CAL"
+kind = "knowledge"
+state = "current"
+text = "一個現象在步長減半後消失，就歸因於數值方法，不算法則的現象。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N088"
+about = "FIELD-CAL"
+kind = "knowledge"
+state = "current"
+text = "逐格結論限於 1024 步內，且該案例的步長減半差必須在容差內。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N089"
+about = "FIELD-CAL"
+kind = "knowledge"
+state = "current"
+text = "所以每個正式案例都要自己量，不能引用本表。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N090"
+about = "FIELD-CAL"
+kind = "open"
+state = "current"
+text = "換硬體或函式庫只承諾在容差內，尚未實測。"
+source = "docs/experiments/field-calibration.md"
+
+[[note]]
+id = "N091"
+about = "FIELD-CAL"
+kind = "cost"
+state = "current"
+text = "代價是每個案例至少多花兩倍計算。"
+source = "docs/DECISIONS.md"
+
+[[note]]
+id = "N092"
+about = "EXP-005"
+kind = "hypothesis"
+state = "unrun"
+text = "支持 | 雙尾精確符號檢定 p ≤ 0.01，coarse 較多的參數組較多，且平均差大於 0。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N093"
+about = "EXP-005"
+kind = "hypothesis"
+state = "unrun"
+text = "取決於步長 | 一種步長判支持，另一種判相反。結論歸因於數值方法，不算法則的現象"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N094"
+about = "EXP-005"
+kind = "data"
+state = "current"
+text = "正式校準 32 組參數、128 個世界。coarse 較多的 9 組，較少的 1 組，平均差 +0.17。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N095"
+about = "EXP-005"
+kind = "data"
+state = "current"
+text = "128 例的步長減半差最大 0.00081，都在容差 0.001 內，但已接近上限，正式案例可能超過。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N096"
+about = "EXP-005"
+kind = "explanation"
+state = "current"
+text = "因此即使效果存在，判未定仍很可能。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N097"
+about = "EXP-005"
+kind = "explanation"
+state = "current"
+text = "塊越大，塊數越少，整場平均的起伏也越大。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N098"
+about = "EXP-005"
+kind = "open"
+state = "current"
+text = "本實驗無法把「空間尺度」和「平均起伏」分開。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N099"
+about = "EXP-005"
+kind = "counterexample"
+state = "current"
+text = "預測方向、範圍與門檻都是看過這些資料後選的， 所以校準不是支持證據。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N100"
+about = "EXP-005"
+kind = "counterexample"
+state = "current"
+text = "這兩次的逐組資料與程式沒有保存，「與正式參數沒有重複」是設計者當時的核對，現在無法重驗。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N101"
+about = "EXP-005"
+kind = "rejected"
+state = "superseded"
+text = "原稿把「只有一種步長達標」也歸因於數值方法，但一組參數落在門檻附近就會造成這種情況，現在只有方向相反才歸因。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N102"
+about = "EXP-005"
+kind = "rejected"
+state = "current"
+text = "這項研究的價值在於檢驗連續場的量測、容差與步長控制，不宣稱新現象。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N103"
+about = "EXP-005"
+kind = "knowledge"
+state = "current"
+text = "缺失不算陰性。任一案例缺失，判定就不計算。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N104"
+about = "EXP-005"
+kind = "knowledge"
+state = "current"
+text = "這只說明場不均勻，不分辨形狀，也不代表生命或智能。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N105"
+about = "EXP-005"
+kind = "cost"
+state = "current"
+text = "校準的單例觀測平均 3.7 CPU 秒，查證平均 3.4 CPU 秒（只量了含負對照的案例，偏高），估計總量約 1810 CPU 秒。"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N106"
+about = "EXP-005"
+kind = "cost"
+state = "current"
+text = "上限為 2700 CPU 秒、運算經過時間 7200 秒（不含讓步等待）、記憶體 256 MiB、檔案 160 MiB"
+source = "docs/experiments/005.md"
+
+[[note]]
+id = "N107"
+about = "EXP-006"
+kind = "hypothesis"
+state = "unrun"
+text = "主要 rewired 減 random | 鄰居數一致時較常檢出"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N108"
+about = "EXP-006"
+kind = "hypothesis"
+state = "unrun"
+text = "次要 rewired 減 lattice | 打散鄰近關係後較常檢出"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N109"
+about = "EXP-006"
+kind = "explanation"
+state = "current"
+text = "所以差異可能來自規則寫法遇上較大的鄰居數，不能推論為「不均勻」本身的一般效果。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N110"
+about = "EXP-006"
+kind = "open"
+state = "current"
+text = "打散同時改變群聚、距離與迴圈，本實驗不能分辨是哪一項。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N111"
+about = "EXP-006"
+kind = "data"
+state = "current"
+text = "rewired 對 random 為 27 比 5，平均差 0.106。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N112"
+about = "EXP-006"
+kind = "data"
+state = "current"
+text = "rewired 對 lattice 為 15 比 6，平均差 0.056。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N113"
+about = "EXP-006"
+kind = "data"
+state = "current"
+text = "random 平均有 40.7% 的節點的鄰居多於 8 個。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N114"
+about = "EXP-006"
+kind = "counterexample"
+state = "current"
+text = "所以校準不是支持證據，正式實驗是在未見規則上重驗。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N115"
+about = "EXP-006"
+kind = "counterexample"
+state = "current"
+text = "探測當時的程式與世界種子沒有保存，只留下結果，所以這一項無法重驗，也不作為任何依據。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N116"
+about = "EXP-006"
+kind = "counterexample"
+state = "current"
+text = "校準中有詳細核對的 120 例裡，少一條邊有 57 例、換網路有 1 例是 same"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N117"
+about = "EXP-006"
+kind = "rejected"
+state = "superseded"
+text = "原稿的鄰居數範圍只來自前 240 張網路，完整重算後是 0 至 26。"
+source = "docs/PROGRESS.md"
+
+[[note]]
+id = "N118"
+about = "EXP-006"
+kind = "knowledge"
+state = "current"
+text = "符號檢定不看幅度，也沒有預設最小效果，所以支持只代表方向。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N119"
+about = "EXP-006"
+kind = "knowledge"
+state = "current"
+text = "終態分類因此按增加、減少、相同三組規則分開列出，不能用淨值替單一規則說明原因。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N120"
+about = "EXP-006"
+kind = "cost"
+state = "current"
+text = "估計總量約 1950 CPU 秒，檔案約 200 MiB。"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N121"
+about = "EXP-006"
+kind = "cost"
+state = "current"
+text = "上限為 3600 CPU 秒、運算經過時間 10800 秒（不含讓步等待）、記憶體 256 MiB、檔案 384 MiB"
+source = "docs/experiments/006.md"
+
+[[note]]
+id = "N122"
+about = "CAND-DENSITY-4096"
+kind = "fact"
+state = "current"
+text = "這不是 EXP-003，沒有抽樣、凍結或執行，也沒有結果。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N123"
+about = "CAND-DENSITY-4096"
+kind = "hypothesis"
+state = "unrun"
+text = "預測：兩個對比合計至少出現一次一致翻轉。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N124"
+about = "CAND-DENSITY-4096"
+kind = "explanation"
+state = "unrun"
+text = "零次不等於密度沒有影響，較小或種子間不一致的變化仍可能存在。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N125"
+about = "CAND-DENSITY-4096"
+kind = "counterexample"
+state = "current"
+text = "EXP-002 的 R06 就有六例早重複、兩例晚重複。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N126"
+about = "CAND-DENSITY-4096"
+kind = "knowledge"
+state = "current"
+text = "單顆種子不同不足以歸因於密度，因為同一密度下換種子也會改變結果。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N127"
+about = "CAND-DENSITY-4096"
+kind = "rejected"
+state = "superseded"
+text = "原稿的母體數 130,460 因此不再適用。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N128"
+about = "CAND-DENSITY-4096"
+kind = "rejected"
+state = "current"
+text = "草案改列為 候選研究，不覆蓋正式版。"
+source = "docs/experiments/003-versions.md"
+
+[[note]]
+id = "N129"
+about = "CAND-DENSITY-4096"
+kind = "open"
+state = "current"
+text = "草案的門檻較嚴，窗口較長，仍有研究價值。"
+source = "docs/experiments/003-versions.md"
+
+[[note]]
+id = "N130"
+about = "CAND-DENSITY-4096"
+kind = "knowledge"
+state = "current"
+text = "正式結果公布後它已不是盲設計，採用前要換新面板。"
+source = "docs/experiments/003-versions.md"
+
+[[note]]
+id = "N131"
+about = "CAND-DENSITY-4096"
+kind = "cost"
+state = "unrun"
+text = "EXP-002 的 256 例共用 283.54 CPU 秒，按例數外推 768 例約 851 CPU 秒。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N132"
+about = "CAND-DENSITY-4096"
+kind = "knowledge"
+state = "current"
+text = "低密度若只是讓世界熄滅，應直接寫成熄滅，不得包裝成新行為。"
+source = "docs/experiments/candidates/density-4096.md"
+
+[[note]]
+id = "N133"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "fact"
+state = "current"
+text = "沒有編號，沒有抽樣、校準、凍結或執行，也沒有結果。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N134"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "open"
+state = "current"
+text = "在低密度才於期限內重複的案例中，多數是活動熄滅或停在稀疏固定狀態嗎？活動沒有擴散，是不是原因？"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N135"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "hypothesis"
+state = "unrun"
+text = "熄滅或稀疏固定占多數。 以規則為單位，在「低密度重複、原密度不重複」的規則中，多數種子落入完全熄滅或稀疏非空固定的規則超過一半。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N136"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "hypothesis"
+state = "unrun"
+text = "原因是沒有擴散。 若成立，在同樣少的開啟格數下，把開啟格集中成一塊局部密集區，應使部分案例恢復擴散、不再於期限內重複。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N137"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "counterexample"
+state = "current"
+text = "兩條規則也不足以說哪一種結局較常見。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N138"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "data"
+state = "unrun"
+text = "若比例相同，32 條新規則約有 13% 的機率一條改變的都沒有，平均也只有 2 條"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N139"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "cost"
+state = "unrun"
+text = "若真實比例是 80%，要以單尾精確檢定在 0.05 下排除「一半以下」，約需 20 條會改變的規則，換算是 300 條以上的新規則。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N140"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "knowledge"
+state = "current"
+text = "可判定的規則不足 20 條時，結論是「證據不足」，不得降低門檻。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N141"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "knowledge"
+state = "current"
+text = "第二項需要新的初態法則，是另一個因素，要分開登記與判定。"
+source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N142"
+about = "CAND-LOW-DENSITY-ENDINGS"
+kind = "rejected"
+state = "current"
+text = "「空間結構變化」另以每步改變的格數與占有區域描述，不當成第六類，否則會和上表重疊。"
+source = "docs/experiments/candidates/low-density-endings.md"

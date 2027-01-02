@@ -1,0 +1,841 @@
+# 新提案與既有研究關係的測試題。欄位意義與 notes.toml 的 [[study]] 相同。
+
+[[proposal]]
+id = "P01"
+family = "二維、兩種狀態的格子世界"
+factor = "探索用，規則和種子都在變，沒有登記單一因子"
+levels = ["先跑 4 條規則", "再加 64 條規則"]
+size = "寬 128、高 72，邊界相接"
+steps = "256 步"
+density = "大約 0.28"
+rules = "4＋64＝68 條"
+seeds = "種子 1 到 32，追加時用 33 到 40"
+relation = "same"
+study = "EXP-001"
+why = "只把尺寸、步數與規則數換了說法。"
+
+[[proposal]]
+id = "P02"
+family = "binary 2D grid"
+factor = "rules and seeds, exploratory, no single registered factor"
+levels = ["64 follow-up rules", "4 pilot rules"]
+size = "72 rows by 128 columns, torus"
+steps = "256"
+density = "about 28% open"
+rules = "68"
+seeds = "33–40; 1–32"
+relation = "same"
+study = "EXP-001"
+why = "英文改寫並調換批次順序，條件相同。"
+
+[[proposal]]
+id = "P03"
+family = "二維開關格網"
+factor = "看多久"
+levels = ["4,096 步", "256 步"]
+size = "128 乘 72 的環面"
+steps = "4,096"
+density = "大約 28%"
+rules = "三十二條"
+seeds = "共用的八顆種子"
+relation = "same"
+study = "EXP-002"
+why = "水準倒序並加千分位，期限與面板規模不變。"
+
+[[proposal]]
+id = "P04"
+family = "2D binary grid"
+factor = "observation horizon"
+levels = ["short: 256 steps", "long: 4096 steps"]
+size = "128×72 torus"
+steps = "up to 4096"
+density = "~28%"
+rules = "32 rules"
+seeds = "8 shared seeds"
+relation = "same"
+study = "EXP-002"
+why = "全部改寫成英文，兩種期限相同。"
+
+[[proposal]]
+id = "P05"
+family = "平面二元元胞世界"
+factor = "一開始打開的格子比例"
+levels = ["50%", "約 28%", "6.25%"]
+size = "72×128，上下左右相接"
+steps = "1,024"
+density = "6.25%、約 28%、50%"
+rules = "32 條"
+seeds = "同一組 8 顆種子"
+relation = "same"
+study = "EXP-003"
+why = "1/16 寫成 6.25%、1/2 寫成 50%，其餘相同。"
+
+[[proposal]]
+id = "P06"
+family = "2D binary grid"
+factor = "initial density"
+levels = ["sparse 0.0625", "baseline ~0.28", "dense 0.5"]
+size = "128×72 torus"
+steps = "1024 steps"
+density = "0.0625, ~0.28, 0.5"
+rules = "32"
+seeds = "eight seeds shared by all rules"
+relation = "same"
+study = "EXP-003"
+why = "密度改用小數，數值沒有改變。"
+
+[[proposal]]
+id = "P07"
+family = "2D 二元網格"
+factor = "開啟率"
+levels = ["十六分之一", "二分之一", "基準約 28%"]
+size = "9,216 格（128×72 環面）"
+steps = "一千零二十四步"
+density = "十六分之一、約 28%、二分之一"
+rules = "三十二"
+seeds = "8 顆，各規則共用"
+relation = "same"
+study = "EXP-003"
+why = "分數改寫成國字並改排水準順序。"
+
+[[proposal]]
+id = "P08"
+family = "三維開關格網"
+factor = "世界的長寬高"
+levels = ["16×16×16（4,096 格）", "8×16×32（4,096 格）", "8×8×8（512 格）"]
+size = "512 格與 4,096 格，邊界相接"
+steps = "1,024"
+density = "0.14 左右"
+rules = "288 條"
+seeds = "每個規則與尺寸組合 4 顆"
+relation = "same"
+study = "EXP-004"
+why = "只補上格數並倒排尺寸。"
+
+[[proposal]]
+id = "P09"
+family = "3D binary grid"
+factor = "torus size"
+levels = ["cube with side 8", "box 8×16×32", "cube with side 16"]
+size = "512 or 4096 cells"
+steps = "1024"
+density = "about 14%"
+rules = "288 rules"
+seeds = "4 seeds per rule per size"
+relation = "same"
+study = "EXP-004"
+why = "用邊長描述立方體，三種尺寸相同。"
+
+[[proposal]]
+id = "P10"
+family = "3D 二元網格"
+factor = "三個方向的邊長"
+levels = ["flat 32×16×8", "small 8×8×8", "base 16×16×16"]
+size = "四千零九十六格與五百一十二格"
+steps = "1024 步"
+density = "約 0.14"
+rules = "二百八十八"
+seeds = "4 顆／規則／尺寸"
+relation = "same"
+study = "EXP-004"
+why = "扁平盒子只調換軸的書寫順序。"
+
+[[proposal]]
+id = "P11"
+family = "二維反應擴散場"
+factor = "數值精度與時間步"
+levels = ["單精度、雙精度", "每步切成 4、8 或 16 小步"]
+size = "64×64 與 48×48"
+steps = "8,192；256"
+density = ""
+rules = "隨機參數 24 組，長期案例 6 個"
+seeds = "長期案例用 3 與 5"
+relation = "same"
+study = "FIELD-CAL"
+why = "精度與步長水準換了順序和名稱。"
+
+[[proposal]]
+id = "P12"
+family = "2D continuous field (Gray–Scott)"
+factor = "substeps and floating-point precision"
+levels = ["4/8/16 substeps per step", "32-bit and 64-bit floats"]
+size = "48×48 and 64×64"
+steps = "256 and 8192"
+density = ""
+rules = "24 random parameter sets plus 6 long cases"
+seeds = "3 and 5 for the long cases"
+relation = "same"
+study = "FIELD-CAL"
+why = "英文改寫，校準格點完全一樣。"
+
+[[proposal]]
+id = "P13"
+family = "二維連續場"
+factor = "初態亂數方塊有多大"
+levels = ["4×4 格一塊", "16×16 格一塊"]
+size = "48 乘 48，邊界相接"
+steps = "1,024"
+density = ""
+rules = "六十四組參數"
+seeds = "每組參數在兩種粗細下各 2 顆"
+relation = "same"
+study = "EXP-005"
+why = "塊邊長改寫成塊的長寬，數值相同。"
+
+[[proposal]]
+id = "P14"
+family = "2D continuous field"
+factor = "edge length of the random starting blocks"
+levels = ["coarse: 16 cells", "fine: 4 cells"]
+size = "48×48 torus (2304 cells)"
+steps = "1024 steps"
+density = ""
+rules = "64 parameter sets"
+seeds = "2 per set and grain"
+relation = "same"
+study = "EXP-005"
+why = "英文改寫並補上總格數。"
+
+[[proposal]]
+id = "P15"
+family = "網路世界"
+factor = "邊怎麼接"
+levels = ["隨機", "格網", "保留鄰居數的重接"]
+size = "256 個點、1,024 條連線"
+steps = "1,024"
+density = "大約 0.28"
+rules = "512 條"
+seeds = "規則與連法的每個組合 4 顆"
+relation = "same"
+study = "EXP-006"
+why = "三種連法換成中文並改排順序。"
+
+[[proposal]]
+id = "P16"
+family = "graph"
+factor = "wiring of the nodes"
+levels = ["random graph", "rewired lattice", "regular lattice"]
+size = "1024 edges on 256 nodes"
+steps = "1024"
+density = "~28%"
+rules = "512 rules"
+seeds = "4 per rule per wiring"
+relation = "same"
+study = "EXP-006"
+why = "英文改寫，節點數與邊數相同。"
+
+[[proposal]]
+id = "P17"
+family = "二維二元格網"
+factor = "起始開啟率"
+levels = ["0.56", "0.28", "0.14"]
+size = "72×128 環面"
+steps = "4,096 步"
+density = "0.56、0.28、0.14"
+rules = "32 條"
+seeds = "8 顆種子，所有規則共用"
+relation = "same"
+study = "CAND-DENSITY-4096"
+why = "百分比改成小數並倒排。"
+
+[[proposal]]
+id = "P18"
+family = "2D binary grid"
+factor = "initial density"
+levels = ["half of baseline (14%)", "baseline (28%)", "double baseline (56%)"]
+size = "128×72 torus"
+steps = "4096"
+density = "14%, 28%, 56%"
+rules = "32"
+seeds = "8 shared seeds"
+relation = "same"
+study = "CAND-DENSITY-4096"
+why = "用基準的一半與兩倍描述同樣三個密度。"
+
+[[proposal]]
+id = "P19"
+family = "二維二元格網"
+factor = "稀疏初態的最終狀態，以及活動有沒有擴散"
+levels = ["期限內沒有重複", "長週期", "簡單週期", "非空但不再變化", "全部熄滅"]
+size = ""
+steps = "1,024，部分延長到 4,096"
+density = ""
+rules = ""
+seeds = ""
+relation = "same"
+study = "CAND-LOW-DENSITY-ENDINGS"
+why = "五類結局只調換順序與用詞。"
+
+[[proposal]]
+id = "P20"
+family = "2D 二元格網"
+factor = "觀測多少步才停止"
+levels = ["二百五十六步", "四千零九十六步"]
+size = "9216 格，128×72，環面"
+steps = "最長 4096 步"
+density = "百分之二十八左右"
+rules = "32"
+seeds = "八顆，規則之間共用"
+relation = "same"
+study = "EXP-002"
+why = "步數與密度寫成國字，沒有改動條件。"
+
+[[proposal]]
+id = "P21"
+family = "2D 二元網格"
+factor = "規則與種子（探索性，無預先登記的單一因子）"
+levels = ["先導 4 條規則", "追加 64 條規則"]
+size = "128×72 環面"
+steps = "1024"
+density = "約 28%"
+rules = "68"
+seeds = "1–32；33–40"
+relation = "near"
+study = "EXP-001"
+why = "先導面板改看 1024 步，只延長期限。"
+
+[[proposal]]
+id = "P22"
+family = "2D 二元網格"
+factor = "規則與種子（探索性，無預先登記的單一因子）"
+levels = ["先導 4 條規則", "追加 64 條規則"]
+size = "256×144 環面"
+steps = "256"
+density = "約 28%"
+rules = "68"
+seeds = "1–32；33–40"
+relation = "near"
+study = "EXP-001"
+why = "環面放大為兩倍邊長，其餘照先導研究。"
+
+[[proposal]]
+id = "P23"
+family = "2D 二元網格"
+factor = "觀測期限"
+levels = ["256 步", "16384 步"]
+size = "128×72 環面"
+steps = "16384"
+density = "約 28%"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-002"
+why = "長窗口從 4096 步延長到 16384 步。"
+
+[[proposal]]
+id = "P24"
+family = "2D 二元網格"
+factor = "觀測期限"
+levels = ["256 步", "4096 步"]
+size = "64×36 環面"
+steps = "4096"
+density = "約 28%"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-002"
+why = "同樣比較兩種期限，但環面縮小為 64×36。"
+
+[[proposal]]
+id = "P25"
+family = "2D 二元網格"
+factor = "觀測期限"
+levels = ["256 步", "4096 步"]
+size = "128×72 環面"
+steps = "4096"
+density = "約 28%"
+rules = "128 條未見規則"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-002"
+why = "規則數由 32 條增為 128 條新規則。"
+
+[[proposal]]
+id = "P26"
+family = "2D 二元網格"
+factor = "觀測期限"
+levels = ["256 步", "4096 步"]
+size = "128×72 環面"
+steps = "4096"
+density = "1/16"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-002"
+why = "期限比較不變，起始密度改為 1/16。"
+
+[[proposal]]
+id = "P27"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["low 1/32", "base 約 28%", "high 1/2"]
+size = "128×72 環面"
+steps = "1024"
+density = "1/32、約 28%、1/2"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-003"
+why = "最低密度由 1/16 改為 1/32。"
+
+[[proposal]]
+id = "P28"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["low 1/16", "base 約 28%", "high 1/2"]
+size = "256×144 環面"
+steps = "1024"
+density = "1/16、約 28%、1/2"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-003"
+why = "只把環面放大到 256×144。"
+
+[[proposal]]
+id = "P29"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["low 1/16", "base 約 28%", "high 1/2"]
+size = "128×72 環面"
+steps = "1024"
+density = "1/16、約 28%、1/2"
+rules = "300 條未見規則"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-003"
+why = "規則增為 300 條未見規則，其他條件相同。"
+
+[[proposal]]
+id = "P30"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["low 1/16", "base 約 28%", "high 3/4"]
+size = "128×72 環面"
+steps = "512"
+density = "1/16、約 28%、3/4"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "EXP-003"
+why = "最高密度由 1/2 提高到 3/4，期限縮短為 512 步。"
+
+[[proposal]]
+id = "P31"
+family = "3D 二元網格"
+factor = "環面尺寸"
+levels = ["small 8×8×8", "flat 8×16×32", "base 16×16×16"]
+size = "512 與 4096 格"
+steps = "4096"
+density = "約 14%"
+rules = "288"
+seeds = "每條規則每種尺寸 4 顆"
+relation = "near"
+study = "EXP-004"
+why = "三種尺寸不變，期限延長到 4096 步。"
+
+[[proposal]]
+id = "P32"
+family = "3D 二元網格"
+factor = "環面尺寸"
+levels = ["small 8×8×8", "flat 8×16×32", "base 16×16×16"]
+size = "512 與 4096 格"
+steps = "1024"
+density = "1/2"
+rules = "288"
+seeds = "每條規則每種尺寸 4 顆"
+relation = "near"
+study = "EXP-004"
+why = "三種尺寸不變，起始密度由約 14% 改為 1/2。"
+
+[[proposal]]
+id = "P33"
+family = "3D 二元網格"
+factor = "環面尺寸"
+levels = ["small 8×8×8", "flat 8×16×32", "base 16×16×16", "large 32×32×32"]
+size = "512、4096 與 32768 格"
+steps = "1024"
+density = "約 14%"
+rules = "288"
+seeds = "每條規則每種尺寸 4 顆"
+relation = "near"
+study = "EXP-004"
+why = "多加一個 32×32×32 的尺寸水準。"
+
+[[proposal]]
+id = "P34"
+family = "3D 二元網格"
+factor = "環面尺寸"
+levels = ["small 8×8×8", "flat 8×16×32", "base 16×16×16"]
+size = "512 與 4096 格"
+steps = "1024"
+density = "約 14%"
+rules = "96 條未見規則"
+seeds = "每條規則每種尺寸 16 顆"
+relation = "near"
+study = "EXP-004"
+why = "每個組合的種子由 4 顆增為 16 顆，規則改為 96 條新規則。"
+
+[[proposal]]
+id = "P35"
+family = "2D 連續場"
+factor = "步長與精度"
+levels = ["每步 4、8、16、32 小步", "float32、float64"]
+size = "48×48；64×64"
+steps = "256；8192"
+density = ""
+rules = "24 組隨機參數；6 個長期案例"
+seeds = "3、5（長期案例）"
+relation = "near"
+study = "FIELD-CAL"
+why = "多測每步 32 小步。"
+
+[[proposal]]
+id = "P36"
+family = "2D 連續場"
+factor = "步長與精度"
+levels = ["每步 4、8、16 小步", "float32、float64"]
+size = "48×48；64×64"
+steps = "256；32768"
+density = ""
+rules = "24 組隨機參數；6 個長期案例"
+seeds = "3、5（長期案例）"
+relation = "near"
+study = "FIELD-CAL"
+why = "長期案例延長到 32768 步。"
+
+[[proposal]]
+id = "P37"
+family = "2D 連續場"
+factor = "初始亂數塊邊長"
+levels = ["coarse 16 格", "fine 2 格"]
+size = "48×48 環面"
+steps = "1024"
+density = ""
+rules = "64 組參數"
+seeds = "每組參數每種粗細 2 顆"
+relation = "near"
+study = "EXP-005"
+why = "細塊由 4 格改為 2 格。"
+
+[[proposal]]
+id = "P38"
+family = "2D 連續場"
+factor = "初始亂數塊邊長"
+levels = ["coarse 16 格", "fine 4 格"]
+size = "96×96 環面"
+steps = "1024"
+density = ""
+rules = "64 組參數"
+seeds = "每組參數每種粗細 2 顆"
+relation = "near"
+study = "EXP-005"
+why = "場放大為 96×96，塊邊長不變。"
+
+[[proposal]]
+id = "P39"
+family = "2D 連續場"
+factor = "初始亂數塊邊長"
+levels = ["coarse 16 格", "fine 4 格"]
+size = "48×48 環面"
+steps = "2048"
+density = ""
+rules = "256 組參數"
+seeds = "每組參數每種粗細 2 顆"
+relation = "near"
+study = "EXP-005"
+why = "參數組數增為 256 組，期限延長到 2048 步。"
+
+[[proposal]]
+id = "P40"
+family = "圖結構"
+factor = "節點連法"
+levels = ["lattice", "rewired", "random"]
+size = "1024 節點、4096 條邊"
+steps = "1024"
+density = "約 28%"
+rules = "512"
+seeds = "每條規則每種連法 4 顆"
+relation = "near"
+study = "EXP-006"
+why = "節點與邊數放大四倍，連法相同。"
+
+[[proposal]]
+id = "P41"
+family = "圖結構"
+factor = "節點連法"
+levels = ["lattice", "rewired", "random"]
+size = "256 節點、1024 條邊"
+steps = "1024"
+density = "1/16"
+rules = "512"
+seeds = "每條規則每種連法 4 顆"
+relation = "near"
+study = "EXP-006"
+why = "起始密度由約 28% 改為 1/16。"
+
+[[proposal]]
+id = "P42"
+family = "圖結構"
+factor = "節點連法"
+levels = ["lattice", "rewired", "random", "small-world"]
+size = "256 節點、1024 條邊"
+steps = "1024"
+density = "約 28%"
+rules = "512"
+seeds = "每條規則每種連法 4 顆"
+relation = "near"
+study = "EXP-006"
+why = "多加小世界網路這個連法水準。"
+
+[[proposal]]
+id = "P43"
+family = "圖結構"
+factor = "節點連法"
+levels = ["lattice", "rewired", "random"]
+size = "256 節點、1024 條邊"
+steps = "4096"
+density = "約 28%"
+rules = "512"
+seeds = "每條規則每種連法 4 顆"
+relation = "near"
+study = "EXP-006"
+why = "期限延長到 4096 步，其餘不變。"
+
+[[proposal]]
+id = "P44"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["14%", "28%", "56%"]
+size = "128×72 環面"
+steps = "16384"
+density = "14%、28%、56%"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "near"
+study = "CAND-DENSITY-4096"
+why = "同樣三個密度，期限再拉長到 16384 步。"
+
+[[proposal]]
+id = "P45"
+family = "2D 二元網格"
+factor = "初始密度"
+levels = ["14%", "28%", "56%"]
+size = "128×72 環面"
+steps = "4096"
+density = "14%、28%、56%"
+rules = "128 條未見規則"
+seeds = "16 顆共用種子"
+relation = "near"
+study = "CAND-DENSITY-4096"
+why = "同樣三個密度與期限，改用 128 條新規則、每條 16 顆種子。"
+
+[[proposal]]
+id = "P46"
+family = "1D 二元元胞"
+factor = "鄰域半徑"
+levels = ["半徑 1", "半徑 2", "半徑 3"]
+size = "1024 格環"
+steps = "4096"
+density = "1/2"
+rules = "128"
+seeds = "每條規則每種半徑 4 顆"
+relation = "new"
+study = ""
+why = "一維世界與鄰域半徑都沒有研究過。"
+
+[[proposal]]
+id = "P47"
+family = "2D 二元網格"
+factor = "更新方式"
+levels = ["同步", "逐格隨機順序", "棋盤交替"]
+size = "128×72 環面"
+steps = "1024"
+density = "約 28%"
+rules = "64"
+seeds = "8 顆共用種子"
+relation = "new"
+study = ""
+why = "現有研究都用同步更新，更新方式是新因子。"
+
+[[proposal]]
+id = "P48"
+family = "2D 二元網格"
+factor = "鄰域形狀"
+levels = ["八鄰居", "四鄰居"]
+size = "128×72 環面"
+steps = "1024"
+density = "約 28%"
+rules = "128"
+seeds = "每條規則每種鄰域 4 顆"
+relation = "new"
+study = ""
+why = "鄰域形狀從未當成因子。"
+
+[[proposal]]
+id = "P49"
+family = "2D 二元網格"
+factor = "雜訊率"
+levels = ["0", "百萬分之一", "萬分之一"]
+size = "128×72 環面"
+steps = "4096"
+density = "約 28%"
+rules = "32"
+seeds = "8 顆共用種子"
+relation = "new"
+study = ""
+why = "加入隨機翻轉會讓法則不再確定，是另一個問題。"
+
+[[proposal]]
+id = "P50"
+family = "2D 多狀態網格"
+factor = "每格狀態數"
+levels = ["2", "3", "4", "8"]
+size = "96×96 環面"
+steps = "2048"
+density = "各狀態等比例"
+rules = "256"
+seeds = "每條規則 4 顆"
+relation = "new"
+study = ""
+why = "多狀態世界是另一族。"
+
+[[proposal]]
+id = "P51"
+family = "六角網格"
+factor = "規則母體"
+levels = ["出生與存活規則隨機抽樣"]
+size = "96×96 環面"
+steps = "1024"
+density = "約 28%"
+rules = "200"
+seeds = "每條規則 4 顆"
+relation = "new"
+study = ""
+why = "六角格網是未研究的新族。"
+
+[[proposal]]
+id = "P52"
+family = "2D 連續場"
+factor = "化學物質種類數"
+levels = ["兩種", "三種"]
+size = "64×64 環面"
+steps = "1024"
+density = ""
+rules = "64 組參數"
+seeds = "每組參數 2 顆"
+relation = "new"
+study = ""
+why = "改問物質種類，不是初態粗細或步長。"
+
+[[proposal]]
+id = "P53"
+family = "2D 連續場"
+factor = "擴散係數比"
+levels = ["1:1", "2:1", "4:1"]
+size = "64×64 環面"
+steps = "1024"
+density = ""
+rules = "96 組參數"
+seeds = "每組參數每種比例 2 顆"
+relation = "new"
+study = ""
+why = "擴散比是法則參數，現有研究沒有拿來當因子。"
+
+[[proposal]]
+id = "P54"
+family = "圖結構"
+factor = "連接是否隨時間改變"
+levels = ["固定", "每 64 步重接一條邊"]
+size = "256 節點、1024 條邊"
+steps = "1024"
+density = "約 28%"
+rules = "256"
+seeds = "每條規則每種方式 4 顆"
+relation = "new"
+study = ""
+why = "連接會變的圖是新的一族問題。"
+
+[[proposal]]
+id = "P55"
+family = "粒子系統"
+factor = "交互作用距離"
+levels = ["短程", "中程", "長程"]
+size = "500 個粒子，週期邊界"
+steps = "10000"
+density = ""
+rules = "100 組參數"
+seeds = "每組參數 3 顆"
+relation = "new"
+study = ""
+why = "連續位置的粒子世界尚未研究。"
+
+[[proposal]]
+id = "P56"
+family = "3D 二元網格"
+factor = "邊界條件"
+levels = ["環面", "外圍全關", "鏡射"]
+size = "16×16×16"
+steps = "1024"
+density = "約 14%"
+rules = "128"
+seeds = "每條規則每種邊界 4 顆"
+relation = "new"
+study = ""
+why = "邊界只當過負對照，沒有當過研究因子。"
+
+[[proposal]]
+id = "P57"
+family = "2D 二元網格"
+factor = "單格擾動後的差異擴散"
+levels = ["不擾動", "翻轉一格"]
+size = "128×72 環面"
+steps = "1024"
+density = "約 28%"
+rules = "100"
+seeds = "每條規則 8 顆"
+relation = "new"
+study = ""
+why = "這是測量對微小變動的敏感度，不是找重複。"
+
+[[proposal]]
+id = "P58"
+family = "4D 二元網格"
+factor = "維度"
+levels = ["二維", "三維", "四維"]
+size = "每種維度 4096 格"
+steps = "1024"
+density = "約 14%"
+rules = "200"
+seeds = "每條規則每種維度 4 顆"
+relation = "new"
+study = ""
+why = "以維度為因子並加入四維，是新問題。"
+
+[[proposal]]
+id = "P59"
+family = "二階可逆網格"
+factor = "是否可逆"
+levels = ["可逆版本", "不可逆版本"]
+size = "64×64 環面"
+steps = "4096"
+density = "約 28%"
+rules = "128"
+seeds = "每條規則 4 顆"
+relation = "new"
+study = ""
+why = "可逆性對照還沒有研究過。"
+
+[[proposal]]
+id = "P60"
+family = "研究員比較"
+factor = "提案來源"
+levels = ["隨機提案", "統計方法", "語言模型"]
+size = "每種來源 60 份提案"
+steps = ""
+density = ""
+rules = ""
+seeds = "每種來源 3 次重複"
+relation = "new"
+study = ""
+why = "比較的是誰來提案，不是世界的性質。"

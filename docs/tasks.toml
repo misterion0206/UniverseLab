@@ -660,15 +660,15 @@ stage = "M5"
 track = "B R1"
 origin = "任務書第八節 1–3。G27"
 depends = ["UL-034"]
-status = "planned"
+status = "active"
 question = "給定新問題，能否找回已做過的相同實驗？"
 deliver = "實驗登錄、檢索"
 accept = "對改寫與近似條件的查詢，勝過關鍵字比對與隨機基準，回傳可查來源"
 falsify = "把不同條件的實驗判為重複，或漏掉完全相同者"
 budget = "CPU 離線"
-tests = ""
+tests = "tests/test_memory.py、tools/memory_check.py"
 result = ""
-next = "定義查詢集與答案"
+next = "打開測試題一次並公布"
 commit = []
 
 [[task]]

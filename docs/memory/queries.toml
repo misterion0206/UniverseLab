@@ -1,0 +1,721 @@
+# 研究記憶檢索的測試問題。expect 中任一則命中即算對；unknown 沒有答案。
+
+[[query]]
+id = "Q001"
+type = "paraphrase"
+text = "先導研究判斷一個世界前期夠不夠安靜之前，有先把它完整跑完嗎？"
+expect = ["N001"]
+
+[[query]]
+id = "Q002"
+type = "paraphrase"
+text = "最早那 128 次執行中，開頭活動低於 5%、末段卻回到 5% 以上的有幾次？"
+expect = ["N002"]
+
+[[query]]
+id = "Q003"
+type = "paraphrase"
+text = "空間結構的變動為什麼沒有另外算成一類結局？"
+expect = ["N142"]
+
+[[query]]
+id = "Q004"
+type = "paraphrase"
+text = "開頭很安靜的那些世界，有多少個最後走進十六步以內的短循環？"
+expect = ["N004"]
+
+[[query]]
+id = "Q005"
+type = "paraphrase"
+text = "Which seed in the pilot settled into a thirty-step loop almost immediately?"
+expect = ["N005"]
+
+[[query]]
+id = "Q006"
+type = "paraphrase"
+text = "為什麼只要看到一模一樣的狀態再次出現，就敢說之後會一直重複下去？"
+expect = ["N006"]
+
+[[query]]
+id = "Q007"
+type = "paraphrase"
+text = "Can the pilot be used to justify throwing away worlds that look quiet at the start?"
+expect = ["N007", "N008", "N009"]
+
+[[query]]
+id = "Q008"
+type = "paraphrase"
+text = "偵測循環時若只檢查結尾一小段，會有什麼後果？"
+expect = ["N008"]
+
+[[query]]
+id = "Q009"
+type = "paraphrase"
+text = "Do we already know how the time until a world repeats grows as the torus gets larger?"
+expect = ["N010"]
+
+[[query]]
+id = "Q010"
+type = "paraphrase"
+text = "第一個實驗的紀錄能不能當成六百多條彼此獨立的法則？"
+expect = ["N013"]
+
+[[query]]
+id = "Q011"
+type = "paraphrase"
+text = "開始長時間觀測前，研究者押注短窗結束之後會看到什麼？"
+expect = ["N014"]
+
+[[query]]
+id = "Q012"
+type = "paraphrase"
+text = "What share of the worlds with no repeat in the short window turned out to repeat later?"
+expect = ["N016", "N015"]
+
+[[query]]
+id = "Q013"
+type = "paraphrase"
+text = "那兩個拖到很晚才重複的世界，循環各有多長？"
+expect = ["N017", "N018"]
+
+[[query]]
+id = "Q014"
+type = "paraphrase"
+text = "兩個晚發案例是不是代表有兩種不同法則都會這樣？"
+expect = ["N020"]
+
+[[query]]
+id = "Q015"
+type = "paraphrase"
+text = "看了四千多步還沒重複，可以說這個世界不會再循環了嗎？"
+expect = ["N021"]
+
+[[query]]
+id = "Q016"
+type = "paraphrase"
+text = "Can I reuse the EXP-002 rules and seeds as a fresh test set?"
+expect = ["N023"]
+
+[[query]]
+id = "Q017"
+type = "paraphrase"
+text = "兩個狀態的雜湊值一樣，就能認定它們是同一個狀態嗎？"
+expect = ["N025"]
+
+[[query]]
+id = "Q018"
+type = "paraphrase"
+text = "整個觀測窗口研究用掉的運算時間有沒有超出預算？"
+expect = ["N027"]
+
+[[query]]
+id = "Q019"
+type = "paraphrase"
+text = "How much memory did the Windows calibration run for the horizon study need at its peak?"
+expect = ["N028"]
+
+[[query]]
+id = "Q020"
+type = "paraphrase"
+text = "長時間的模擬有沒有全部用最慢但最單純的程式再核對一次？"
+expect = ["N029"]
+
+[[query]]
+id = "Q021"
+type = "paraphrase"
+text = "長窗口實驗的事先預測最後成立了嗎？"
+expect = ["N019", "N015"]
+
+[[query]]
+id = "Q022"
+type = "paraphrase"
+text = "密度實驗的主要比較數字是怎麼算出來的？"
+expect = ["N030"]
+
+[[query]]
+id = "Q023"
+type = "paraphrase"
+text = "三種起始開啟率下，各有幾個世界被找到重複？"
+expect = ["N031"]
+
+[[query]]
+id = "Q024"
+type = "paraphrase"
+text = "一開始就打開一半的格子，會比基準更常重複嗎？"
+expect = ["N033", "N031"]
+
+[[query]]
+id = "Q025"
+type = "paraphrase"
+text = "Did starting from a sparser grid make exact repeats more common?"
+expect = ["N034", "N032", "N031", "N053", "N035"]
+
+[[query]]
+id = "Q026"
+type = "paraphrase"
+text = "密度的效果是大部分規則都有，還是集中在少數幾條？"
+expect = ["N035", "N032", "N036"]
+
+[[query]]
+id = "Q027"
+type = "paraphrase"
+text = "可以對外宣稱越稀疏的世界越愛循環嗎？"
+expect = ["N036", "N035"]
+
+[[query]]
+id = "Q028"
+type = "paraphrase"
+text = "B34578/S0578 最後是完全停住，還是還在動？"
+expect = ["N038", "N051"]
+
+[[query]]
+id = "Q029"
+type = "paraphrase"
+text = "密度實驗有直接測量活動往外蔓延的程度嗎？"
+expect = ["N040"]
+
+[[query]]
+id = "Q030"
+type = "paraphrase"
+text = "密度研究的通過標準是不是訂得太鬆？"
+expect = ["N041", "N042"]
+
+[[query]]
+id = "Q031"
+type = "paraphrase"
+text = "Would the density effect still show up if we had stopped watching much earlier?"
+expect = ["N044"]
+
+[[query]]
+id = "Q032"
+type = "paraphrase"
+text = "只抽三十二條新規則，會不會連一條受密度影響的都碰不到？"
+expect = ["N138"]
+
+[[query]]
+id = "Q033"
+type = "paraphrase"
+text = "密度研究的每一幀有沒有另外重算核對？"
+expect = ["N048", "N054"]
+
+[[query]]
+id = "Q034"
+type = "paraphrase"
+text = "為什麼密度實驗只看到第 1024 步？這樣選有什麼偏頗？"
+expect = ["N050"]
+
+[[query]]
+id = "Q035"
+type = "paraphrase"
+text = "還在草稿階段的研究，可以先占用正式的實驗編號嗎？"
+expect = ["N052"]
+
+[[query]]
+id = "Q036"
+type = "paraphrase"
+text = "三維研究開跑前，預期哪種大小的世界比較容易重複？"
+expect = ["N055"]
+
+[[query]]
+id = "Q037"
+type = "paraphrase"
+text = "三種三維尺寸各有多少個世界找到重複？"
+expect = ["N056"]
+
+[[query]]
+id = "Q038"
+type = "paraphrase"
+text = "縮小三維世界，對多數規則真的有影響嗎？"
+expect = ["N060", "N057"]
+
+[[query]]
+id = "Q039"
+type = "paraphrase"
+text = "能不能說縮小世界帶來的差距一定大於實用門檻？"
+expect = ["N061"]
+
+[[query]]
+id = "Q040"
+type = "paraphrase"
+text = "扁平盒子和立方體結果很接近，是否就證明外形無關緊要？"
+expect = ["N062"]
+
+[[query]]
+id = "Q041"
+type = "paraphrase"
+text = "What two explanations for the small-world effect were left tangled together?"
+expect = ["N063"]
+
+[[query]]
+id = "Q042"
+type = "paraphrase"
+text = "尺寸研究之後，打算怎麼排除起始開啟率起伏的干擾？"
+expect = ["N064"]
+
+[[query]]
+id = "Q043"
+type = "paraphrase"
+text = "檢出變多的那幾十條規則，多出來的是哪幾種終態？"
+expect = ["N066"]
+
+[[query]]
+id = "Q044"
+type = "paraphrase"
+text = "曾經把小世界額外的重複歸功於整個熄滅，後來為什麼撤回？"
+expect = ["N067", "N068"]
+
+[[query]]
+id = "Q045"
+type = "paraphrase"
+text = "三維實驗的哪一種錯誤版本常常抓不出差異？"
+expect = ["N069"]
+
+[[query]]
+id = "Q046"
+type = "paraphrase"
+text = "Was every frame of the 3D study recomputed by a separate program?"
+expect = ["N070"]
+
+[[query]]
+id = "Q047"
+type = "paraphrase"
+text = "如果把稀疏的開啟格擠成一團，預期會發生什麼事？"
+expect = ["N136"]
+
+[[query]]
+id = "Q048"
+type = "paraphrase"
+text = "三維尺寸研究事先登記的預測全都通過了嗎？"
+expect = ["N059", "N057", "N058"]
+
+[[query]]
+id = "Q049"
+type = "paraphrase"
+text = "沒有參與設計的人重算三維結果，得到的結論一樣嗎？"
+expect = ["N078"]
+
+[[query]]
+id = "Q050"
+type = "paraphrase"
+text = "替三維結果覆核的是真人專家嗎？"
+expect = ["N075"]
+
+[[query]]
+id = "Q051"
+type = "paraphrase"
+text = "連續場的時間步縮小一半，誤差下降得跟理論一樣快嗎？"
+expect = ["N079"]
+
+[[query]]
+id = "Q052"
+type = "paraphrase"
+text = "單精度和雙精度算出來的連續場最多差多少？"
+expect = ["N080"]
+
+[[query]]
+id = "Q053"
+type = "paraphrase"
+text = "Does a separately written integrator agree with the main field code?"
+expect = ["N081"]
+
+[[query]]
+id = "Q054"
+type = "paraphrase"
+text = "如果連續場的初態是每格各自獨立的細雜訊，最後會變成什麼樣子？"
+expect = ["N084"]
+
+[[query]]
+id = "Q055"
+type = "paraphrase"
+text = "隨機參數的數值誤差都很小，能不能拿來保證活躍世界也一樣準？"
+expect = ["N086", "N089"]
+
+[[query]]
+id = "Q056"
+type = "paraphrase"
+text = "時間步一改小就不見的圖樣，該算在誰頭上？"
+expect = ["N087"]
+
+[[query]]
+id = "Q057"
+type = "paraphrase"
+text = "連續場的軌跡最多到第幾步還能一格一格地比對？"
+expect = ["N088"]
+
+[[query]]
+id = "Q058"
+type = "paraphrase"
+text = "Will the field results match on a different machine or library version?"
+expect = ["N090"]
+
+[[query]]
+id = "Q059"
+type = "paraphrase"
+text = "F=0.026、k=0.051、種子 5 的長期案例，單精度在第幾步開始分歧？"
+expect = ["N083"]
+
+[[query]]
+id = "Q060"
+type = "paraphrase"
+text = "如果兩種時間步得出互相矛盾的方向，初態粗細研究要怎麼解讀？"
+expect = ["N093", "N101"]
+
+[[query]]
+id = "Q061"
+type = "paraphrase"
+text = "粗塊初態在正式校準中贏了幾組參數？"
+expect = ["N094"]
+
+[[query]]
+id = "Q062"
+type = "paraphrase"
+text = "初態粗細研究的數值誤差離容許上限還有多少餘裕？"
+expect = ["N095"]
+
+[[query]]
+id = "Q063"
+type = "paraphrase"
+text = "Why does the average of the whole field fluctuate more when the random blocks are larger?"
+expect = ["N097"]
+
+[[query]]
+id = "Q064"
+type = "paraphrase"
+text = "初態粗細研究即使有真實效果，會不會還是得不出結論？"
+expect = ["N096"]
+
+[[query]]
+id = "Q065"
+type = "paraphrase"
+text = "初態粗細研究最後分不開哪兩個因素？"
+expect = ["N098"]
+
+[[query]]
+id = "Q066"
+type = "paraphrase"
+text = "場研究中如果有一個案例沒跑完，可以當成沒有效果來算嗎？"
+expect = ["N103"]
+
+[[query]]
+id = "Q067"
+type = "paraphrase"
+text = "場裡有花紋，是否就表示出現了生命？"
+expect = ["N104"]
+
+[[query]]
+id = "Q068"
+type = "paraphrase"
+text = "做初態粗細研究是想找新現象嗎？"
+expect = ["N102"]
+
+[[query]]
+id = "Q069"
+type = "paraphrase"
+text = "隨機網路中，有多少節點的連線超過八條？"
+expect = ["N113"]
+
+[[query]]
+id = "Q070"
+type = "paraphrase"
+text = "What gets changed all at once when the lattice neighbourhood is scrambled?"
+expect = ["N110"]
+
+[[query]]
+id = "Q071"
+type = "paraphrase"
+text = "圖連法研究若看到差異，能說是連線不平均本身造成的嗎？"
+expect = ["N109"]
+
+[[query]]
+id = "Q072"
+type = "paraphrase"
+text = "圖連法研究事前認為重接的網路跟隨機的相比會怎樣？"
+expect = ["N107"]
+
+[[query]]
+id = "Q073"
+type = "paraphrase"
+text = "網路研究的判定通過了，是否代表效果很大？"
+expect = ["N118"]
+
+[[query]]
+id = "Q074"
+type = "paraphrase"
+text = "拿掉一條邊當作錯誤版本，常常看不出差別嗎？"
+expect = ["N116"]
+
+[[query]]
+id = "Q075"
+type = "paraphrase"
+text = "How many CPU seconds is the graph arrangement study expected to take in total?"
+expect = ["N120"]
+
+[[query]]
+id = "Q076"
+type = "paraphrase"
+text = "長窗口的密度草案若一次翻轉都沒看到，能說密度毫無作用嗎？"
+expect = ["N124"]
+
+[[query]]
+id = "Q077"
+type = "paraphrase"
+text = "同一種密度下只有一顆種子結果不一樣，能怪到密度上嗎？"
+expect = ["N126"]
+
+[[query]]
+id = "Q078"
+type = "paraphrase"
+text = "若稀疏初態單純害世界死光，報告該怎麼寫？"
+expect = ["N132"]
+
+[[query]]
+id = "Q079"
+type = "paraphrase"
+text = "想確認低密度結局的比例，大約需要抽多少條新規則？"
+expect = ["N139"]
+
+[[query]]
+id = "Q080"
+type = "paraphrase"
+text = "Should we relax the cutoff if too few rules turn out to be usable in the low-density endings study?"
+expect = ["N140"]
+
+[[query]]
+id = "Q081"
+type = "disambiguation"
+text = "已經執行完的那個密度研究，一共花了多少運算時間？"
+expect = ["N049"]
+
+[[query]]
+id = "Q082"
+type = "disambiguation"
+text = "觀測到 4096 步的密度比較，預計要花多少運算時間？"
+expect = ["N131"]
+
+[[query]]
+id = "Q083"
+type = "disambiguation"
+text = "還沒執行的那份密度草案，事前押注會看到什麼？"
+expect = ["N123"]
+
+[[query]]
+id = "Q084"
+type = "disambiguation"
+text = "14%、28%、56% 這個版本的密度研究有跑出結果嗎？"
+expect = ["N122"]
+
+[[query]]
+id = "Q085"
+type = "disambiguation"
+text = "三維正式面板（不是校準）中，小世界比基準多檢出的規則有幾條？"
+expect = ["N057"]
+
+[[query]]
+id = "Q086"
+type = "disambiguation"
+text = "三維研究的校準階段，小世界對基準的規則勝負是多少？"
+expect = ["N076"]
+
+[[query]]
+id = "Q087"
+type = "disambiguation"
+text = "圖連法研究的校準已經看到方向了，為什麼還不能算證據？"
+expect = ["N114"]
+
+[[query]]
+id = "Q088"
+type = "disambiguation"
+text = "初態粗細研究的校準已經看到方向了，為什麼還不能算證據？"
+expect = ["N099"]
+
+[[query]]
+id = "Q089"
+type = "disambiguation"
+text = "圖連法研究最早的探測現在還能重做核對嗎？"
+expect = ["N115"]
+
+[[query]]
+id = "Q090"
+type = "disambiguation"
+text = "初態粗細研究最早的兩次探索現在還能重做核對嗎？"
+expect = ["N100"]
+
+[[query]]
+id = "Q091"
+type = "disambiguation"
+text = "初態粗細研究估計總共要多少 CPU 時間（不是上限）？"
+expect = ["N105"]
+
+[[query]]
+id = "Q092"
+type = "disambiguation"
+text = "What is the hard CPU and wall-clock cap for the graph study, not the field one?"
+expect = ["N121"]
+
+[[query]]
+id = "Q093"
+type = "disambiguation"
+text = "低密度結局分類那份候選研究已經抽樣或執行了嗎？"
+expect = ["N133"]
+
+[[query]]
+id = "Q094"
+type = "disambiguation"
+text = "過了第 256 步才頭一回重複的世界，密度實驗裡有幾個、是哪一個？"
+expect = ["N045"]
+
+[[query]]
+id = "Q095"
+type = "disambiguation"
+text = "在連法校準裡，重接網路和格網（不是隨機網路）的勝負比是多少？"
+expect = ["N112"]
+
+[[query]]
+id = "Q096"
+type = "unknown"
+text = "把觀測拉長到 16384 步，又多找到幾個晚發循環？"
+expect = []
+
+[[query]]
+id = "Q097"
+type = "unknown"
+text = "32×32×32 的三維世界檢出重複的比例是多少？"
+expect = []
+
+[[query]]
+id = "Q098"
+type = "unknown"
+text = "圖連法的正式實驗中，rewired 在 512 條規則裡贏了 random 幾條？"
+expect = []
+
+[[query]]
+id = "Q099"
+type = "unknown"
+text = "初態粗細的正式結果，coarse 在 64 組參數裡有幾組較多？"
+expect = []
+
+[[query]]
+id = "Q100"
+type = "unknown"
+text = "改成隨機順序逐格更新，循環還會出現嗎？"
+expect = []
+
+[[query]]
+id = "Q101"
+type = "unknown"
+text = "六角形網格上的規則有沒有比較容易重複？"
+expect = []
+
+[[query]]
+id = "Q102"
+type = "unknown"
+text = "一維規則 110 的實驗得到什麼結論？"
+expect = []
+
+[[query]]
+id = "Q103"
+type = "unknown"
+text = "What was the Lyapunov exponent of the long-running field cases?"
+expect = []
+
+[[query]]
+id = "Q104"
+type = "unknown"
+text = "三維世界的初始密度改成一半，重複會變多還是變少？"
+expect = []
+
+[[query]]
+id = "Q105"
+type = "unknown"
+text = "在二維世界裡加入隨機雜訊後，循環會不會被打斷？"
+expect = []
+
+[[query]]
+id = "Q106"
+type = "unknown"
+text = "三維面板裡一共找到幾種滑翔機？"
+expect = []
+
+[[query]]
+id = "Q107"
+type = "unknown"
+text = "規則的 Langton lambda 參數和循環週期長短的相關係數是多少？"
+expect = []
+
+[[query]]
+id = "Q108"
+type = "unknown"
+text = "密度實驗主要比較的 p 值是多少？"
+expect = []
+
+[[query]]
+id = "Q109"
+type = "unknown"
+text = "先導研究總共花了多少 CPU 秒？"
+expect = []
+
+[[query]]
+id = "Q110"
+type = "unknown"
+text = "圖連法校準中有幾張網路是不連通的？"
+expect = []
+
+[[query]]
+id = "Q111"
+type = "unknown"
+text = "用 GPU 執行三維引擎快了幾倍？"
+expect = []
+
+[[query]]
+id = "Q112"
+type = "unknown"
+text = "Which language model scored best at proposing new experiments?"
+expect = []
+
+[[query]]
+id = "Q113"
+type = "unknown"
+text = "觀測到的世界裡，有沒有出現能自我複製的結構？"
+expect = []
+
+[[query]]
+id = "Q114"
+type = "unknown"
+text = "把鄰域從八鄰居改成四鄰居，檢出率差多少？"
+expect = []
+
+[[query]]
+id = "Q115"
+type = "unknown"
+text = "三種化學物質的反應擴散模型校準結果如何？"
+expect = []
+
+[[query]]
+id = "Q116"
+type = "unknown"
+text = "各種終態的狀態壓縮率或資訊熵是多少？"
+expect = []
+
+[[query]]
+id = "Q117"
+type = "unknown"
+text = "開啟率降到 1/64 時，重複的世界有幾個？"
+expect = []
+
+[[query]]
+id = "Q118"
+type = "unknown"
+text = "How did human raters score the visual interest of the discovered worlds?"
+expect = []
+
+[[query]]
+id = "Q119"
+type = "unknown"
+text = "4096 個節點的圖世界，重接網路還是比較常重複嗎？"
+expect = []
+
+[[query]]
+id = "Q120"
+type = "unknown"
+text = "讓規則隨時間突變的世界，演化出什麼行為？"
+expect = []
