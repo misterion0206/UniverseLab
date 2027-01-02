@@ -697,7 +697,7 @@ goal = "加入固定、長短週期、局部平移、對稱、等密度雜訊與
 accept = "列出錯分與未知類。打亂、邊界和渲染假象不計為發現。"
 clauses = [
   { text = "列出錯分與未知類", task = "UL-044", proof = ["docs/descriptors/RESULT-1.md"] },
-  { text = "打亂、邊界和渲染假象不計為發現", task = "UL-044", proof = ["tests/test_descriptors.py::test_drawings_and_borders_are_named_before_structure", "tests/test_descriptors.py::test_the_same_density_without_arrangement_is_not_structure"] },
+  { text = "打亂、邊界和渲染假象不計為發現", task = "UL-044", proof = ["tests/test_descriptors2.py::test_what_the_first_version_got_wrong"], missing = "安靜規則的封閉邊界仍會被說成有結構，只能用於已確認是環面的世界" },
 ]
 to = ["UL-044", "UL-045"]
 relation = "拆分"
