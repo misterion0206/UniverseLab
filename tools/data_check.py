@@ -29,7 +29,7 @@ import numpy as np
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from reference import exp003_recheck as again3, exp004_recheck as again4
+from reference import exp003_recheck as again3, exp004_recheck as again4, exp005_recheck as again5, exp006_recheck as again6
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = "docs/experiments"
@@ -52,7 +52,10 @@ COLUMNS = {
                         "final_on", "first_repeat", "entry", "period", "stream_sha256", "frames", "cells"),
     "004-results.csv": ("key", "rule", "level", "seed", "world", "status", *COSTS, "actual_steps",
                         "initial_on", "final_on", "repeated", "first_repeat", "entry", "period",
-                        "stream_sha256", "frames", "scalar_steps", *CONTROLS4)}
+                        "stream_sha256", "frames", "scalar_steps", *CONTROLS4),
+    "005-results.csv": ("key", "set", "feed", "kill", "level", "seed", "step_world", "half_world", "status",
+                        *COSTS, *again5.MEASURED, "stream_sha256"),
+    "006-results.csv": ("key", *again6.IDENTITY, "world", "status", *COSTS, *again6.MEASURED)}
 
 
 # ---- identities and starts, rebuilt without the engine ----
@@ -512,7 +515,7 @@ def check_004(data):
         results[key] = dict(cycle=cycle, final_on=final)
     for column in ("world", "stream_sha256"):
         unique(lines, column, problems)
-    problems += ledger_004(data["004-ledger.json"], lines)
+    problems += batch_ledger(data["004-ledger.json"], lines, 1200)
     if problems:
         return problems, None
     if len(results) < len(cases):
@@ -549,7 +552,7 @@ def panel_004(panel, calibration, problems):
         problems.append("panel: every rule needs one detailed seed at all three sizes")
 
 
-def ledger_004(ledger, lines):
+def batch_ledger(ledger, lines, limit):
     """The ledger summary and the table describe the same attempts."""
     problems, use = [], defaultdict(lambda: [0, 0.0, 0.0])
     for entry in ledger["use"]:
@@ -573,8 +576,8 @@ def ledger_004(ledger, lines):
             problems.append(f"ledger: {phase}: {use[phase][1]} CPU seconds, the table has {cpu:.3f}")
     if abs(use["observe"][2] + use["verify"][2] - elapsed) > 0.01:
         problems.append("ledger: elapsed_s: differs from the table")
-    if sum(part[1] for part in use.values()) > 1200:
-        problems.append("ledger: cpu_s: exceeds the registered 1200")
+    if sum(part[1] for part in use.values()) > limit:
+        problems.append(f"ledger: cpu_s: exceeds the registered {limit}")
     missing = sum(r["status"] != "done" for r in lines)
     if missing and not ledger["unfinished"]:
         problems.append("ledger: unfinished: missing cases have no recorded stop")
@@ -646,6 +649,217 @@ def moved_004(data, results):
         shown = [f"{v:+}".replace("-", "−") if v else "0" for v in (*values, sum(values))]
         out.append(f"| {text} {g['rules']} 條 | {' | '.join(shown)} |")
     return out
+
+
+# ---- EXP-005: 64 parameter sets, two start grains, two seeds, two time steps ----
+
+def field_identity(case, substeps):
+    """SHA-256 of the canonical field document. Copied from the frozen lab/field.py, not derived independently."""
+    document = dict(
+        schema=1, engine="field-1", family="reaction-diffusion-2d", family_version=1,
+        parameters_millionths=dict(diffusion_u=again5.DIFFUSION[0], diffusion_v=again5.DIFFUSION[1],
+                                   feed=case["feed"], kill=case["kill"]),
+        seed=case["seed"], shape_yx=[again5.SIDE] * 2, dtype="float64",
+        encoding="species-u-v row-major little-endian ieee754", boundary="periodic",
+        laplacian="five-point, unit spacing", integrator="classical runge-kutta 4", tick_time=1,
+        substeps=substeps, update="synchronous",
+        initialization=dict(generator="xorshift32", shift_order=["left 13", "right 17", "left 5"],
+                            order="blocks of u row-major, then of v, advance before use",
+                            value="draw / 2^32", grain=again5.GRAINS[case["level"]]))
+    return sha256(json.dumps(document, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def check_005(data):
+    """Measured numbers against bounds they must obey, then every total rebuilt by reference/exp005_recheck.py."""
+    problems, results, cases = [], {}, data["005-panel.json"]["cases"]
+    panel_005(data["005-panel.json"], data["005-calibration.json"], problems)
+    known, lines = {c["key"]: c for c in cases}, data["005-results.csv"]
+    for key, line in roster(lines, lambda r: r["key"], known, problems).items():
+        case, row = known[key], Row(line, key, problems)
+        for column in again5.IDENTITY:
+            row.same(column, case[column])
+        done = line["status"] == "done"
+        batch_costs(row, done)
+        if not done:
+            unfinished(row, ("step_world", "half_world", *again5.MEASURED, "stream_sha256"))
+            continue
+        for run, substeps in again5.RUNS.items():
+            row.same(f"{run}_world", field_identity(case, substeps), "not the identity of this case and step")
+        row.same("actual_steps", again5.END, "incomplete window")
+        row.digest("stream_sha256")
+        wanted = [c for c in again5.MEASURED if c not in ("actual_steps", "split_tick", *again5.CONTROLS)]
+        found = {c: row.cost(c) for c in wanted}
+        for name in again5.CONTROLS:
+            found[name] = row.cost(name) if case["detailed"] else row.same(name, "", "this case has no controls") or ""
+        found["split_tick"] = row.whole("split_tick", 1, again5.END) if line["split_tick"] else ""
+        if None in found.values():
+            continue
+        bounds_005(row, case, found)
+        results[key] = found
+    unique(lines, "stream_sha256", problems)
+    problems += batch_ledger(data["005-ledger.json"], lines, 2700)
+    if problems:
+        return problems, None
+    mine = again5.analyse(cases, results)
+    mine["descriptive"]["note"] = "Registered as description. Cannot change a verdict."
+    problems += differ(mine, data["005-analysis.json"], "analysis")
+    return problems + quoted(data["005-results.md"], claims_005(data, mine)), mine
+
+
+def bounds_005(row, case, found):
+    """Limits that hold for any two fields, whatever the dynamics."""
+    gap, near = found["halving_gap"], 1e-12
+    begin = float(again5.start(case["seed"], case["level"])[1].std())
+    for run in again5.RUNS:
+        if abs(found[f"{run}_spread_0"] - begin) > near:
+            row.bad(f"{run}_spread_0", "not the spread of this start")
+    for column, value in found.items():
+        if "spread" in column and value > 1:
+            row.bad(column, "larger than any concentration allows")
+    for tick in again5.SNAPSHOTS:
+        if abs(found[f"step_spread_{tick}"] - found[f"half_spread_{tick}"]) > gap + near:
+            row.bad(f"half_spread_{tick}", "further from the other step than halving_gap allows")
+    if abs(found[f"half_spread_{again5.END}"] - found["reference_spread"]) > found["reference_gap"] + near:
+        row.bad("reference_spread", "further from the run than reference_gap allows")
+    if (found["split_tick"] == "") != (gap <= again5.TOLERANCE):
+        row.bad("split_tick", "disagrees with halving_gap")
+    if found["split_tick"] == "" and found["reference_gap"] > again5.TOLERANCE:
+        row.bad("reference_gap", "should have stopped the batch")
+
+
+def panel_005(panel, calibration, problems):
+    cases = panel["cases"]
+    wanted = [f"P{p:03}-S{s}-{level}" for p in range(1, 65) for s in (1, 2) for level in again5.GRAINS]
+    if [c["key"] for c in cases] != wanted or any(f"P{c['set']:03}" != c["key"][:4] or c["key"].split("-")[2]
+                                                 != c["level"] for c in cases):
+        problems.append("panel: cases are not the registered settings by seeds by grains")
+    settings = defaultdict(set)
+    for c in cases:
+        settings[c["set"]].add((c["feed"], c["kill"]))
+    pairs = {pair for group in settings.values() for pair in group}
+    if any(len(group) != 1 for group in settings.values()) or len(pairs) != 64:
+        problems.append("panel: a setting number stands for no setting, two or a repeated one")
+    if len({c["seed"] for c in cases}) != len(cases):
+        problems.append("panel: a seed is used twice")
+    if pairs & {(c["feed"], c["kill"]) for c in calibration["cases"]}:
+        problems.append("panel: a calibration setting is in the formal sample")
+    if set(Counter((c["set"], c["level"]) for c in cases if c["detailed"]).values()) != {1}:
+        problems.append("panel: every setting and grain needs one detailed case")
+
+
+VERDICTS = dict(supported="支持", contradicted="相反", undecided="未定", depends_on_time_step="取決於步長",
+                not_computed="不計算")
+
+
+def sign_row(name, part):
+    return (f"| {name} | {places(part['mean'], 4, True)} | {part['positive']}／{part['negative']}／{part['zero']} | "
+            f"{short(part['sign_p'])} | {VERDICTS[part['verdict']]} |")
+
+
+def use_rows(ledger):
+    """Finished work by phase, and everything that was paid for."""
+    use = {(u["phase"], u["status"]): u for u in ledger["use"]}
+    out = [f"| {text} | {use[phase, 'done']['attempts']} | {places(use[phase, 'done']['cpu_s'], 2)} | "
+           f"{places(use[phase, 'done']['elapsed_s'], 2)} |" for phase, text in (("observe", "觀測"), ("verify", "查證"))]
+    return out + [f"合計 {places(round(sum(u['cpu_s'] for u in use.values()), 6), 1)} CPU 秒"]
+
+
+def claims_005(data, mine):
+    """Table rows of the report, written again from the table."""
+    shown, numbers, told = mine["descriptive"], mine["numerics"], mine["controls"]
+    out = [f"總判定：{VERDICTS[mine['verdict']]}"]
+    if mine["primary"]["complete"]:
+        out += [sign_row("每步 4 小步", mine["primary"]), sign_row("每步 8 小步", mine["halved"])]
+        out += [sign_row(f"門檻 {bar}", part) for bar, part in shown["other_bars"].items()]
+        out.append(sign_row("第 256 步", shown["tick_256"]))
+    out += [f"| {level} | {v['step']} | {v['half']} |" for level, v in shown["structured"].items()]
+    out += [f"| 步長減半差超過 0.001 | {numbers['beyond_tolerance']} |",
+            f"| 減半後改變結構分類 | {numbers['class_changed_by_halving']} |",
+            f"| 換成獨立參照後改變結構分類 | {numbers['class_changed_by_reference']} |",
+            f"| 缺失 | {mine['missing']} |"]
+    out += [f"| {text} | {told['told_apart'][name]} | {told['cases'] - told['told_apart'][name]} |"
+            for name, text in zip(again5.CONTROLS, ("封閉邊界", "k 增加 0.001", "換一顆種子"))]
+    return out + use_rows(data["005-ledger.json"])
+
+
+# ---- EXP-006: 512 rules, three networks of equal size, four seeds each ----
+
+def check_006(data):
+    from lab.exp006 import world  # Identities come from the frozen class. They are not checked independently.
+    problems, results, cases = [], {}, data["006-panel.json"]["cases"]
+    panel_006(data["006-panel.json"], data["006-calibration.json"], problems)
+    known, lines, end = {c["key"]: c for c in cases}, data["006-results.csv"], again6.END
+    starts = start_counts(tuple(c["seed"] for c in cases), (again6.CUTOFF,), again6.NODES)
+    for key, line in roster(lines, lambda r: r["key"], known, problems).items():
+        case, row = known[key], Row(line, key, problems)
+        for column in again6.IDENTITY:
+            row.same(column, again6.text(case[column]))
+        done = line["status"] == "done"
+        batch_costs(row, done)
+        if not done:
+            unfinished(row, ("world", *again6.MEASURED))
+            continue
+        row.same("world", world(case).world_id, "not the identity of this case")
+        row.same("actual_steps", end, "incomplete window")
+        row.same("frames", end + 1, "incomplete verification")
+        row.digest("stream_sha256")
+        cycle = row.cycle(end)
+        row.same("repeated", int(cycle is not None), "disagrees with the cycle columns")
+        final = ending(row, again6.NODES, starts[case["seed"], again6.CUTOFF], cycle, end)
+        parts = row.whole("components", 1, 1 if case["level"] == "lattice" else again6.NODES)
+        degree = row.whole("largest_degree", 8, again6.NODES - 1)
+        if case["level"] != "random" and degree not in (8, None):
+            row.bad("largest_degree", "this network gives every node eight neighbours")
+        for name in again6.CONTROLS:
+            if not case["detailed"]:
+                row.same(name, "", "this case has no controls")
+            elif line[name] != "same":  # Only another start can already differ at step 0.
+                row.whole(name, 0 if name == "other_start" else 1, again6.CONTROL_STEPS)
+        first, entry, period = cycle or ("", "", "")
+        results[key] = dict(first_repeat=first, entry=entry, period=period, final_on=final, components=parts,
+                            repeated=int(cycle is not None), **{c: line[c] for c in again6.CONTROLS})
+    for column in ("world", "stream_sha256"):
+        unique(lines, column, problems)
+    problems += batch_ledger(data["006-ledger.json"], lines, 3600)
+    if problems:
+        return problems, None
+    mine = again6.analyse(cases, results)
+    mine["descriptive"]["note"] = data["006-analysis.json"]["descriptive"].get("note")
+    problems += differ(mine, data["006-analysis.json"], "analysis")
+    return problems + quoted(data["006-results.md"], claims_006(data, mine)), mine
+
+
+def panel_006(panel, calibration, problems):
+    cases = panel["cases"]
+    groups, rules = Counter((c["rule"], c["level"]) for c in cases), defaultdict(set)
+    for c in cases:
+        rules[c["key"].split("-")[0]].add(c["rule"])
+    if len(cases) != 6144 or len({c["key"] for c in cases}) != 6144 or len(groups) != 1536 or set(groups.values()) != {4}:
+        problems.append("panel: cases are not the registered rules by seeds by networks")
+    if len(rules) != 512 or any(len(group) != 1 for group in rules.values()):
+        problems.append("panel: a rule number stands for no rule, two rules or a repeated rule")
+    if len({c["seed"] for c in cases}) != len(cases):
+        problems.append("panel: a seed is used twice")
+    if {c["rule"] for c in cases} & {c["rule"] for c in calibration["cases"]}:
+        problems.append("panel: a calibration rule is in the formal sample")
+
+
+def claims_006(data, mine):
+    """Table rows of the report, written again from the table."""
+    shown, told = mine["descriptive"], mine["controls"]
+    out = []
+    for name, part in (("主要 rewired 減 random", mine["primary"]), ("次要 rewired 減 lattice", mine["secondary"])):
+        if part["complete"]:
+            out.append(sign_row(name, part))
+    out += end_rows(shown["end_state"], again6.LEVELS, "全滅")
+    if mine["primary"]["complete"] and mine["secondary"]["complete"]:
+        out += [f"| {w} | " + " | ".join(places(v[k], 4) for k in ("degrees", "grid", "both")) + " |"
+                for w, v in shown["windows"].items()]
+    out.append("| 不連通的網路 | " + " | ".join(str(shown["disconnected"][level]) for level in again6.LEVELS) + " |")
+    texts = ("少一條邊", "換一張網路", "改變鄰居數 2 的出生", "換一顆種子")
+    out += [f"| {text} | {told['told_apart'][name]} | {told['cases'] - told['told_apart'][name]} |"
+            for name, text in zip(again6.CONTROLS, texts)]
+    return out + [f"| 缺失 | {mine['missing']} |", *use_rows(data["006-ledger.json"])]
 
 
 CHECKS = {"EXP-002": check_002, "EXP-003": check_003, "EXP-004": check_004}
