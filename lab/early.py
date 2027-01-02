@@ -1,7 +1,8 @@
 """First question for a model of our own: a 3D world has not repeated by step 16. Will it by step 1024?
 
-Answers come from the published, twice computed EXP-004 table. What a predictor may see is rebuilt
-from the rule and the seed, 16 steps long, and nothing later is ever computed here.
+Answers come from the published EXP-004 table and from new worlds made by lab/early_data.py. What a
+predictor may see is rebuilt from the rule and the seed, 16 steps long, and nothing later is ever
+computed here. Rules are split by lab/panels.py, so a test rule was never open to any choice.
 
 python -m lab.early        build training and development rows, fit the simple opponents, print their scores
 """
@@ -14,12 +15,13 @@ import time
 
 import numpy as np
 
-from . import batch, exp004
+from . import batch, exp004, panels
 from .volume import VolumeWorld, step, table
 
 CUT, END, COUNTS = 16, 1024, 27
-PARTS = (("train", 60), ("develop", 20), ("test", 20))
-DOCS = Path(__file__).resolve().parents[1] / "docs/experiments"
+DEVELOP = 20              # Percent of the open families kept for choosing settings.
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+OPEN = ("experiments/004-results.csv", "early/open.csv")
 GROUPS = {"rule": slice(0, 2 * COUNTS), "shape": slice(2 * COUNTS, 2 * COUNTS + 2),
           "path": slice(2 * COUNTS + 2, None)}
 
@@ -31,18 +33,13 @@ def bits(rule):
     return out
 
 
-def family(rule):
-    """A rule and its twin with on and off exchanged are one family, so they never sit on two sides."""
-    b = bits(rule)
-    return min(b.tobytes(), (~b[::-1, ::-1]).tobytes())
-
-
 def part(rule):
-    place, edge = int(sha256(b"UL-051 v1" + family(rule)).hexdigest(), 16) % 100, 0
-    for name, share in PARTS:
-        edge += share
-        if place < edge:
-            return name
+    """train, develop or the name of a held-out panel. Whole families stay together."""
+    side = panels.side(rule)
+    if side != "open":
+        return side
+    place = int(sha256(f"UL-051 v1 {panels.family(rule)}".encode()).hexdigest(), 16) % 100
+    return "develop" if place < DEVELOP else "train"
 
 
 def features(rule, states):
@@ -70,24 +67,24 @@ def start(row):
     return np.stack([*out, a])
 
 
-def examples(which, opened=False):
-    """Rows of one part: (features, answers, family of each row, keys). Test rows need opened=True."""
-    if which == "test" and not opened:
-        raise PermissionError("Test rows stay closed until the design is committed")
+def examples(which):
+    """Rows of one part: (features, answers, family of each row, keys). Panel rows need an opened panel."""
+    if which in panels.sealed():
+        raise PermissionError(f"{which} stays closed until its design is committed and the opening recorded")
     x, y, groups, keys = [], [], [], []
-    with open(DOCS / "004-results.csv", encoding="utf-8", newline="") as file:
-        for row in csv.DictReader(file):
-            if row["status"] != "done" or part(row["rule"]) != which:
-                continue
+    for name in OPEN if which in ("train", "develop") else (f"early/{which}.csv",):
+        with open(DOCS / name, encoding="utf-8", newline="") as file:
+            lines = [r for r in csv.DictReader(file) if r.get("status", "done") == "done" and part(r["rule"]) == which]
+        for row in lines:
             first = int(row["first_repeat"]) if row["first_repeat"] else None
             states = start(row)
             seen = len({s.tobytes() for s in states}) <= CUT
             if seen != (first is not None and first <= CUT):
-                raise ValueError(f"Rebuilt start disagrees with the published table: {row['key']}")
+                raise ValueError(f"Rebuilt start disagrees with the table: {row['key']}")
             if not seen:
                 x.append(features(row["rule"], states))
                 y.append(first is not None)
-                groups.append(family(row["rule"]).hex())
+                groups.append(panels.family(row["rule"]))
                 keys.append(row["key"])
     return np.array(x), np.array(y, float), np.array(groups), keys
 

@@ -558,8 +558,8 @@ accept = "能分開全靜止、短長週期、平移、等密度打亂與隨機�
 falsify = "描述器把等密度打亂排得和有結構者一樣高，或把平移當成新類別"
 budget = "校準 600 CPU 秒內"
 tests = "tests/test_descriptors.py、tests/test_descriptors2.py、tests/test_world_measure.py"
-result = "第二版未通過：三種沒有互動的封存輸入被說成有結構。第三版只接受世界規格，條件已固定"
-next = "第三版以種子 4001 起評分一次，再交獨立覆核"
+result = "第三版通過三項固定條件：150 個世界搬亂格子後 0 次誤認。有結構在抽籤規則中占 83%，只能當門檻"
+next = "交給沒有參與設計者覆核"
 commit = []
 
 [[task]]
@@ -587,15 +587,15 @@ stage = "M4"
 track = "A"
 origin = "G05、G32"
 depends = ["UL-044"]
-status = "planned"
+status = "active"
 question = "評估樣本是否從未用於選擇？"
-deliver = "分割清單、存取紀錄"
+deliver = "docs/panels/PROTOCOL.md、docs/panels/access.toml、lab/panels.py"
 accept = "依規則整組分割，選擇器無法讀到持出答案。各族抽查下限、抽取機率與面板退役規則一併凍結，已曝光面板不再作盲測"
 falsify = "同一規則或種子同時出現在兩側"
 budget = "文件與測試"
-tests = ""
-result = ""
-next = "等待 UL-044"
+tests = "tests/test_panels.py"
+result = "分邊、開啟紀錄、退役與抽查規則已寫成程式，六個面板都未開啟"
+next = "覆核並等 UL-044 驗收"
 commit = []
 
 [[task]]

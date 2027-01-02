@@ -71,7 +71,7 @@ def test_original_and_repository_numbers_are_not_mixed():
     (lambda t: row(t, "UL-040").update(status="almost"), "unknown status"),
     (lambda t: row(t, "UL-040").update(depends=["UL-999"]), "unknown dependency"),
     (lambda t: row(t, "UL-034").update(depends=["UL-036"]), "circular"),
-    (lambda t: row(t, "UL-040").update(status="done", tests="x", result="x"), "without a commit"),
+    (lambda t: row(t, "UL-040").update(status="done", tests="x", result="x", commit=[]), "without a commit"),
     (lambda t: row(t, "UL-083").update(status="done", tests="x", result="x", commit=["abc1234"]),
      "without a handoff"),
     (lambda t: row(t, "UL-030").update(commit=[]), "without a commit"),

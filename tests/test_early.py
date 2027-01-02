@@ -1,8 +1,10 @@
+import csv
+import io
 import unittest
 
 import numpy as np
 
-from lab import early, exp004, network
+from lab import early, early_data, exp004, network, panels
 from lab.volume import step, table
 
 RULE = "3D:B5,6/S4,5,6"
@@ -23,22 +25,33 @@ class WhatAPredictorMaySeeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             early.features(RULE, changed[:early.CUT])
 
-    def test_a_rule_and_its_twin_are_on_one_side(self):
-        b = ~early.bits(RULE)[::-1, ::-1]
-        twin = "3D:B{}/S{}".format(*(",".join(map(str, np.flatnonzero(p))) for p in b))
-        self.assertEqual(early.family(RULE), early.family(twin))
-        self.assertEqual(early.part(RULE), early.part(twin))
-
-    def test_all_three_parts_exist_and_share_no_family(self):
+    def test_parts_follow_the_panels_and_share_no_family(self):
         rules = {c["rule"] for c in exp004.cases()}
-        sides = {name: {early.family(r) for r in rules if early.part(r) == name} for name, _ in early.PARTS}
-        self.assertGreater(min(map(len, sides.values())), 40)
-        self.assertFalse(sides["train"] & sides["develop"] or sides["train"] & sides["test"]
-                         or sides["develop"] & sides["test"])
+        sides = {}
+        for rule in rules:
+            side = early.part(rule)
+            self.assertEqual(side in ("train", "develop"), panels.side(rule) == "open")
+            sides.setdefault(side, set()).add(panels.family(rule))
+        self.assertGreater(len(sides["train"]), 100)
+        self.assertFalse(sides["train"] & sides["develop"])
 
-    def test_test_rows_are_refused_until_opened(self):
-        with self.assertRaises(PermissionError):
-            early.examples("test")
+    def test_sealed_panels_are_refused(self):
+        for name in panels.sealed():
+            with self.assertRaises(PermissionError):
+                early.examples(name)
+            with self.assertRaises(PermissionError):
+                early_data.make(name, 1, io.StringIO())
+
+    def test_new_worlds_come_from_unseen_rules_of_their_side(self):
+        drawn = early_data.cases("open", 5)
+        self.assertEqual(drawn, early_data.cases("open", 5))
+        self.assertEqual(panels.unseen({c["rule"] for c in drawn}, "open").__len__(), 5)
+        out = io.StringIO()
+        early_data.make("open", 1, out)
+        rows = list(csv.DictReader(io.StringIO(out.getvalue())))
+        self.assertEqual(len(rows), 3)
+        for row in rows:                       # Two implementations give the same answer.
+            self.assertEqual(early_data.again(row), [row[c] for c in early_data.COLUMNS[5:]])
 
 
 class LearnerTests(unittest.TestCase):
