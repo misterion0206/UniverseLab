@@ -557,9 +557,9 @@ deliver = "描述器、對照產生器、校準報告"
 accept = "能分開全靜止、短長週期、平移、等密度打亂與隨機雜訊，並記錄每個描述器的失效案例"
 falsify = "描述器把等密度打亂排得和有結構者一樣高，或把平移當成新類別"
 budget = "校準 600 CPU 秒內"
-tests = "tests/test_descriptors.py、tests/test_descriptors2.py"
-result = "第一版被獨立覆核推翻，不使用。第二版條件已固定"
-next = "第二版以新種子與封存輸入評分一次"
+tests = "tests/test_descriptors.py、tests/test_descriptors2.py、tests/test_world_measure.py"
+result = "第二版未通過：三種沒有互動的封存輸入被說成有結構。第三版只接受世界規格，條件已固定"
+next = "第三版以種子 4001 起評分一次，再交獨立覆核"
 commit = []
 
 [[task]]
@@ -576,8 +576,8 @@ accept = "在已知滑翔體與獨立雜訊上方向正確，替代資料給出�
 falsify = "打亂時間後指標不下降"
 budget = "校準 600 CPU 秒內"
 tests = "tests/test_transfer.py、tests/test_transfer2.py"
-result = "追蹤通過。資訊傳遞第一版的檢定有誤，第二版條件已固定"
-next = "第二版以新種子評分一次"
+result = "追蹤與方向正確，獨立雜訊接近零。第二版第 5 項未通過（3／50），不用於選擇，只作描述"
+next = "待 UL-044 第三版通過後判斷是否改用介入量測"
 commit = []
 
 [[task]]

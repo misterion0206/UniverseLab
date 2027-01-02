@@ -1,0 +1,4338 @@
+{
+ "seeds": [
+  3001,
+  3010
+ ],
+ "failed": [
+  "cut border | 64x64: {'artefact': 9, 'structured': 1}",
+  "outside: density wave travelling | 72x128: {'structured': 10}",
+  "outside: density wave travelling | 64x64: {'structured': 10}",
+  "outside: outgoing density rings | 72x128: {'structured': 10}",
+  "outside: outgoing density rings | 64x64: {'structured': 10}",
+  "outside: uneven resize | 72x128: {'structured': 10}",
+  "outside: uneven resize | 64x64: {'structured': 10}",
+  "outside: gliders four ways | 72x128: {'structured': 2, 'artefact': 8}",
+  "outside: gliders four ways | 64x64: {'artefact': 10}"
+ ],
+ "table": {
+  "empty | 72x128": {
+   "static": 10
+  },
+  "empty | 64x64": {
+   "static": 10
+  },
+  "still blocks | 72x128": {
+   "static": 10
+  },
+  "still blocks | 64x64": {
+   "static": 10
+  },
+  "period 2 | 72x128": {
+   "periodic": 10
+  },
+  "period 2 | 64x64": {
+   "periodic": 10
+  },
+  "period 3 | 72x128": {
+   "periodic": 10
+  },
+  "period 3 | 64x64": {
+   "periodic": 10
+  },
+  "period 30 | 72x128": {
+   "periodic": 10
+  },
+  "period 30 | 64x64": {
+   "periodic": 10
+  },
+  "glider | 72x128": {
+   "moving": 10
+  },
+  "glider | 64x64": {
+   "moving": 10
+  },
+  "glider fleet | 72x128": {
+   "moving": 10
+  },
+  "glider fleet | 64x64": {
+   "moving": 10
+  },
+  "shifted soup | 72x128": {
+   "moving": 10
+  },
+  "shifted soup | 64x64": {
+   "moving": 10
+  },
+  "noise | 72x128": {
+   "noise": 10
+  },
+  "noise | 64x64": {
+   "noise": 10
+  },
+  "sparse noise | 72x128": {
+   "noise": 10
+  },
+  "sparse noise | 64x64": {
+   "noise": 10
+  },
+  "shuffled life | 72x128": {
+   "noise": 10
+  },
+  "shuffled life | 64x64": {
+   "noise": 10
+  },
+  "life | 72x128": {
+   "structured": 10
+  },
+  "life | 64x64": {
+   "structured": 10
+  },
+  "two scales | 72x128": {
+   "structured": 10
+  },
+  "two scales | 64x64": {
+   "structured": 9,
+   "artefact": 1
+  },
+  "cut border | 72x128": {
+   "artefact": 10
+  },
+  "cut border | 64x64": {
+   "artefact": 9,
+   "structured": 1
+  },
+  "drawn frame | 72x128": {
+   "artefact": 10
+  },
+  "drawn frame | 64x64": {
+   "artefact": 10
+  },
+  "enlarged noise | 72x128": {
+   "artefact": 10
+  },
+  "enlarged noise | 64x64": {
+   "artefact": 10
+  },
+  "fresh clumps | 72x128": {
+   "unknown": 10
+  },
+  "fresh clumps | 64x64": {
+   "unknown": 10
+  },
+  "slow mixing | 72x128": {
+   "unknown": 10
+  },
+  "slow mixing | 64x64": {
+   "unknown": 10
+  },
+  "additive rule | 72x128": {
+   "unknown": 10
+  },
+  "additive rule | 64x64": {
+   "unknown": 10
+  },
+  "moving stripes | 72x128": {
+   "moving": 10
+  },
+  "moving stripes | 64x64": {
+   "moving": 10
+  },
+  "checkerboard, 2 % flips | 72x128": {
+   "structured": 10
+  },
+  "checkerboard, 2 % flips | 64x64": {
+   "structured": 10
+  },
+  "life, 5 % flips | 72x128": {
+   "structured": 10
+  },
+  "life, 5 % flips | 64x64": {
+   "structured": 9,
+   "artefact": 1
+  },
+  "gliders, 2 % flips | 72x128": {
+   "structured": 10
+  },
+  "gliders, 2 % flips | 64x64": {
+   "structured": 10
+  },
+  "density by place | 72x128": {
+   "noise": 10
+  },
+  "density by place | 64x64": {
+   "noise": 10
+  },
+  "density by time | 72x128": {
+   "noise": 10
+  },
+  "density by time | 64x64": {
+   "noise": 10
+  },
+  "density ramp | 72x128": {
+   "noise": 10
+  },
+  "density ramp | 64x64": {
+   "noise": 10
+  },
+  "clumps, density by time | 72x128": {
+   "unknown": 10
+  },
+  "clumps, density by time | 64x64": {
+   "unknown": 10
+  },
+  "rows, fresh | 72x128": {
+   "unknown": 10
+  },
+  "rows, fresh | 64x64": {
+   "unknown": 10
+  },
+  "soup, 2 % flips | 72x128": {
+   "noise": 10
+  },
+  "soup, 2 % flips | 64x64": {
+   "artefact": 2,
+   "noise": 8
+  },
+  "tiles off the grid, fresh | 72x128": {
+   "artefact": 10
+  },
+  "tiles off the grid, fresh | 64x64": {
+   "artefact": 10
+  },
+  "tiles off the grid, slow | 72x128": {
+   "artefact": 10
+  },
+  "tiles off the grid, slow | 64x64": {
+   "artefact": 10
+  },
+  "stretched cells, slow | 72x128": {
+   "artefact": 10
+  },
+  "stretched cells, slow | 64x64": {
+   "artefact": 10
+  },
+  "one cell walking | 72x128": {
+   "unknown": 10
+  },
+  "one cell walking | 64x64": {
+   "unknown": 10
+  },
+  "noise, one repeat | 72x128": {
+   "noise": 10
+  },
+  "noise, one repeat | 64x64": {
+   "noise": 10
+  },
+  "outside: density wave travelling | 72x128": {
+   "structured": 10
+  },
+  "outside: density wave travelling | 64x64": {
+   "structured": 10
+  },
+  "outside: quadrants with own rhythm | 72x128": {
+   "unknown": 10
+  },
+  "outside: quadrants with own rhythm | 64x64": {
+   "unknown": 10
+  },
+  "outside: outgoing density rings | 72x128": {
+   "structured": 10
+  },
+  "outside: outgoing density rings | 64x64": {
+   "structured": 10
+  },
+  "outside: slow half and fast half | 72x128": {
+   "unknown": 10
+  },
+  "outside: slow half and fast half | 64x64": {
+   "unknown": 9,
+   "artefact": 1
+  },
+  "outside: private clocks | 72x128": {
+   "unknown": 10
+  },
+  "outside: private clocks | 64x64": {
+   "unknown": 10
+  },
+  "outside: painted grid | 72x128": {
+   "artefact": 10
+  },
+  "outside: painted grid | 64x64": {
+   "artefact": 10
+  },
+  "outside: sweeping bar | 72x128": {
+   "noise": 10
+  },
+  "outside: sweeping bar | 64x64": {
+   "unknown": 5,
+   "noise": 5
+  },
+  "outside: uneven resize | 72x128": {
+   "structured": 10
+  },
+  "outside: uneven resize | 64x64": {
+   "structured": 10
+  },
+  "outside: letterbox bands | 72x128": {
+   "artefact": 10
+  },
+  "outside: letterbox bands | 64x64": {
+   "artefact": 10
+  },
+  "outside: interlaced chains | 72x128": {
+   "unknown": 10
+  },
+  "outside: interlaced chains | 64x64": {
+   "unknown": 10
+  },
+  "outside: stuck cells | 72x128": {
+   "noise": 10
+  },
+  "outside: stuck cells | 64x64": {
+   "noise": 10
+  },
+  "outside: bands in counterphase | 72x128": {
+   "unknown": 10
+  },
+  "outside: bands in counterphase | 64x64": {
+   "unknown": 10
+  },
+  "outside: life with live noise | 72x128": {
+   "structured": 10
+  },
+  "outside: life with live noise | 64x64": {
+   "structured": 10
+  },
+  "outside: slow traffic | 72x128": {
+   "structured": 10
+  },
+  "outside: slow traffic | 64x64": {
+   "structured": 10
+  },
+  "outside: spreading clusters | 72x128": {
+   "structured": 10
+  },
+  "outside: spreading clusters | 64x64": {
+   "structured": 10
+  },
+  "outside: gliders four ways | 72x128": {
+   "structured": 2,
+   "artefact": 8
+  },
+  "outside: gliders four ways | 64x64": {
+   "artefact": 10
+  },
+  "outside: held then shifted | 72x128": {
+   "moving": 10
+  },
+  "outside: held then shifted | 64x64": {
+   "moving": 10
+  },
+  "outside: stutter cycle | 72x128": {
+   "periodic": 10
+  },
+  "outside: stutter cycle | 64x64": {
+   "periodic": 10
+  },
+  "outside: period fifteen | 72x128": {
+   "periodic": 10
+  },
+  "outside: period fifteen | 64x64": {
+   "periodic": 10
+  },
+  "outside: lightweight ship | 72x128": {
+   "moving": 10
+  },
+  "outside: lightweight ship | 64x64": {
+   "moving": 10
+  },
+  "life, 20 % flips | 72x128": {
+   "unknown": 10
+  },
+  "life, 20 % flips | 64x64": {
+   "unknown": 9,
+   "structured": 1
+  },
+  "cut border, quiet rule | 72x128": {
+   "structured": 10
+  },
+  "cut border, quiet rule | 64x64": {
+   "structured": 8,
+   "artefact": 2
+  },
+  "period 90, window 70 | 72x128": {
+   "noise": 10
+  },
+  "period 90, window 70 | 64x64": {
+   "noise": 10
+  }
+ },
+ "wrong": [
+  {
+   "control": "two scales",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "artefact",
+   "seam": [
+    4.821359873295662,
+    3.1726046834639843
+   ],
+   "null": null
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    5.0586806960744495,
+    2.5293403480372407
+   ],
+   "null": {
+    "mean": [
+     0.0010758245423028664,
+     1.0200464213509393,
+     -0.005469837878995213
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.9024855778445102
+   }
+  },
+  {
+   "control": "life, 5 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "artefact",
+   "seam": [
+    5.058680696074458,
+    3.035208417644674
+   ],
+   "null": null
+  },
+  {
+   "control": "soup, 2 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "artefact",
+   "seam": [
+    10.2072934934125,
+    1.563105569580681
+   ],
+   "null": null
+  },
+  {
+   "control": "soup, 2 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "artefact",
+   "seam": [
+    9.442870632672369,
+    0.4496605063177298
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    3.102657493592313,
+    1.0117361392148827
+   ],
+   "null": {
+    "mean": [
+     -8.035251989911533e-05,
+     0.9980346551569994,
+     -0.0024641435438656867
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05503205786662422
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    3.6790405062359706,
+    0.8993210126354662
+   ],
+   "null": {
+    "mean": [
+     1.500886431179556e-05,
+     0.9992816456498956,
+     -0.0025146252459776653
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.0560648233022275
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    3.4950884809241396,
+    1.2140833670578695
+   ],
+   "null": {
+    "mean": [
+     -6.286940055531739e-05,
+     0.9986170217412197,
+     -0.0024977076015337113
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.055205594749671724
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    3.2600386708034836,
+    0.3372453797382898
+   ],
+   "null": {
+    "mean": [
+     -6.965756014946105e-05,
+     0.9981637487267357,
+     -0.0025182955734659005
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05478771701085412
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    2.832861189801714,
+    0.8093889113719258
+   ],
+   "null": {
+    "mean": [
+     1.2522407386183452e-05,
+     0.9991190342416283,
+     -0.002501125256269443
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.056748164154066694
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    3.7471708859810944,
+    1.1803588290840423
+   ],
+   "null": {
+    "mean": [
+     -7.610599333724161e-05,
+     0.9976574513486125,
+     -0.0025810794142104316
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05652815431023367
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    2.866585727775543,
+    1.2876641771826114
+   ],
+   "null": {
+    "mean": [
+     -0.00014166714232646073,
+     0.9985309296971564,
+     -0.002489686037049294
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.053727557995098145
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    3.2760979746006207,
+    0.1927116455647415
+   ],
+   "null": {
+    "mean": [
+     -8.936939817487783e-05,
+     0.997612846691772,
+     -0.002520054558075206
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05493336018542301
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    3.372453797382976,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     2.3369302118042256e-06,
+     0.9987713808328332,
+     -0.0025647230144988276
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05716839862689326
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    3.912046404964207,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     -3.64674997383295e-05,
+     0.9989751924274854,
+     -0.0024677948221974765
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05449740153477798
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    3.3724537973829682,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     -1.1321781861661657e-05,
+     0.9990315000613839,
+     -0.005735606631165403
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05784203930270376
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    4.316740860650204,
+    0.38542329112948537
+   ],
+   "null": {
+    "mean": [
+     -0.00015068740555734353,
+     0.9956552125778415,
+     -0.0054585027411094755
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05469043027919528
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    3.37245379738294,
+    1.0117361392148838
+   ],
+   "null": {
+    "mean": [
+     -0.00010873612129327022,
+     0.9960103435563329,
+     -0.0055633348559402315
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05703051645536621
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    2.866585727775538,
+    1.0117361392148987
+   ],
+   "null": {
+    "mean": [
+     -0.0002450692533242582,
+     0.9940102783316854,
+     -0.005810706408363913
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05951619954865807
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    3.072680126504495,
+    0.5901794145420253
+   ],
+   "null": {
+    "mean": [
+     -0.0001913181459060823,
+     0.9958591256718421,
+     -0.005800431550254111
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05720308728457291
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    4.552812626466996,
+    0.5058680696074433
+   ],
+   "null": {
+    "mean": [
+     -0.00014709336589081108,
+     0.9934757671656262,
+     -0.0056219067698552215
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05567325598602605
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    3.642250101173633,
+    0.5518560759353969
+   ],
+   "null": {
+    "mean": [
+     -2.2109740912312207e-05,
+     0.996424520146116,
+     -0.005760257782591016
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.053601747769003706
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    3.7771482530689213,
+    0.404694455685959
+   ],
+   "null": {
+    "mean": [
+     -6.345561658493196e-05,
+     0.9956659476253729,
+     -0.005550304131686778
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05495314894248837
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    3.5073519492782923,
+    0.5058680696074344
+   ],
+   "null": {
+    "mean": [
+     -9.57965549796519e-05,
+     0.9967342244904949,
+     -0.00553914506230744
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05455505895297994
+   }
+  },
+  {
+   "control": "outside: density wave travelling",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    3.7096991771212533,
+    0.1686226898691415
+   ],
+   "null": {
+    "mean": [
+     -0.00011808089535645756,
+     0.9969204656304791,
+     -0.005551927049067389
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.05050787569595029
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    3.777148253068908,
+    0.8093889113719058
+   ],
+   "null": {
+    "mean": [
+     0.0005805499893514,
+     1.019370815314996,
+     -0.00265322054805269
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.030872445198276997
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    3.5972840505418513,
+    1.0423948101001888
+   ],
+   "null": {
+    "mean": [
+     0.0004049063531638109,
+     1.0151379519497252,
+     -0.002756192736425303
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.0308119202863863
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    3.23755564548766,
+    0.9442870632672322
+   ],
+   "null": {
+    "mean": [
+     0.0005619525909423786,
+     1.0188288311968672,
+     -0.0027883665218330785
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.03149512191195354
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    3.5410764872521328,
+    0.28103781644858133
+   ],
+   "null": {
+    "mean": [
+     0.0004575782352023702,
+     1.0185149250971675,
+     -0.002700143311203296
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.03171878657791629
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    3.2760979746006114,
+    0.749434177196217
+   ],
+   "null": {
+    "mean": [
+     0.0004267933392765562,
+     1.0169521749511572,
+     -0.002670542662866178
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.029509818166986196
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    3.1885017720711732,
+    0.3794010522055848
+   ],
+   "null": {
+    "mean": [
+     0.0004305611020654326,
+     1.015761569054881,
+     -0.002643906382501554
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.0303984945784933
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    3.282521696119442,
+    1.5416931645179286
+   ],
+   "null": {
+    "mean": [
+     0.000331602246405466,
+     1.0151110479197991,
+     -0.0024947192201333493
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.029897900231109067
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    3.293101943326917,
+    1.1562698733884489
+   ],
+   "null": {
+    "mean": [
+     0.0005231203321120818,
+     1.0158130887304637,
+     -0.0026748104595825297
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.03139292930403428
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    3.3724537973829727,
+    0.6744907594765918
+   ],
+   "null": {
+    "mean": [
+     0.0005270945102678709,
+     1.0179613811483914,
+     -0.0027410644221690953
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.030051340423818577
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    3.372453797382979,
+    0.5395926075812734
+   ],
+   "null": {
+    "mean": [
+     0.0005863883278586514,
+     1.0197727802993424,
+     -0.0026350666822599978
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.03012949269751187
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    2.749846942481511,
+    0.9810774683295964
+   ],
+   "null": {
+    "mean": [
+     0.0004144607469288988,
+     1.0154798294519158,
+     -0.005548029255190803
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.029293381336324732
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    2.312539746776905,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     0.00037655956817395753,
+     1.0116471613002262,
+     -0.0055043157476662675
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.028746646490411445
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    2.83286118980168,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     0.0006188099432473231,
+     1.0218914357790834,
+     -0.00571147400173659
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.03282345753478903
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    4.046944556859574,
+    0.5058680696074483
+   ],
+   "null": {
+    "mean": [
+     0.0004874329073260529,
+     1.0133507695333015,
+     -0.006541869445283013
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.03263934497053278
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    3.64225010117359,
+    0.5395926075812828
+   ],
+   "null": {
+    "mean": [
+     0.0004157870706885752,
+     1.0177697765039688,
+     -0.005270752520173544
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.030910985906366466
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    3.878321866990406,
+    0.8431134493457414
+   ],
+   "null": {
+    "mean": [
+     0.0003648005049638073,
+     1.0121160024324638,
+     -0.006085625020244296
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.029787240392844368
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    2.5293403480372323,
+    0.46695514117610465
+   ],
+   "null": {
+    "mean": [
+     0.00046802765191203416,
+     1.0164716724080147,
+     -0.005950521387857105
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.030019676267799205
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    2.967759341697028,
+    0.6744907594765952
+   ],
+   "null": {
+    "mean": [
+     0.0004537605577045015,
+     1.012321237429261,
+     -0.006071396826551148
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.030375885879275012
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    3.6722274682614837,
+    0.6744907594766059
+   ],
+   "null": {
+    "mean": [
+     0.0005205397654061362,
+     1.01741389747419,
+     -0.005583903963383004
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.028777748902923023
+   }
+  },
+  {
+   "control": "outside: outgoing density rings",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    3.2038311075138295,
+    0.16862268986914544
+   ],
+   "null": {
+    "mean": [
+     0.00040504077468255564,
+     1.0142422813770882,
+     -0.005557614796155996
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.02948430316053361
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    3.2375556454876597,
+    1.3489815189531935
+   ],
+   "null": {
+    "mean": [
+     0.02341831658959521,
+     1.319651598488755,
+     0.04025499251071507
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.4994672922784229
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    4.496605063177308,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     0.02304031583997938,
+     1.2960013316052996,
+     0.04014023441322023
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.5020430450332607
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    2.548076202467135,
+    0.7494341771962151
+   ],
+   "null": {
+    "mean": [
+     0.023705277458987234,
+     1.3222831488616078,
+     0.0400960143380628
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.500155295901394
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    2.960264999925061,
+    0.5845586582130509
+   ],
+   "null": {
+    "mean": [
+     0.02171911749106599,
+     1.2790407628572502,
+     0.03677141003553116
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.4989555110031901
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    2.8228687341057466,
+    0.014988683543924311
+   ],
+   "null": {
+    "mean": [
+     0.021353242533776906,
+     1.2972042237223107,
+     0.03609661391009374
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.5061525912193783
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    4.721435316336182,
+    0.26016072151240127
+   ],
+   "null": {
+    "mean": [
+     0.021836345953036896,
+     1.270117402535756,
+     0.03654771188802081
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.49661924966450705
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    3.0352084176446756,
+    0.8431134493457427
+   ],
+   "null": {
+    "mean": [
+     0.022881935100362762,
+     1.3081975936861023,
+     0.03801081034091308
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.5024329520654778
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    3.072680126504488,
+    1.0117361392148903
+   ],
+   "null": {
+    "mean": [
+     0.023550843764368258,
+     1.3285632272825814,
+     0.04072815409638972
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.49845198635713184
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    4.126296410915648,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     0.02238515913820962,
+     1.266369679882429,
+     0.04021529984194223
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.4929678764488051
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    2.5118966214990386,
+    0.837298873833015
+   ],
+   "null": {
+    "mean": [
+     0.021711623227154767,
+     1.2673290446849392,
+     0.0376747943665684
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.5013103733898739
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    3.597284050541833,
+    1.0117361392148938
+   ],
+   "null": {
+    "mean": [
+     0.023535329344296696,
+     1.3155752595275245,
+     0.03876655714142749
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.49076892813292483
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    2.7849941036452943,
+    0.22483025315886465
+   ],
+   "null": {
+    "mean": [
+     0.02119799635627053,
+     1.2698851566692981,
+     0.03154238739301715
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.5108137532870061
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    4.721435316336165,
+    0.6744907594765933
+   ],
+   "null": {
+    "mean": [
+     0.022641718628430615,
+     1.2917439753209352,
+     0.03577345519114615
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.5081139671041432
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    3.3724537973829714,
+    0.8431134493457432
+   ],
+   "null": {
+    "mean": [
+     0.020947108906928944,
+     1.26882496533486,
+     0.03317231898938252
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.499648281869373
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    3.1726046834639825,
+    0.4935298240072662
+   ],
+   "null": {
+    "mean": [
+     0.021307538404609222,
+     1.2824821779246331,
+     0.031052702640452148
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.504104243178391
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    2.7708809578497937,
+    1.1297720221232974
+   ],
+   "null": {
+    "mean": [
+     0.02376260492536757,
+     1.3442800549245826,
+     0.03755989266433436
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.4944901813118966
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    3.6578152725461544,
+    0.1348981518953188
+   ],
+   "null": {
+    "mean": [
+     0.022699246954436248,
+     1.3194820128126994,
+     0.03654594337934116
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.4954514107586271
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    2.274753149607339,
+    0.2697963037906385
+   ],
+   "null": {
+    "mean": [
+     0.023081377630281924,
+     1.33217077829463,
+     0.03640299879719928
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.49993265137316306
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    2.9227932910652368,
+    0.17749756828331434
+   ],
+   "null": {
+    "mean": [
+     0.022539934004196016,
+     1.29882331005852,
+     0.03459090185982109
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.501201356480676
+   }
+  },
+  {
+   "control": "outside: uneven resize",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    2.6979630379063773,
+    0.14199805462665235
+   ],
+   "null": {
+    "mean": [
+     0.02482815842435816,
+     1.2998730409194954,
+     0.04156537640980642
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.4950893380851441
+   }
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "artefact",
+   "seam": [
+    7.419398354242547,
+    3.1476235442241105
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "artefact",
+   "seam": [
+    9.667700885831197,
+    1.5738117721120555
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "artefact",
+   "seam": [
+    16.982588382118035,
+    1.011736139214893
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "artefact",
+   "seam": [
+    13.489815189531905,
+    0.2248302531588651
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "artefact",
+   "seam": [
+    18.63899352686274,
+    0.32412646691347413
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "artefact",
+   "seam": [
+    15.990711220150034,
+    2.9633354728266728
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "artefact",
+   "seam": [
+    15.513287467961689,
+    8.76837987319574
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "artefact",
+   "seam": [
+    18.86607650247493,
+    0.6744907594765952
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "artefact",
+   "seam": [
+    8.768379873195737,
+    8.318719366878007
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "artefact",
+   "seam": [
+    15.038659480263101,
+    0.537094981437968
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "artefact",
+   "seam": [
+    18.3029337946973,
+    7.114027856649875
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3004,
+   "label": "artefact",
+   "seam": [
+    8.318719366878007,
+    0.0
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "artefact",
+   "seam": [
+    9.442870632672332,
+    4.721435316336167
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3006,
+   "label": "artefact",
+   "seam": [
+    4.384189936597869,
+    4.046944556859571
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "artefact",
+   "seam": [
+    13.445319887459252,
+    6.0491460030371975
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "artefact",
+   "seam": [
+    6.070416835289357,
+    5.058680696074464
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "artefact",
+   "seam": [
+    10.117361392148927,
+    4.721435316336167
+   ],
+   "null": null
+  },
+  {
+   "control": "outside: gliders four ways",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3010,
+   "label": "artefact",
+   "seam": [
+    12.55314635187801,
+    11.892454438621272
+   ],
+   "null": null
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3001,
+   "label": "unknown",
+   "seam": [
+    4.134921612443508,
+    1.2903301485639238
+   ],
+   "null": {
+    "mean": [
+     0.009851448535462345,
+     1.2718464348792071,
+     0.002759822415807158
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.016849659243672353
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "unknown",
+   "seam": [
+    3.2439793670064714,
+    1.3911371914204813
+   ],
+   "null": {
+    "mean": [
+     0.009347745439002544,
+     1.2513372621233294,
+     0.0025722872752105587
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.015776330518687178
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "unknown",
+   "seam": [
+    3.0205455750473496,
+    0.6445133923887449
+   ],
+   "null": {
+    "mean": [
+     0.008890542626097026,
+     1.2313490403875191,
+     0.0018811271882528614
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.016894463677975403
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "unknown",
+   "seam": [
+    2.719720804341116,
+    0.5004286279987665
+   ],
+   "null": {
+    "mean": [
+     0.00900397945927318,
+     1.237255382420289,
+     0.0024346092843304822
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.01405670212069987
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "unknown",
+   "seam": [
+    3.1797421518182354,
+    0.974264430355085
+   ],
+   "null": {
+    "mean": [
+     0.009359802236069097,
+     1.2661345169589482,
+     0.002270685612922479
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.016167387057048295
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "unknown",
+   "seam": [
+    2.7899390505622925,
+    1.6187778227438268
+   ],
+   "null": {
+    "mean": [
+     0.009044130476783757,
+     1.2282657089369131,
+     0.001874134799327177
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.01721573361872609
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3007,
+   "label": "unknown",
+   "seam": [
+    3.699479620159507,
+    1.2023530929800144
+   ],
+   "null": {
+    "mean": [
+     0.008568049501829095,
+     1.2320537755225238,
+     0.0020310275793116103
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.014577349642102007
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "unknown",
+   "seam": [
+    2.6480007594266306,
+    1.3739626581930557
+   ],
+   "null": {
+    "mean": [
+     0.00925564500302728,
+     1.247399340346545,
+     0.0020818195017362822
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.017982239786722164
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "unknown",
+   "seam": [
+    3.7356411294088345,
+    0.7284500202347177
+   ],
+   "null": {
+    "mean": [
+     0.008790278199147742,
+     1.2373850727396685,
+     0.002103829804475792
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.01494948841608676
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "unknown",
+   "seam": [
+    3.5410764872521225,
+    1.854849588560636
+   ],
+   "null": {
+    "mean": [
+     0.009104338389549108,
+     1.2220252912314666,
+     0.002631724170462018
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.017629518959228558
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "unknown",
+   "seam": [
+    3.972001139139938,
+    0.8128478383435906
+   ],
+   "null": {
+    "mean": [
+     0.010087709586647939,
+     1.2548083749162993,
+     0.00125781775686475
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.013735926723469332
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "unknown",
+   "seam": [
+    4.614936775366172,
+    1.2263468354119897
+   ],
+   "null": {
+    "mean": [
+     0.008242633960081985,
+     1.238168189226921,
+     -0.0011732625278558222
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.010290907962741402
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "unknown",
+   "seam": [
+    4.883313098610551,
+    0.8618493037756488
+   ],
+   "null": {
+    "mean": [
+     0.009656509351013738,
+     1.2566400453948914,
+     -0.00042975962149371824
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.01767489554885826
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3004,
+   "label": "unknown",
+   "seam": [
+    3.057691442960571,
+    0.44966050631773075
+   ],
+   "null": {
+    "mean": [
+     0.009055690537476426,
+     1.2462114455096271,
+     -0.000547665509899879
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.013826685917714358
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "unknown",
+   "seam": [
+    2.9870305062535025,
+    0.35330468353535854
+   ],
+   "null": {
+    "mean": [
+     0.009353514051284656,
+     1.274417977601647,
+     -0.00045700174415294473
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.01620642964119054
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3006,
+   "label": "unknown",
+   "seam": [
+    2.473132784747515,
+    0.6744907594765965
+   ],
+   "null": {
+    "mean": [
+     0.009651200969279707,
+     1.2416175659983084,
+     -0.00020159262672221411
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.017253853970209575
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "unknown",
+   "seam": [
+    3.0460873008620415,
+    0.3046087300862045
+   ],
+   "null": {
+    "mean": [
+     0.00923013181984792,
+     1.2486225001983073,
+     -0.0004704835270536215
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.014915035098773932
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "unknown",
+   "seam": [
+    3.0611503699322444,
+    0.10376780915024564
+   ],
+   "null": {
+    "mean": [
+     0.008995716781503432,
+     1.2164766147040709,
+     0.00031462310512911514
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.012280196108835765
+   }
+  },
+  {
+   "control": "life, 20 % flips",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "unknown",
+   "seam": [
+    2.8906746834711106,
+    1.6862268986914855
+   ],
+   "null": {
+    "mean": [
+     0.008952771686338736,
+     1.2356231750855176,
+     -0.0012483468982420049
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.01788857223375824
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    4.971246708734905,
+    0.974264430355082
+   ],
+   "null": {
+    "mean": [
+     0.026138042673313204,
+     2.7084773321426967,
+     0.2363924433073095
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.753960359183428
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    3.557608123513806,
+    1.1770525018317055
+   ],
+   "null": {
+    "mean": [
+     0.025192478360897667,
+     2.591157608499398,
+     0.19274287122402467
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7953811879503888
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    3.6070592789400533,
+    1.39496952528114
+   ],
+   "null": {
+    "mean": [
+     0.02931496246681236,
+     2.5877672806121597,
+     0.23954303220030065
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7440736574642992
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "structured",
+   "seam": [
+    2.2248128036466803,
+    1.5603890704309298
+   ],
+   "null": {
+    "mean": [
+     0.0241138558707423,
+     2.5716566999995867,
+     0.18392968945864738
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.8081517600523894
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    4.112748533393873,
+    1.1616229746541362
+   ],
+   "null": {
+    "mean": [
+     0.025885942466468276,
+     2.5467391175637797,
+     0.20498722041700948
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7869806954469791
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "structured",
+   "seam": [
+    2.342967901339751,
+    1.2658251239492264
+   ],
+   "null": {
+    "mean": [
+     0.026299389299328655,
+     2.601027742909297,
+     0.21037428849344872
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7804085826022291
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    2.6230196201867595,
+    1.47388721515256
+   ],
+   "null": {
+    "mean": [
+     0.024830529262370102,
+     2.4660081922743653,
+     0.18756912156100086
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7914183472322533
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    3.5972840505418406,
+    2.8052683860049306
+   ],
+   "null": {
+    "mean": [
+     0.023293102989417107,
+     2.2393366016296996,
+     0.12165505667839115
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.8696484037288063
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    2.4803853735590917,
+    1.1782243646553183
+   ],
+   "null": {
+    "mean": [
+     0.02684736762201229,
+     2.7014883873152065,
+     0.2155252831315868
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7710153180891153
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    2.621316360693131,
+    1.7079846651262172
+   ],
+   "null": {
+    "mean": [
+     0.0273211999921226,
+     2.6822333112396817,
+     0.19538708975039146
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7888515918982798
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "structured",
+   "seam": [
+    3.6037077720606656,
+    1.2401926867795463
+   ],
+   "null": {
+    "mean": [
+     0.024152110291984046,
+     2.6417787420730394,
+     0.18390657257606932
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7981700034776277
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "structured",
+   "seam": [
+    2.8984873177507744,
+    0.92970347927855
+   ],
+   "null": {
+    "mean": [
+     0.026850432590711112,
+     2.6502658865602275,
+     0.17786077773852543
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7909560660977575
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "structured",
+   "seam": [
+    3.3724537973829762,
+    1.3336521835105404
+   ],
+   "null": {
+    "mean": [
+     0.021910125030382234,
+     2.430322445878898,
+     0.18589633584189247
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7983813893579461
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "structured",
+   "seam": [
+    6.6999415441341785,
+    0.6909417536101707
+   ],
+   "null": {
+    "mean": [
+     0.02092289093475266,
+     2.480684231227344,
+     0.304074649539874
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.6853371125206877
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "structured",
+   "seam": [
+    2.7144140320399552,
+    0.7997533290936772
+   ],
+   "null": {
+    "mean": [
+     0.027864687987283164,
+     2.5751296821569474,
+     0.2501587611007032
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7318133865654575
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "structured",
+   "seam": [
+    3.90739474455407,
+    0.9635582278237073
+   ],
+   "null": {
+    "mean": [
+     0.02202526082191364,
+     2.4866532236498564,
+     0.18788134731932415
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7961645436850003
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "structured",
+   "seam": [
+    2.9349462777224824,
+    0.6744907594765952
+   ],
+   "null": {
+    "mean": [
+     0.02469399854096616,
+     2.52275116990459,
+     0.17750916232275768
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.8051449228509718
+   }
+  },
+  {
+   "control": "cut border, quiet rule",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3010,
+   "label": "structured",
+   "seam": [
+    6.263128480854098,
+    0.6744907594765952
+   ],
+   "null": {
+    "mean": [
+     0.020019995370325887,
+     2.746356782831534,
+     0.2629296175878362
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.01
+    ],
+    "low": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "extra_gain": 0.7144534841302086
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3001,
+   "label": "noise",
+   "seam": [
+    3.192589594855859,
+    0.7869058860560356
+   ],
+   "null": {
+    "mean": [
+     -3.934129033309879e-05,
+     0.9990730195594183,
+     -0.0013884190825827003
+    ],
+    "high": [
+     0.55,
+     0.62,
+     0.51
+    ],
+    "low": [
+     0.46,
+     0.39,
+     0.5
+    ],
+    "extra_gain": -3.2875326910201084e-05
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3002,
+   "label": "noise",
+   "seam": [
+    3.3724537973829896,
+    1.1241512657943253
+   ],
+   "null": {
+    "mean": [
+     -3.495750775872705e-05,
+     0.9982366867487521,
+     -0.0014010528571046024
+    ],
+    "high": [
+     0.4,
+     0.24,
+     0.44
+    ],
+    "low": [
+     0.61,
+     0.77,
+     0.57
+    ],
+    "extra_gain": 4.0405909840370013e-05
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3003,
+   "label": "noise",
+   "seam": [
+    4.401939693426225,
+    0.7358081012471901
+   ],
+   "null": {
+    "mean": [
+     -5.251575743366806e-05,
+     0.998636843639484,
+     -0.001401384151587157
+    ],
+    "high": [
+     0.38,
+     0.24,
+     0.28
+    ],
+    "low": [
+     0.63,
+     0.77,
+     0.73
+    ],
+    "extra_gain": 8.862701232366962e-05
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3004,
+   "label": "noise",
+   "seam": [
+    3.083386329035877,
+    0.9635582278237075
+   ],
+   "null": {
+    "mean": [
+     -3.1985413938339605e-05,
+     0.9986703810682876,
+     -0.0013856436232719995
+    ],
+    "high": [
+     0.59,
+     0.47,
+     0.77
+    ],
+    "low": [
+     0.42,
+     0.54,
+     0.24
+    ],
+    "extra_gain": -0.00010606589609872129
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3005,
+   "label": "noise",
+   "seam": [
+    4.046944556859583,
+    0.1927116455647415
+   ],
+   "null": {
+    "mean": [
+     -3.7658774587087584e-05,
+     0.9984226723255699,
+     -0.001434811608232975
+    ],
+    "high": [
+     0.77,
+     0.85,
+     0.2
+    ],
+    "low": [
+     0.24,
+     0.16,
+     0.81
+    ],
+    "extra_gain": 0.00013869072044523116
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3006,
+   "label": "noise",
+   "seam": [
+    2.8778272404334952,
+    1.0492078480747065
+   ],
+   "null": {
+    "mean": [
+     8.254804270225797e-05,
+     0.9992845557497629,
+     -0.0013985420237745921
+    ],
+    "high": [
+     0.84,
+     0.6,
+     0.5
+    ],
+    "low": [
+     0.17,
+     0.41,
+     0.51
+    ],
+    "extra_gain": 9.035185379254167e-06
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3007,
+   "label": "noise",
+   "seam": [
+    2.8264374682829008,
+    1.059914050606078
+   ],
+   "null": {
+    "mean": [
+     -3.2864378414929785e-05,
+     0.9990600103082884,
+     -0.001390581111304966
+    ],
+    "high": [
+     0.1,
+     0.22,
+     0.1
+    ],
+    "low": [
+     0.91,
+     0.79,
+     0.91
+    ],
+    "extra_gain": 0.00020080866761762353
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3008,
+   "label": "noise",
+   "seam": [
+    3.8221143037007197,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     -2.491914138439679e-05,
+     0.9987881718254806,
+     -0.0014106927734554378
+    ],
+    "high": [
+     0.98,
+     0.94,
+     0.15
+    ],
+    "low": [
+     0.03,
+     0.07,
+     0.86
+    ],
+    "extra_gain": 0.00016997898505847456
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3009,
+   "label": "noise",
+   "seam": [
+    2.8044615788763814,
+    0.44966050631773014
+   ],
+   "null": {
+    "mean": [
+     -2.9191883668821207e-06,
+     0.9986867448222977,
+     -0.0013689161767934475
+    ],
+    "high": [
+     0.29,
+     0.72,
+     0.02
+    ],
+    "low": [
+     0.72,
+     0.29,
+     0.99
+    ],
+    "extra_gain": 0.0003182593411255961
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 3010,
+   "label": "noise",
+   "seam": [
+    2.9677593416970023,
+    0.2697963037906298
+   ],
+   "null": {
+    "mean": [
+     -6.110619634740052e-05,
+     0.9972532568072577,
+     -0.001373342686770921
+    ],
+    "high": [
+     0.29,
+     0.65,
+     0.97
+    ],
+    "low": [
+     0.72,
+     0.36,
+     0.04
+    ],
+    "extra_gain": -0.00021218551600521093
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3001,
+   "label": "noise",
+   "seam": [
+    3.447397215102616,
+    0.8993210126354603
+   ],
+   "null": {
+    "mean": [
+     -0.00018010165268208563,
+     0.9946419272708726,
+     -0.003208615724819975
+    ],
+    "high": [
+     0.1,
+     0.26,
+     0.54
+    ],
+    "low": [
+     0.91,
+     0.75,
+     0.47
+    ],
+    "extra_gain": -4.417196137144119e-05
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3002,
+   "label": "noise",
+   "seam": [
+    3.4848689239624373,
+    0.9197601265589934
+   ],
+   "null": {
+    "mean": [
+     -0.0002066135062455786,
+     0.9938219374332079,
+     -0.0033027516479776854
+    ],
+    "high": [
+     0.01,
+     0.01,
+     0.23
+    ],
+    "low": [
+     1.0,
+     1.0,
+     0.78
+    ],
+    "extra_gain": 0.00031830189651418277
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3003,
+   "label": "noise",
+   "seam": [
+    3.7875250339839597,
+    0.6744907594765988
+   ],
+   "null": {
+    "mean": [
+     -7.601647838025553e-05,
+     0.9967587361437624,
+     -0.003170906090746227
+    ],
+    "high": [
+     0.67,
+     0.67,
+     0.55
+    ],
+    "low": [
+     0.34,
+     0.34,
+     0.46
+    ],
+    "extra_gain": -2.0843348930256207e-05
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3004,
+   "label": "noise",
+   "seam": [
+    3.642250101173631,
+    1.0791852151625523
+   ],
+   "null": {
+    "mean": [
+     -4.39563698926873e-05,
+     0.995756347834005,
+     -0.0031707577069380374
+    ],
+    "high": [
+     0.83,
+     0.83,
+     0.84
+    ],
+    "low": [
+     0.18,
+     0.18,
+     0.17
+    ],
+    "extra_gain": -0.00037017153625245637
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3005,
+   "label": "noise",
+   "seam": [
+    4.782752658106758,
+    0.0
+   ],
+   "null": {
+    "mean": [
+     -0.00010533504843883872,
+     0.9960619373935459,
+     -0.003154933451051328
+    ],
+    "high": [
+     0.34,
+     0.2,
+     0.96
+    ],
+    "low": [
+     0.67,
+     0.81,
+     0.05
+    ],
+    "extra_gain": -0.0005442285492532951
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3006,
+   "label": "noise",
+   "seam": [
+    2.749846942481516,
+    0.3631873320258575
+   ],
+   "null": {
+    "mean": [
+     -3.564371519102505e-05,
+     0.9988838258890486,
+     -0.0030885114768451354
+    ],
+    "high": [
+     0.58,
+     0.51,
+     0.76
+    ],
+    "low": [
+     0.43,
+     0.5,
+     0.25
+    ],
+    "extra_gain": -0.00017628478230252665
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3007,
+   "label": "noise",
+   "seam": [
+    4.181842708754907,
+    0.5995473417569775
+   ],
+   "null": {
+    "mean": [
+     -0.000183279775781893,
+     0.9957278664364828,
+     -0.003206312701082179
+    ],
+    "high": [
+     0.49,
+     0.7,
+     0.96
+    ],
+    "low": [
+     0.52,
+     0.31,
+     0.05
+    ],
+    "extra_gain": -0.0007280061441838925
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3008,
+   "label": "noise",
+   "seam": [
+    2.9677593416970356,
+    0.8093889113719143
+   ],
+   "null": {
+    "mean": [
+     -0.00018298994067083362,
+     0.9955919250034168,
+     -0.003165692317750362
+    ],
+    "high": [
+     0.17,
+     0.5,
+     0.12
+    ],
+    "low": [
+     0.84,
+     0.51,
+     0.89
+    ],
+    "extra_gain": 0.0004517391048218071
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3009,
+   "label": "noise",
+   "seam": [
+    2.967759341696982,
+    0.05188390457511977
+   ],
+   "null": {
+    "mean": [
+     -0.00017352955681937084,
+     0.9955493964553356,
+     -0.00315110309793984
+    ],
+    "high": [
+     0.33,
+     0.31,
+     0.97
+    ],
+    "low": [
+     0.68,
+     0.7,
+     0.04
+    ],
+    "extra_gain": -0.0006964163079752608
+   }
+  },
+  {
+   "control": "period 90, window 70",
+   "shape": [
+    64,
+    64
+   ],
+   "seed": 3010,
+   "label": "noise",
+   "seam": [
+    3.203831107513848,
+    0.4496605063177301
+   ],
+   "null": {
+    "mean": [
+     -6.625717680519622e-05,
+     0.9962147740290734,
+     -0.003188681236953777
+    ],
+    "high": [
+     0.51,
+     0.76,
+     0.87
+    ],
+    "low": [
+     0.5,
+     0.25,
+     0.14
+    ],
+    "extra_gain": -0.00040654008442590544
+   }
+  }
+ ]
+}
