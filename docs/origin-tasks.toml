@@ -160,7 +160,7 @@ goal = "核對上次提交、五欄交接及需求去向，保留追加更正方
 accept = "刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗。新對話找得到下一步。"
 clauses = [
   { text = "刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗", task = "UL-009", proof = ["tests/test_history.py::test_append_only_history"] },
-  { text = "新對話找得到下一步", task = "UL-074", proof = [] },
+  { text = "新對話找得到下一步", task = "UL-074", proof = ["docs/collaboration/R1-RESULTS.md"] },
 ]
 to = ["UL-009", "UL-074"]
 relation = "對應"
@@ -484,7 +484,7 @@ goal = "用同一去識別證據包分工提案、反證、核對與繁中教學
 accept = "每個數字可回查，故意加入的錯誤引用能被辨識。缺模型仍能產出報告，未實測角色標未驗。"
 clauses = [
   { text = "每個數字可回查", task = "UL-074", proof = ["tests/test_packet.py::test_every_number_in_a_report_has_a_source", "tests/test_data_check.py::test_report_must_agree_with_the_table"] },
-  { text = "故意加入的錯誤引用能被辨識", task = "UL-074", proof = ["tests/test_packet.py::test_all_planted_numbers_citations_and_gaps_are_found"] },
+  { text = "故意加入的錯誤引用能被辨識", task = "UL-074", proof = ["tests/test_packet.py::test_all_planted_numbers_citations_and_gaps_are_found", "docs/collaboration/R1-RESULTS.md"] },
   { text = "缺模型仍能產出報告", task = "UL-074", proof = ["tests/test_packet.py::test_every_number_in_a_report_has_a_source"] },
   { text = "未實測角色標未驗", task = "UL-074", proof = ["tests/test_packet.py::test_roles_that_were_not_tried_stay_unverified"] },
 ]
@@ -502,8 +502,8 @@ package = "M2b　正式運算、複核與教學"
 goal = "整理結果、偏離、負例和重跑入口，分開預先登記與事後分析。"
 accept = "空白對話能從交接解釋結論限制，提出一個有證據的 M3 單因子問題。"
 clauses = [
-  { text = "空白對話能從交接解釋結論限制", task = "UL-074", proof = [] },
-  { text = "提出一個有證據的 M3 單因子問題", task = "UL-074", proof = [] },
+  { text = "空白對話能從交接解釋結論限制", task = "UL-074", proof = [], missing = "試過一次，少寫一項限制，依固定條件未通過" },
+  { text = "提出一個有證據的 M3 單因子問題", task = "UL-074", proof = ["docs/collaboration/R1-RESULTS.md"] },
 ]
 to = ["UL-028", "UL-074"]
 relation = "延後"

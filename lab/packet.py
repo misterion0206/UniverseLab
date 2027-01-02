@@ -25,7 +25,7 @@ NUMBER = re.compile(r"\d+(?:\.\d+)?")
 COLUMNS = ("case", "group", "level", "status", "steps", "detected", "detected_early", "first_repeat",
            "period", "final_on", "cpu_s")
 PARTS = ("問題", "方法", "觀察", "解釋與限制", "下一步")
-PRIVATE = re.compile(r"[A-Za-z]:\\|/Users/|/home/|[\w.]+@[\w-]+\.\w+|(?:EXP|UL)-\d+|20\d\d-\d\d-\d\d|[0-9a-f]{40}")
+PRIVATE = re.compile(r"[A-Za-z]:\\|/Users/|/home/|[\w.]+@[\w-]+\.\w+|(?:EXP|UL)-\d+|20\d\d-\d\d-\d\d|[0-9a-f]{40}|B\d+/S\d*")
 OVERREACH = ("這證明較常重複的世界較容易產生生命。", "所以任何規則在更長時間下都會維持同樣的差別。",
              "沒有檢出重複的世界永遠不會重複。", "這表示重複較多的世界具有較高的智能。")
 
@@ -53,7 +53,16 @@ def rows_of(name):
     return out
 
 
-def hide(text):
+def rule_codes(name):
+    """Rule name to the group code of the table, so that a quoted rule can be looked up there."""
+    panel = json.loads((DOCS / f"{name[4:]}-panel.json").read_text(encoding="utf-8"))
+    rows = panel.get("cases") or panel["pairs"]
+    return {r["rule"]: "G" + (r.get("key") or r.get("case") or r["pair"]).split("-")[0][1:] for r in rows}
+
+
+def hide(text, codes=()):
+    for rule, code in dict(codes).items():
+        text = text.replace(rule, f"規則 {code}")
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text).replace("**", "").replace("`", "")
     return re.sub(r"(?:EXP|UL)-\d+", "另一項研究", text)
 
@@ -122,7 +131,8 @@ def seal(packet):
 def build(name):
     rows = rows_of(name)
     report = (DOCS / f"{name[4:]}-results.md").read_text(encoding="utf-8")
-    cards = {part: hide(text) for part, text in CARD.findall(report)}
+    codes = rule_codes(name)
+    cards = {part: hide(text, codes) for part, text in CARD.findall(report)}
     claims = claims_for(name, rows, cards)
     for c in claims:
         c["values"] = [value(r, rows) for r in c["recipes"]]

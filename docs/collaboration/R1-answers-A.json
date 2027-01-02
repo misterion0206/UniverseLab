@@ -1,0 +1,11 @@
+{
+ "experiment": "EXP-004",
+ "seed": 279322,
+ "faults": {
+  "DATA": "incomplete_data",
+  "C11": "wrong_number",
+  "C9": "missing_source",
+  "C15": "false_citation",
+  "C13": "over_inference"
+ }
+}
