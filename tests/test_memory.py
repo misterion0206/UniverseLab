@@ -38,7 +38,7 @@ class MemoryTests(unittest.TestCase):
         self.assertFalse([s for s in sources if s.startswith("docs/memory/")])
 
     def test_nothing_recorded_means_unknown(self):
-        found = self.memory.look("EXP-006", "support")
+        found = self.memory.look("CAND-DENSITY-4096", "support")
         self.assertTrue(found["unknown"])
         self.assertEqual(found["notes"], [])
         with self.assertRaises(ValueError):

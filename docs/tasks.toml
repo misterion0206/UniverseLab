@@ -442,7 +442,7 @@ stage = "M3"
 track = "A"
 origin = "任務書 M3-C"
 depends = ["UL-037"]
-status = "active"
+status = "done"
 question = "初態的粗細是否改變 1024 步後留有空間結構的比例？步長減半後答案是否相同？"
 deliver = "docs/experiments/005.md、005-panel.json、005-calibration.json、lab/exp005.py、lab/exp005_analysis.py、lab/tables.py，以及之後的公開表與報告"
 accept = "只用容差或統計重現等級陳述，獨立實作相符"
@@ -450,8 +450,8 @@ falsify = "依 005.md 凍結的判準。兩種步長方向相反時歸因於數�
 budget = "2700 CPU 秒、7200 秒、256 MiB、160 MiB，估計約 1810 CPU 秒"
 tests = "tests/test_exp005.py"
 result = "支持：28 組增加、4 組減少，兩種步長一致，第三份程式 0 處不符"
-next = "CI 通過並整合後驗收"
-commit = []
+next = "候選後續：固定整場平均濃度，只改塊的大小"
+commit = ["dd1a954", "765914b"]
 
 [[task]]
 id = "UL-039"
@@ -478,7 +478,7 @@ stage = "M3"
 track = "A"
 origin = "任務書 M3-D"
 depends = ["UL-039"]
-status = "active"
+status = "done"
 question = "在相同節點數與邊數下，連接方式是否改變重複行為？"
 deliver = "docs/experiments/006.md、006-panel.json、006-calibration.json、lab/exp006.py、lab/exp006_analysis.py，以及之後的公開表與報告"
 accept = "保留度分布的重接對照，獨立實作相符"
@@ -486,8 +486,8 @@ falsify = "依 006.md 凍結的判準。主要比較方向相反，或重接與�
 budget = "3600 CPU 秒、10800 秒、256 MiB、384 MiB，估計約 1950 CPU 秒"
 tests = "tests/test_exp006.py"
 result = "主要與次要都支持：rewired 比 random 多 7.1 個百分點，比 lattice 多 9.5 個百分點。6144 例無缺失，第三份程式 0 處不符"
-next = "CI 通過並整合後驗收"
-commit = []
+next = "候選後續：規則也寫明 9 個以上開啟鄰居，其餘不變"
+commit = ["c4dadd5", "9cafc0a"]
 
 [[task]]
 id = "UL-041"
@@ -1102,8 +1102,8 @@ accept = "植入的錯誤引用與數字全部被查出。拿掉模型時模板�
 falsify = "任一假引用通過，或接手時需要聊天紀錄"
 budget = "既有訂閱與本機，不新增費用"
 tests = "tests/test_packet.py"
-result = "五處植入錯誤全部被指出，無誤的包沒有誤報數字，提案與反證通過。空白接手少寫一項限制，判為未通過"
-next = "執行第三版空白接手並公布評分要點"
+result = "錯誤引用題組通過。空白接手試了三版：作廢、未通過、未通過。第三版沒有錯誤數字，少寫一句推論"
+next = "先改善交接說明，再以多名接手者與逐點計分做第四版"
 commit = []
 
 [[task]]

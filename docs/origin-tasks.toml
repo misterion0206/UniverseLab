@@ -502,7 +502,7 @@ package = "M2b　正式運算、複核與教學"
 goal = "整理結果、偏離、負例和重跑入口，分開預先登記與事後分析。"
 accept = "空白對話能從交接解釋結論限制，提出一個有證據的 M3 單因子問題。"
 clauses = [
-  { text = "空白對話能從交接解釋結論限制", task = "UL-074", proof = [], missing = "試過一次，少寫一項限制，依固定條件未通過" },
+  { text = "空白對話能從交接解釋結論限制", task = "UL-074", proof = [], missing = "三版試驗：一次作廢，兩次各少寫一項，依固定條件未通過" },
   { text = "提出一個有證據的 M3 單因子問題", task = "UL-074", proof = ["docs/collaboration/R1-RESULTS.md"] },
 ]
 to = ["UL-028", "UL-074"]

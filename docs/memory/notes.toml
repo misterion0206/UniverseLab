@@ -73,7 +73,7 @@ source = "docs/experiments/field-calibration.md"
 [[study]]
 id = "EXP-005"
 names = ["EXP-005", "實驗 005", "初態粗細研究", "連續場實驗", "coarse 對 fine", "UL-038"]
-state = "frozen"
+state = "published"
 family = "2D 連續場"
 factor = "初始亂數塊邊長"
 levels = ["coarse 16 格", "fine 4 格"]
@@ -82,12 +82,12 @@ steps = "1024"
 density = ""
 rules = "64 組參數"
 seeds = "每組參數每種粗細 2 顆"
-source = "docs/experiments/005.md"
+source = "docs/experiments/005-results.md"
 
 [[study]]
 id = "EXP-006"
 names = ["EXP-006", "實驗 006", "圖連法研究", "網路拓樸實驗", "graph arrangement", "UL-040"]
-state = "frozen"
+state = "published"
 family = "圖結構"
 factor = "節點連法"
 levels = ["lattice", "rewired", "random"]
@@ -96,7 +96,7 @@ steps = "1024"
 density = "約 28%"
 rules = "512"
 seeds = "每條規則每種連法 4 顆"
-source = "docs/experiments/006.md"
+source = "docs/experiments/006-results.md"
 
 [[study]]
 id = "CAND-DENSITY-4096"
@@ -858,7 +858,7 @@ source = "docs/DECISIONS.md"
 id = "N092"
 about = "EXP-005"
 kind = "hypothesis"
-state = "unrun"
+state = "current"
 text = "支持 | 雙尾精確符號檢定 p ≤ 0.01，coarse 較多的參數組較多，且平均差大於 0。"
 source = "docs/experiments/005.md"
 
@@ -866,7 +866,7 @@ source = "docs/experiments/005.md"
 id = "N093"
 about = "EXP-005"
 kind = "hypothesis"
-state = "unrun"
+state = "current"
 text = "取決於步長 | 一種步長判支持，另一種判相反。結論歸因於數值方法，不算法則的現象"
 source = "docs/experiments/005.md"
 
@@ -978,7 +978,7 @@ source = "docs/experiments/005.md"
 id = "N107"
 about = "EXP-006"
 kind = "hypothesis"
-state = "unrun"
+state = "current"
 text = "主要 rewired 減 random | 鄰居數一致時較常檢出"
 source = "docs/experiments/006.md"
 
@@ -986,7 +986,7 @@ source = "docs/experiments/006.md"
 id = "N108"
 about = "EXP-006"
 kind = "hypothesis"
-state = "unrun"
+state = "current"
 text = "次要 rewired 減 lattice | 打散鄰近關係後較常檢出"
 source = "docs/experiments/006.md"
 
@@ -1261,3 +1261,115 @@ kind = "rejected"
 state = "current"
 text = "「空間結構變化」另以每步改變的格數與占有區域描述，不當成第六類，否則會和上表重疊。"
 source = "docs/experiments/candidates/low-density-endings.md"
+
+[[note]]
+id = "N143"
+about = "EXP-005"
+kind = "support"
+state = "current"
+text = "總判定：支持。 初始亂數塊由 4×4 格放大成 16×16 格後，第 1024 步仍留有空間結構的世界變多。"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N144"
+about = "EXP-005"
+kind = "data"
+state = "current"
+text = "64 組參數中 28 組增加、4 組減少、32 組沒有差別。"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N145"
+about = "EXP-005"
+kind = "fact"
+state = "current"
+text = "時間步長減半後，256 個世界的分類一個都沒變，所以這個差別不是步長造成的。"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N146"
+about = "EXP-005"
+kind = "open"
+state = "current"
+text = "本實驗分不開兩個原因：塊的空間尺度，以及整場平均濃度的起伏。"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N147"
+about = "EXP-005"
+kind = "explanation"
+state = "posthoc"
+text = "其中 10 組留下結構的那一顆，初始 v 的平均較低，u 的平均較高，p = 0.09，不足以下結論。"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N148"
+about = "EXP-005"
+kind = "counterexample"
+state = "posthoc"
+text = "第 256 步有結構的 98 個世界中，20 個到第 1024 步已經消失"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N149"
+about = "EXP-005"
+kind = "cost"
+state = "current"
+text = "合計 1523.4 CPU 秒，上限 2700，預估 1810。"
+source = "docs/experiments/005-results.md"
+
+[[note]]
+id = "N150"
+about = "EXP-006"
+kind = "support"
+state = "current"
+text = "主要與次要判定都是支持。 節點和邊一樣多、只改連法，1024 步內檢出精確重複的比例會跟著變。"
+source = "docs/experiments/006-results.md"
+
+[[note]]
+id = "N151"
+about = "EXP-006"
+kind = "data"
+state = "current"
+text = "檢出 lattice 1483／2048，rewired 1677／2048，random 1531／2048，沒有缺失。"
+source = "docs/experiments/006-results.md"
+
+[[note]]
+id = "N152"
+about = "EXP-006"
+kind = "counterexample"
+state = "current"
+text = "幅度不大：512 條規則中有 426 條在主要比較沒有差別。"
+source = "docs/experiments/006-results.md"
+
+[[note]]
+id = "N153"
+about = "EXP-006"
+kind = "open"
+state = "current"
+text = "主要的差別也可能只來自規則沒有寫到超過 8 個開啟的鄰居，不能當成「鄰居數不均勻」的一般效果。"
+source = "docs/experiments/006-results.md"
+
+[[note]]
+id = "N154"
+about = "EXP-006"
+kind = "explanation"
+state = "posthoc"
+text = "更長的觀測可能再縮小它，本實驗不能排除最後消失。"
+source = "docs/experiments/006-results.md"
+
+[[note]]
+id = "N155"
+about = "EXP-006"
+kind = "counterexample"
+state = "current"
+text = "少一條邊有 48% 沒有鑑別力"
+source = "docs/experiments/006-results.md"
+
+[[note]]
+id = "N156"
+about = "EXP-006"
+kind = "cost"
+state = "current"
+text = "合計 1761.9 CPU 秒，上限 3600，預估 1950。"
+source = "docs/experiments/006-results.md"
