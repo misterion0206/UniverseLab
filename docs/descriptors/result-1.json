@@ -1,0 +1,589 @@
+{
+ "seeds": [
+  1001,
+  1020
+ ],
+ "passed": {
+  "1 exact classes, all right": true,
+  "2 shuffled never structured": true,
+  "3 structure seen, 0.90": true,
+  "4 drawings 0.95, borders 0.80": true,
+  "5 noise 0.95": true,
+  "6 unknown 0.90": true,
+  "7 ranked above shuffled, 0.95": true
+ },
+ "table": {
+  "empty": {
+   "static": 40
+  },
+  "still blocks": {
+   "static": 40
+  },
+  "period 2": {
+   "periodic": 40
+  },
+  "period 3": {
+   "periodic": 40
+  },
+  "period 30": {
+   "periodic": 40
+  },
+  "glider": {
+   "moving": 40
+  },
+  "glider fleet": {
+   "moving": 40
+  },
+  "shifted soup": {
+   "moving": 40
+  },
+  "noise": {
+   "noise": 39,
+   "unknown": 1
+  },
+  "sparse noise": {
+   "noise": 40
+  },
+  "shuffled life": {
+   "noise": 40
+  },
+  "life": {
+   "structured": 36,
+   "artefact": 4
+  },
+  "two scales": {
+   "structured": 39,
+   "artefact": 1
+  },
+  "cut border": {
+   "artefact": 34,
+   "structured": 4,
+   "unknown": 2
+  },
+  "drawn frame": {
+   "artefact": 40
+  },
+  "enlarged noise": {
+   "artefact": 40
+  },
+  "fresh clumps": {
+   "unknown": 40
+  },
+  "slow mixing": {
+   "unknown": 39,
+   "structured": 1
+  },
+  "additive rule": {
+   "unknown": 18,
+   "structured": 2,
+   "periodic": 20
+  }
+ },
+ "wrong": [
+  {
+   "control": "noise",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1008,
+   "label": "unknown",
+   "gain": -0.010686833183554123,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 2.6442240450973125
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 2.446983081102957
+    }
+   },
+   "seam": [
+    3.04,
+    0.0
+   ]
+  },
+  {
+   "control": "life",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1008,
+   "label": "artefact",
+   "gain": 0.9914331235453235,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 25.934259930276543
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 21.598123084966062
+    }
+   },
+   "seam": [
+    4.65,
+    3.24
+   ]
+  },
+  {
+   "control": "life",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1011,
+   "label": "artefact",
+   "gain": 0.9887647295532903,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 28.923433043603065
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 25.939492979414947
+    }
+   },
+   "seam": [
+    7.67,
+    1.38
+   ]
+  },
+  {
+   "control": "life",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1018,
+   "label": "artefact",
+   "gain": 0.9869362490482004,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 27.90679842590506
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 24.08028589061694
+    }
+   },
+   "seam": [
+    13.86,
+    8.14
+   ]
+  },
+  {
+   "control": "life",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1019,
+   "label": "artefact",
+   "gain": 0.9875660014278088,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 27.19227856803897
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 24.912519095252513
+    }
+   },
+   "seam": [
+    12.19,
+    3.07
+   ]
+  },
+  {
+   "control": "two scales",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1004,
+   "label": "artefact",
+   "gain": 0.9844693789432566,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 27.617423160135694
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 26.684115761595805
+    }
+   },
+   "seam": [
+    4.83,
+    4.61
+   ]
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1003,
+   "label": "structured",
+   "gain": 0.8695537488172111,
+   "order": {
+    "arrangement": {
+     "p": 0.06,
+     "off": 2.2209804799892248
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 3.465744385566449
+    }
+   },
+   "seam": [
+    4.72,
+    2.7
+   ]
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1010,
+   "label": "unknown",
+   "gain": 0.8663976761994452,
+   "order": {
+    "arrangement": {
+     "p": 0.44,
+     "off": 0.7732594913217656
+    },
+    "clumping": {
+     "p": 0.24,
+     "off": 1.276409923150252
+    }
+   },
+   "seam": [
+    3.42,
+    2.18
+   ]
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1012,
+   "label": "unknown",
+   "gain": 0.870750748187387,
+   "order": {
+    "arrangement": {
+     "p": 0.03,
+     "off": 2.3605251528607654
+    },
+    "clumping": {
+     "p": 0.06,
+     "off": 2.033574032650766
+    }
+   },
+   "seam": [
+    3.37,
+    2.5
+   ]
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1014,
+   "label": "structured",
+   "gain": 0.8847572126436077,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 4.364639984917318
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 3.4405706326404566
+    }
+   },
+   "seam": [
+    6.95,
+    2.9
+   ]
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1015,
+   "label": "structured",
+   "gain": 0.8681458384821964,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 4.473797221422875
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 3.5564416411707103
+    }
+   },
+   "seam": [
+    3.79,
+    1.98
+   ]
+  },
+  {
+   "control": "cut border",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1017,
+   "label": "structured",
+   "gain": 0.8709668545930261,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": 3.7315850641317776
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": 4.1139243265546295
+    }
+   },
+   "seam": [
+    3.2,
+    2.77
+   ]
+  },
+  {
+   "control": "slow mixing",
+   "shape": [
+    48,
+    48
+   ],
+   "seed": 1017,
+   "label": "structured",
+   "gain": 0.5294411958786707,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": -3.087859808492311
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": -2.9935890615591316
+    }
+   },
+   "seam": [
+    3.04,
+    0.67
+   ]
+  },
+  {
+   "control": "additive rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 1014,
+   "label": "structured",
+   "gain": 0.9979916172216045,
+   "order": {
+    "arrangement": {
+     "p": 0.03,
+     "off": -2.3351920487556717
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": -2.629963468232177
+    }
+   },
+   "seam": [
+    3.37,
+    1.75
+   ]
+  },
+  {
+   "control": "additive rule",
+   "shape": [
+    72,
+    128
+   ],
+   "seed": 1020,
+   "label": "structured",
+   "gain": 0.9979903136492684,
+   "order": {
+    "arrangement": {
+     "p": 0.01,
+     "off": -3.627955442378338
+    },
+    "clumping": {
+     "p": 0.01,
+     "off": -3.157118126464174
+    }
+   },
+   "seam": [
+    3.24,
+    0.0
+   ]
+  }
+ ],
+ "blind": {
+  "period 90, window 70 (truth: periodic)": {
+   "noise": 37,
+   "unknown": 3
+  },
+  "cut border, quiet rule (truth: artefact)": {
+   "structured": 35,
+   "artefact": 5
+  }
+ },
+ "numbers": {
+  "density": {
+   "life_over_shuffled": [
+    0.526,
+    0.374
+   ],
+   "life_over_noise": [
+    0.0,
+    0.0
+   ],
+   "life_median": [
+    0.0939,
+    0.0849
+   ],
+   "shuffled_median": [
+    0.0954,
+    0.0974
+   ],
+   "change_when_moved": 0.0
+  },
+  "activity": {
+   "life_over_shuffled": [
+    0.0,
+    0.0
+   ],
+   "life_over_noise": [
+    0.0,
+    0.0
+   ],
+   "life_median": [
+    0.0711,
+    0.0623
+   ],
+   "shuffled_median": [
+    0.1707,
+    0.1762
+   ],
+   "change_when_moved": 0.0
+  },
+  "entropy": {
+   "life_over_shuffled": [
+    0.526,
+    0.374
+   ],
+   "life_over_noise": [
+    0.0,
+    0.0
+   ],
+   "life_median": [
+    0.4492,
+    0.419
+   ],
+   "shuffled_median": [
+    0.4542,
+    0.4608
+   ],
+   "change_when_moved": 0.0
+  },
+  "arrangement": {
+   "life_over_shuffled": [
+    1.0,
+    1.0
+   ],
+   "life_over_noise": [
+    1.0,
+    1.0
+   ],
+   "life_median": [
+    53.0514,
+    27.0238
+   ],
+   "shuffled_median": [
+    -0.0348,
+    -0.1222
+   ],
+   "change_when_moved": 5.810408
+  },
+  "clumping": {
+   "life_over_shuffled": [
+    1.0,
+    1.0
+   ],
+   "life_over_noise": [
+    1.0,
+    1.0
+   ],
+   "life_median": [
+    47.5788,
+    24.4964
+   ],
+   "shuffled_median": [
+    -0.2824,
+    -0.1256
+   ],
+   "change_when_moved": 6.653469
+  },
+  "compression": {
+   "life_over_shuffled": [
+    0.0,
+    0.039
+   ],
+   "life_over_noise": [
+    0.0,
+    0.0
+   ],
+   "life_median": [
+    0.9018,
+    0.8999
+   ],
+   "shuffled_median": [
+    1.0015,
+    0.9896
+   ],
+   "change_when_moved": 0.030903
+  },
+  "gain": {
+   "life_over_shuffled": [
+    1.0,
+    1.0
+   ],
+   "life_over_noise": [
+    1.0,
+    1.0
+   ],
+   "life_median": [
+    0.9975,
+    0.9891
+   ],
+   "shuffled_median": [
+    -0.0023,
+    -0.0067
+   ],
+   "change_when_moved": 0.0
+  }
+ }
+}

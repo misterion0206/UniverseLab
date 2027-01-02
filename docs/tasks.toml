@@ -558,8 +558,8 @@ accept = "能分開全靜止、短長週期、平移、等密度打亂與隨機�
 falsify = "描述器把等密度打亂排得和有結構者一樣高，或把平移當成新類別"
 budget = "校準 600 CPU 秒內"
 tests = "tests/test_descriptors.py"
-result = ""
-next = "以種子 1001 到 1020 評分一次並公布"
+result = "新種子七項條件全過；48×48 上生命遊戲有兩成被誤判為假象"
+next = "沒有參與設計者覆核"
 commit = []
 
 [[task]]
@@ -577,7 +577,7 @@ falsify = "打亂時間後指標不下降"
 budget = "校準 600 CPU 秒內"
 tests = ""
 result = ""
-next = "等待 UL-044"
+next = "以新種子評分一次"
 commit = []
 
 [[task]]

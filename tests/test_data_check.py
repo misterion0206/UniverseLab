@@ -42,18 +42,21 @@ def test_published_evidence_passes_and_matches_its_freeze(name):
 
 
 @pytest.mark.parametrize("name, file, column", [
-    (f"EXP-{file[:3]}", file, column) for file, columns in D.COLUMNS.items() for column in columns])
+    (f"EXP-{file[:3]}", file, column) for file, columns in D.COLUMNS.items() for column in columns
+    if f"EXP-{file[:3]}" in D.CHECKS])  # A contract may be written before its results exist.
 @pytest.mark.parametrize("value", ["", "x", "-1"])
 def test_every_column_refuses_blank_text_and_negative(name, file, column, value):
     data = damaged(name, file)
-    row = repeating(data["002-observe.csv"]) if file == "002-verify.csv" else repeating(data[file])
     if file == "002-verify.csv":
         row = next(r for r in data[file] if r["wrong_boundary_cells"])
-    if file == "004-results.csv" and column in D.CONTROLS4:
-        row = next(r for r in data[file] if r[column])
+    else:
+        used = [r for r in data[file] if r[column]]
+        if not used and value == "":
+            pytest.skip("no published case uses this column")
+        row = next((r for r in used if r.get("first_repeat")), (used or data[file])[0])
     key = row.get("key") or row.get("case") or row["pair"]
     row[column] = value
-    refuse(name, data, column if column not in ("case", "pair", "key", "level") or file == "004-results.csv"
+    refuse(name, data, column if column not in ("case", "pair", "key", "level") or file >= "004"
            and column == "level" else "case", *([] if column in ("case", "pair", "key") else [key]))
 
 
