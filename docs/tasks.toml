@@ -569,15 +569,15 @@ stage = "M4"
 track = "A"
 origin = "任務書第七節"
 depends = ["UL-044"]
-status = "planned"
+status = "active"
 question = "局部結構與資訊傳遞能否和共同輸入區分？"
 deliver = "追蹤器、傳遞熵類量測、替代資料檢定"
 accept = "在已知滑翔體與獨立雜訊上方向正確，替代資料給出接近零的結果"
 falsify = "打亂時間後指標不下降"
 budget = "校準 600 CPU 秒內"
-tests = ""
-result = ""
-next = "以新種子評分一次"
+tests = "tests/test_transfer.py"
+result = "新種子六項條件全過；單步間隔會判反方向"
+next = "沒有參與設計者覆核"
 commit = []
 
 [[task]]
