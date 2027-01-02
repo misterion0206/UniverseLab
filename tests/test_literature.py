@@ -47,6 +47,14 @@ def test_old_versions_stay_findable_but_cannot_be_evidence(index):
 
 def test_nothing_may_rest_on_a_withdrawn_claim(index):
     L.check(index)
+    with pytest.raises(ValueError, match="was withdrawn"):
+        bad = copy.deepcopy(index)
+        claim(bad, "C-006")["evidence"] = ["docs/descriptors/result-1.json"]
+        L.check(bad)
+    with pytest.raises(ValueError, match="repeats C-004a"):
+        bad = copy.deepcopy(index)
+        claim(bad, "C-004")["text"] = "初稿寫「多出來的檢出在淨值上來自全滅」，那是把不同規則的增減互相抵銷的結果"
+        L.check(bad)
     claim(index, "C-006")["rests_on"] = ["C-044a"]
     with pytest.raises(ValueError, match="rests on C-044a"):
         L.check(index)
@@ -79,20 +87,69 @@ def test_originality_needs_sources_that_were_read(index):
     for s in index["source"]:
         s.update(read="full", via="")
     L.check(index)
-    c["near"] = []
+    L.check(index, pages={"docs/x.md": "C-006 是首次發現。"})
+    with pytest.raises(ValueError, match="no claim"):
+        L.check(index, pages={"docs/x.md": "C-005 是首次發現。"})
+    keep = c["near"], c["searches"]
+    c["near"], c["searches"] = keep[0][:1] * 3, keep[1]
+    with pytest.raises(ValueError, match="originality"):
+        L.check(index)
+    c["near"], c["searches"] = keep[0], keep[1][:1] * 3
+    with pytest.raises(ValueError, match="originality"):
+        L.check(index)
+    c["near"], c["searches"] = [], keep[1]
     with pytest.raises(ValueError, match="originality"):
         L.check(index)
 
 
 def test_pages_may_not_claim_what_no_claim_earned(index):
     L.check(index, pages={"docs/x.md": "這不是新現象，也不代表原創。"})
-    with pytest.raises(ValueError, match="首次發現"):
-        L.check(index, pages={"docs/x.md": "這是首次發現的行為。"})
+    for boast in ("這是首次發現的行為。", "率先發現", "首度發現", "全新發現", "屬於原創", "the first ever case", "a novel finding"):
+        with pytest.raises(ValueError, match="no claim has earned"):
+            L.check(index, pages={"docs/x.md": boast})
+
+
+def test_nothing_leads_back_to_itself(index):
+    for first, second in (("C-005", "C-006"), ("C-006", "C-006")):
+        bad = copy.deepcopy(index)
+        claim(bad, first)["rests_on"], claim(bad, second)["rests_on"] = [second], [first]
+        with pytest.raises(ValueError, match="itself"):
+            L.check(bad)
+    claim(index, "C-004a").update(replaces="C-004", state="corrected")
+    claim(index, "C-004")["state"] = "corrected"
+    with pytest.raises(ValueError, match="itself"):
+        L.check(index)
+
+
+def test_a_correction_stays_with_its_study(index):
+    claim(index, "C-045")["replaces"], claim(index, "C-004")["replaces"] = "C-004a", "C-045a"
+    with pytest.raises(ValueError, match="same study"):
+        L.check(index)
+
+
+def test_committed_claims_never_vanish_change_or_come_back(index):
+    L.check(index, versions=[copy.deepcopy(index)])
+    for name, change in (("C-004a", dict(text="另一句")), ("C-044a", dict(state="current")), ("C-006", dict(text="另一句"))):
+        new = copy.deepcopy(index)
+        claim(new, name).update(change)
+        with pytest.raises(ValueError, match="committed claim|cannot change"):
+            L.only_grew(new, [index])
+    new = copy.deepcopy(index)
+    new["claim"] = [c for c in new["claim"] if c["id"] != "C-044a"]
+    with pytest.raises(ValueError, match="removed"):
+        L.only_grew(new, [index])
+    new = copy.deepcopy(index)
+    new["search"].pop(0)
+    with pytest.raises(ValueError, match="search was removed"):
+        L.only_grew(new, [index])
 
 
 @pytest.mark.parametrize("name,change,why", [
-    ("C-006", dict(text="檢出 rewired 2000／2048"), "verbatim"),
-    ("C-006", dict(evidence=[]), "no evidence"),
+    ("C-006", dict(text="檢出 rewired 2000／2048，沒有缺失"), "verbatim"),
+    ("C-006", dict(text="檢出 lattice"), "verbatim"),
+    ("C-006", dict(local_how=""), "empty"),
+    ("C-006", dict(evidence=["docs/PLAN.md"]), "computed again"),
+    ("C-006", dict(evidence=[]), "empty"),
     ("C-006", dict(evidence=["docs/experiments/none.csv"]), "not a public file"),
     ("C-006", dict(near=[]), "no paper"),
     ("C-006", dict(state="withdrawn"), "states its reason"),
@@ -107,6 +164,6 @@ def test_broken_entries_are_refused(index, name, change, why):
 
 
 def test_an_unread_paper_names_who_cites_it(index):
-    next(s for s in index["source"] if s["id"] == "S-HUANG-2003")["via"] = ""
+    next(s for s in index["source"] if s["id"] == "S-HUANG-2003").update(read="cited", via="S-HUANG-2003")
     with pytest.raises(ValueError, match="cites it"):
         L.check(index)

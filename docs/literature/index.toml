@@ -67,6 +67,13 @@ mode = "standard"
 query = "quantitative measure of structure in cellular automata compared with shuffled randomised control false positives coherent structures filter local complexity compression"
 hit = "找到不預設形狀的結構偵測方法"
 
+[[search]]
+id = "Q10"
+asked = "2027-01-02"
+mode = "standard"
+query = "獨立覆核者的六次檢索：改接與亂數網路上的外總和規則、晶格對保持度數的改接，檢索詞未逐字保存"
+hit = "找到 Marr 與 Hütt 2005、2008，以及 Rollier 等 2025。沒有找到三種連法的重複比例比較"
+
 # ── 文獻 ──────────────────────────────────────────────────
 # read：full 逐節讀過全文，abstract 只讀過摘要或工具對頁面的整理，cited 只在別人的文章裡看到引用。
 # 目前沒有一篇是 full。
@@ -75,11 +82,11 @@ hit = "找到不預設形狀的結構偵測方法"
 id = "S-HUANG-2003"
 title = "Network-induced nonequilibrium phase transition in the game of life"
 authors = "S.-Y. Huang, X.-W. Zou, Z.-J. Tan, Z.-Z. Jin"
-dated = "2003"
+dated = "2003-02-10"
 url = "https://doi.org/10.1103/PhysRevE.67.026107"
-read = "cited"
-via = "S-VIEIRA-2021"
-says = "把生命遊戲格網的近鄰連線改接成遠距連線，改接機率升高時，由稀疏的不活動狀態連續轉變為密集的活動狀態"
+read = "abstract"
+via = ""
+says = "生命遊戲放在二維小世界網路上，量活細胞密度。改接程度到約 0.37 時，由稀疏不活動連續轉變為密集活動"
 
 [[source]]
 id = "S-VIEIRA-2021"
@@ -191,6 +198,36 @@ read = "abstract"
 via = ""
 says = "由狀態序列學一維規則，預測下一步很準，跳過中間步驟時明顯變差"
 
+[[source]]
+id = "S-MARR-2005"
+title = "Topology regulates pattern formation capacity of binary cellular automata on graphs"
+authors = "Carsten Marr, Marc-Thorsten Hütt"
+dated = "2005-02-21"
+url = "https://arxiv.org/abs/cond-mat/0502509"
+read = "abstract"
+via = ""
+says = "更新規則不變，只改連法，就能讓二元細胞自動機換到另一種動態類型。比較規則、亂數、小世界與無尺度網路"
+
+[[source]]
+id = "S-MARR-2008"
+title = "Outer-totalistic cellular automata on graphs"
+authors = "Carsten Marr, Marc-Thorsten Hütt"
+dated = "2008-12-12"
+url = "https://arxiv.org/abs/0812.2408"
+read = "abstract"
+via = ""
+says = "把外總和規則放到任意網路上，並找出哪些規則對連法敏感"
+
+[[source]]
+id = "S-ROLLIER-2025"
+title = "Essential metrics for Life on graphs"
+authors = "Michiel Rollier, Lucas Caldeira de Oliveira, Odemir M. Bruno, Jan M. Baetens"
+dated = "2025-06-26"
+url = "https://arxiv.org/abs/2506.21226"
+read = "abstract"
+via = ""
+says = "把生命遊戲一類的規則推廣到網路，以平均場與擾動曲線描述規則，並與狀態和差異的演變相關"
+
 # ── 主張 ──────────────────────────────────────────────────
 # local：本機資料有沒有見過。standing：文獻對照的結果。兩者分開，互不推論。
 
@@ -210,7 +247,7 @@ local_how = "先導研究已見過晚發循環，正式面板用新規則複驗"
 standing = "known"
 searches = ["Q01", "Q07"]
 near = [
-  { source = "S-CORNU-2018", relation = "同方向", differs = "只有生命遊戲一條規則，量的是靜止前的時間。本實驗抽 32 條規則，量短窗口漏看多少" },
+  { source = "S-CORNU-2018", relation = "同方向", differs = "只有生命遊戲一條規則，量的是靜止前的時間。本實驗抽 32 條規則，量短窗口漏看多少。兩個晚發案例是週期長（840 步），不是很久才靜下來" },
   { source = "S-HUDCOVA-2021", relation = "同方向", differs = "以平均前段長度隨尺寸的增長分類，沒有固定窗口的漏失率" },
 ]
 
@@ -230,7 +267,7 @@ local_how = "正式面板凍結前沒有跑過這 32 條規則的低密度"
 standing = "variant"
 searches = ["Q01", "Q07"]
 near = [
-  { source = "S-FATES-2004", relation = "同方向", differs = "研究初始密度對非同步生命遊戲相變的影響。本實驗是同步更新、多條規則，量重複" },
+  { source = "S-FATES-2004", relation = "背景", differs = "研究初始密度對非同步生命遊戲相變的影響。本實驗是同步更新、多條規則，量重複" },
   { source = "S-REIA-2014", relation = "背景", differs = "比較多條規則的平均密度，不改變初始密度，也不量重複" },
 ]
 
@@ -284,10 +321,10 @@ reason = ""
 reason_source = ""
 local = "unseen"
 local_how = "64 組參數在凍結前沒有跑過"
-standing = "known"
+standing = "variant"
 searches = ["Q03"]
 near = [
-  { source = "S-PEARSON-1993", relation = "同方向", differs = "以有限幅度的局部擾動為起點，沒有比較亂數塊的大小" },
+  { source = "S-PEARSON-1993", relation = "背景", differs = "以有限幅度的局部擾動為起點，沒有比較亂數塊的大小" },
   { source = "S-STICH-2013", relation = "同方向", differs = "相近但不同的模型，改變斑點數與參數歷程，不是亂數塊的大小" },
 ]
 
@@ -305,10 +342,13 @@ reason_source = ""
 local = "unseen"
 local_how = "512 條規則在凍結前沒有跑過"
 standing = "variant"
-searches = ["Q02", "Q06", "Q07"]
+searches = ["Q02", "Q06", "Q07", "Q10"]
 near = [
-  { source = "S-HUANG-2003", relation = "看似相反", differs = "只有生命遊戲，改接後變得活躍。本實驗是 512 條規則的平均，打散後較常停下或循環。原文還沒讀到，不能判斷是否矛盾" },
-  { source = "S-FATES-2004", relation = "同方向", differs = "拿掉連線並使用非同步更新。本實驗保持每個節點 8 個鄰居並同步更新" },
+  { source = "S-MARR-2005", relation = "同方向", differs = "一維規則與依鄰居數調整的規則，以熵區分動態類型。本實驗是外總和規則，量 1024 步內的精確重複" },
+  { source = "S-MARR-2008", relation = "背景", differs = "規則以鄰居的比例寫成，找出對連法敏感的基本規則。本實驗以鄰居的個數寫規則，抽 512 條" },
+  { source = "S-HUANG-2003", relation = "不可直接比較", differs = "只有生命遊戲，量活細胞密度與活動狀態。本實驗是 512 條規則的平均，量精確重複，抽中的規則不含生命遊戲" },
+  { source = "S-ROLLIER-2025", relation = "背景", differs = "以平均場與擾動曲線描述規則，沒有逐規則比較不同連法的重複比例" },
+  { source = "S-FATES-2004", relation = "背景", differs = "拿掉連線並使用非同步更新。本實驗保持每個節點 8 個鄰居並同步更新" },
 ]
 
 [[claim]]
@@ -335,6 +375,23 @@ state = "current"
 text = "「有結構」不得用來支持任何發現。"
 source = "docs/descriptors/RESULT-3.md"
 evidence = ["docs/descriptors/known-3.json", "docs/descriptors/drawn-3.json"]
+rests_on = []
+replaces = ""
+reason = ""
+reason_source = ""
+local = "unseen"
+local_how = "抽籤規則與種子在評分前固定"
+standing = "unsearched"
+searches = []
+near = []
+
+[[claim]]
+id = "C-044b"
+about = "UL-044"
+state = "current"
+text = "71 個還沒重複的抽籤世界裡，59 個（83%）是有結構。"
+source = "docs/descriptors/RESULT-3.md"
+evidence = ["docs/descriptors/drawn-3.json"]
 rests_on = []
 replaces = ""
 reason = ""
