@@ -1,0 +1,52 @@
+{
+ "use": [
+  {
+   "phase": "observe",
+   "status": "done",
+   "attempts": 256,
+   "cpu_s": 849.265625,
+   "elapsed_s": 1116.498,
+   "peak_bytes": 40448000
+  },
+  {
+   "phase": "setup",
+   "status": "overhead",
+   "attempts": 4,
+   "cpu_s": 0.5,
+   "elapsed_s": 5.812,
+   "peak_bytes": 35893248
+  },
+  {
+   "phase": "setup",
+   "status": "stopped",
+   "attempts": 2,
+   "cpu_s": 0.0,
+   "elapsed_s": 0.0,
+   "peak_bytes": null
+  },
+  {
+   "phase": "verify",
+   "status": "done",
+   "attempts": 256,
+   "cpu_s": 673.59375,
+   "elapsed_s": 758.188,
+   "peak_bytes": 39940096
+  }
+ ],
+ "unfinished": [
+  {
+   "id": 145,
+   "phase": "setup",
+   "key": "",
+   "status": "stopped",
+   "detail": "observe: Yielded to CPU"
+  },
+  {
+   "id": 171,
+   "phase": "setup",
+   "key": "",
+   "status": "stopped",
+   "detail": "observe: Yielded to memory"
+  }
+ ]
+}

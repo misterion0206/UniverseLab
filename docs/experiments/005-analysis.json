@@ -1,0 +1,90 @@
+{
+ "experiment": "EXP-005",
+ "end": 1024,
+ "alpha": 0.01,
+ "structure": 0.01,
+ "tolerance": 0.001,
+ "missing": 0,
+ "verdict": "supported",
+ "steps_agree": true,
+ "primary": {
+  "complete": true,
+  "verdict": "supported",
+  "settings": 64,
+  "positive": 28,
+  "negative": 4,
+  "zero": 32,
+  "mean": 0.28125,
+  "sign_p": 1.9301194697618484e-05
+ },
+ "halved": {
+  "complete": true,
+  "verdict": "supported",
+  "settings": 64,
+  "positive": 28,
+  "negative": 4,
+  "zero": 32,
+  "mean": 0.28125,
+  "sign_p": 1.9301194697618484e-05
+ },
+ "numerics": {
+  "largest_halving_gap": 0.0003792132713635876,
+  "beyond_tolerance": 0,
+  "largest_reference_gap": 2.164605409360476e-06,
+  "class_changed_by_halving": 0,
+  "class_changed_by_reference": 0
+ },
+ "controls": {
+  "cases": 128,
+  "told_apart": {
+   "open_boundary": 128,
+   "kill_plus": 128,
+   "other_start": 128
+  }
+ },
+ "descriptive": {
+  "note": "Registered as description. Cannot change a verdict.",
+  "structured": {
+   "coarse": {
+    "step": 57,
+    "half": 57
+   },
+   "fine": {
+    "step": 21,
+    "half": 21
+   }
+  },
+  "other_bars": {
+   "0.001": {
+    "complete": true,
+    "verdict": "supported",
+    "settings": 64,
+    "positive": 28,
+    "negative": 5,
+    "zero": 31,
+    "mean": 0.2734375,
+    "sign_p": 6.618769839406013e-05
+   },
+   "0.05": {
+    "complete": true,
+    "verdict": "supported",
+    "settings": 64,
+    "positive": 22,
+    "negative": 3,
+    "zero": 39,
+    "mean": 0.2109375,
+    "sign_p": 0.00015652179718017578
+   }
+  },
+  "tick_256": {
+   "complete": true,
+   "verdict": "supported",
+   "settings": 64,
+   "positive": 27,
+   "negative": 3,
+   "zero": 34,
+   "mean": 0.28125,
+   "sign_p": 8.430331945419312e-06
+  }
+ }
+}

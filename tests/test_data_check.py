@@ -162,7 +162,9 @@ def test_every_published_number_of_the_analysis_is_checked(name):
     ("EXP-003", "低密度檢出 80／256", "低密度檢出 81／256"), ("EXP-003", "103.08", "103.80"),
     ("EXP-004", "| 全滅 | 542", "| 全滅 | 524"), ("EXP-004", "0.0825 | 39", "0.0852 | 39"),
     ("EXP-004", "| 觀測 | 3456 | 288.56", "| 觀測 | 3456 | 285.66"),
-    ("EXP-004", "+47 | +20 | +28", "+95 | 0 | 0")])
+    ("EXP-004", "+47 | +20 | +28", "+95 | 0 | 0"),
+    ("EXP-005", "28／4／32", "28／3／33"), ("EXP-005", "| coarse | 57", "| coarse | 75"),
+    ("EXP-005", "總判定：支持", "總判定：未定")])
 def test_report_must_agree_with_the_table(name, old, new):
     file = f"{name[4:]}-results.md"
     data = dict(published(name))
@@ -257,3 +259,44 @@ def test_frozen_analysis_really_accepts_what_this_tool_refuses():
     row.update(world="0" * 64, stream_sha256="x", initial_on="-5", final_on="-1")
     assert analyze(data["004-panel.json"]["cases"], data["004-results.csv"])["missing"] == 0
     refuse("EXP-004", data, row["key"], "final_on")
+
+
+def field(what):
+    """Damage one finished field case. Returns the data and the case."""
+    data = damaged("EXP-005", "005-results.csv")
+    row = next(r for r in data["005-results.csv"] if r["open_boundary"])
+    row.update(what(row))
+    return data, row["key"]
+
+
+@pytest.mark.parametrize("what, column, reason", [
+    (lambda r: dict(step_world=r["half_world"]), "step_world", "not the identity"),
+    (lambda r: dict(step_world=r["half_world"], half_world=r["step_world"]), "half_world", "not the identity"),
+    (lambda r: dict(step_spread_0="0.2"), "step_spread_0", "not the spread of this start"),
+    (lambda r: dict(half_spread_1024="1.5"), "half_spread_1024", "larger than any concentration"),
+    (lambda r: dict(half_spread_1024=str(float(r["half_spread_1024"]) + .05)), "half_spread_1024", "halving_gap"),
+    (lambda r: dict(reference_spread=str(float(r["reference_spread"]) + .05)), "reference_spread", "reference_gap"),
+    (lambda r: dict(split_tick="7"), "split_tick", "disagrees"),
+    (lambda r: dict(halving_gap="0.5"), "split_tick", "disagrees"),
+    (lambda r: dict(reference_gap="0.5"), "reference_gap", "stopped the batch"),
+    (lambda r: dict(step_spread_64="nan"), "step_spread_64", "finite"),
+    (lambda r: dict(open_boundary=""), "open_boundary", "finite"),
+    (lambda r: dict(status="missing"), "stream_sha256", "unfinished case carries")])
+def test_impossible_field_measurements_are_refused(what, column, reason):
+    data, key = field(what)
+    refuse("EXP-005", data, key, column, reason)
+
+
+def test_a_believable_change_of_structure_contradicts_the_analysis():
+    def flip(row):  # Every bound still holds. Only the published totals can tell.
+        low = {c: "0.0001" for c in ("step_spread_1024", "half_spread_1024", "reference_spread")}
+        return low if float(row["step_spread_1024"]) > .01 else {c: "0.05" for c in low}
+    data, _ = field(flip)
+    refuse("EXP-005", data, "analysis", "structured")
+
+
+def test_a_field_gap_is_not_a_negative():
+    data, key = field(lambda r: {k: "" for k in r if k in (*D.again5.MEASURED, "step_world", "half_world",
+                                                           "stream_sha256")} | dict(status="missing"))
+    data["005-ledger.json"] = dict(data["005-ledger.json"])
+    refuse("EXP-005", data, "analysis", "missing")

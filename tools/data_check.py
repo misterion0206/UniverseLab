@@ -1,6 +1,6 @@
 """Check the public evidence of an experiment before anything is concluded from it.
 
-python tools/data_check.py [EXP-002 EXP-003 EXP-004]     every public check, all by default
+python tools/data_check.py [EXP-002 EXP-003 ...]          every public check, all by default
 python tools/data_check.py EXP-004 --ledger FOLDER       also compare with the local ledger, read-only
 python tools/data_check.py EXP-004 --replay RULES        also simulate that many rules again
 
@@ -553,12 +553,13 @@ def panel_004(panel, calibration, problems):
 
 
 def batch_ledger(ledger, lines, limit):
-    """The ledger summary and the table describe the same attempts."""
+    """The ledger summary and the table describe the same attempts. A stop may come before any memory reading."""
     problems, use = [], defaultdict(lambda: [0, 0.0, 0.0])
     for entry in ledger["use"]:
         if (type(entry["attempts"]) is not int or entry["attempts"] < 1
                 or not all(isinstance(entry[k], (int, float)) and math.isfinite(entry[k]) and entry[k] >= 0
-                           for k in ("cpu_s", "elapsed_s", "peak_bytes"))):
+                           for k in ("cpu_s", "elapsed_s", "peak_bytes")
+                           if (k, entry["status"], entry[k]) != ("peak_bytes", "stopped", None))):
             problems.append(f"ledger: {entry['phase']} {entry['status']}: impossible use")
             return problems
         for i, name in enumerate(("attempts", "cpu_s", "elapsed_s")):
@@ -862,7 +863,7 @@ def claims_006(data, mine):
     return out + [f"| 缺失 | {mine['missing']} |", *use_rows(data["006-ledger.json"])]
 
 
-CHECKS = {"EXP-002": check_002, "EXP-003": check_003, "EXP-004": check_004}
+CHECKS = {"EXP-002": check_002, "EXP-003": check_003, "EXP-004": check_004, "EXP-005": check_005}
 
 
 # ---- files, history, ledger and replay ----
@@ -989,7 +990,7 @@ def main(args):
             options[option] = args[at + 1]
             del args[at:at + 2]
     names = args or list(CHECKS)
-    if set(names) - set(CHECKS) or any(options.values()) and (len(names) != 1 or names == ["EXP-002"]):
+    if set(names) - set(CHECKS) or any(options.values()) and (len(names) != 1 or names[0] not in ("EXP-003", "EXP-004")):
         raise SystemExit(__doc__)
     failed = False
     for name in names:

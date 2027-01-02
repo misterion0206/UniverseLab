@@ -574,7 +574,7 @@ goal = "凍結精度、步長、誤差與硬體條件，比較步長減半後同
 accept = "保存原浮點狀態，區分位元、容差與統計一致。8 位畫面不可證實循環。"
 clauses = [
   { text = "保存原浮點狀態", task = "UL-037", proof = ["tests/test_field.py::test_checkpoint_and_restart_keep_raw_values"] },
-  { text = "區分位元、容差與統計一致", task = "UL-038", proof = ["tests/test_families.py::test_proposal_schedule_loss_resume_history", "docs/experiments/field-calibration.md"], missing = "位元與容差已有測試，統計一致要等 EXP-005 的正式結果" },
+  { text = "區分位元、容差與統計一致", task = "UL-038", proof = ["tests/test_families.py::test_proposal_schedule_loss_resume_history", "docs/experiments/field-calibration.md", "docs/experiments/005-results.md"] },
   { text = "8 位畫面不可證實循環", task = "UL-037", proof = ["tests/test_field.py::test_no_exact_cycle_and_no_quantized_or_broken_state"] },
 ]
 to = ["UL-037", "UL-038"]
