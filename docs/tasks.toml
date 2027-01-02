@@ -442,15 +442,15 @@ stage = "M3"
 track = "A"
 origin = "任務書 M3-C"
 depends = ["UL-037"]
-status = "planned"
-question = "現象在步長減半後是否仍在？"
-deliver = "凍結設計、公開表、報告"
+status = "active"
+question = "初態的粗細是否改變 1024 步後留有空間結構的比例？步長減半後答案是否相同？"
+deliver = "docs/experiments/005.md、005-panel.json、005-calibration.json、lab/exp005.py、lab/exp005_analysis.py、lab/tables.py，以及之後的公開表與報告"
 accept = "只用容差或統計重現等級陳述，獨立實作相符"
-falsify = "步長減半後結論反轉"
-budget = "由 UL-037 校準後凍結"
-tests = ""
-result = ""
-next = "等待 UL-037"
+falsify = "依 005.md 凍結的判準。兩種步長方向相反時歸因於數值方法"
+budget = "2700 CPU 秒、7200 秒、256 MiB、160 MiB，估計約 1810 CPU 秒"
+tests = "tests/test_exp005.py"
+result = "設計已凍結，尚未執行正式案例。獨立覆核七項已處理"
+next = "由凍結提交執行觀測與查證"
 commit = []
 
 [[task]]
