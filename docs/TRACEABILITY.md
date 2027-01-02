@@ -45,7 +45,7 @@
 | 006 | 已驗收 | [legacy_index.py](../lab/legacy_index.py) | [test_legacy_index.py](../tests/test_legacy_index.py) | 尚無 | ✓ 重跑兩次不重複建檔<br>✓ 已對應與待處理合計等於原始列數<br>✓ 舊入口能恢復 | UL-020 | 979aca6 | 無 |
 | 007 | 已驗收 | [evidence.py](../lab/evidence.py) | [test_evidence.py](../tests/test_evidence.py) | 尚無 | ✓ 同一世界可並列兩版量測<br>✓ 撤回解釋後原始記錄與歷史引用仍可查 | UL-020 | d2c8298 | 無 |
 | 008 | 已驗收 | [provenance.py](../lab/provenance.py) | [test_provenance.py](../tests/test_provenance.py) | 尚無 | ✓ 從任一樣本反查來源、用途與版本<br>✓ 來源不明者隔離<br>✓ 校準圖不計入發現 | UL-020 | 81c75f1 | 無 |
-| 009 | 進行中 | [resume.py](../tools/resume.py) | [test_history.py](../tests/test_history.py) | 尚無 | ✓ 刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗<br>✓ 新對話找得到下一步 | UL-020<br>UL-043 | 9dc2b22 | UL-074 EXP-005 公布後用新題目做第三版空白接手 |
+| 009 | 進行中 | [resume.py](../tools/resume.py) | [test_history.py](../tests/test_history.py) | 尚無 | ✓ 刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗<br>✓ 新對話找得到下一步 | UL-020<br>UL-043 | 9dc2b22 | UL-074 執行第三版空白接手並公布評分要點 |
 | 010 | 已驗收 | [plans.py](../lab/plans.py) | [test_plans.py](../tests/test_plans.py) | 尚無 | ✓ 重試不新增獨立樣本<br>✓ 舊作業沿用舊期限<br>✓ 修改播放設定不影響狀態 | UL-020 | 18b0ee2 | 無 |
 | 011 | 已驗收 | [windows.py](../lab/windows.py) | [test_windows.py](../tests/test_windows.py) | 尚無 | ✓ 每案正好停在目標步<br>✓ 重啟與不中斷版本共同前綴相同<br>✓ 無前幀時不捏造數值 | UL-020 | d49ac0c | 無 |
 | 012 | 已驗收 | [activity.py](../lab/activity.py) | [test_activity.py](../tests/test_activity.py) | [universe_observations.csv](../reference/universe_observations.csv) | ✓ 用舊面板獨立複查 504 筆差異、9 筆跨過 5% 的事後分析<br>✓ 若不同先解釋差異<br>✓ 不改原 CSV | UL-020 | 90d257f | 無 |
@@ -83,8 +83,8 @@
 | 024 | 已驗收 | [exp002_batch.py](../lab/exp002_batch.py)<br>[exp002_export.py](../lab/exp002_export.py) | [test_exp002_batch.py](../tests/test_exp002_batch.py) | [002-observe.csv](../docs/experiments/002-observe.csv) | ✓ 256 條皆有去向<br>✓ 重試不重複計數<br>✓ 提前中止保留理由<br>✓ 不能當完整陰性 | UL-028 | 633f8f4 | 無 |
 | 025 | 已驗收 | [exp002_verify.py](../lab/exp002_verify.py) | [test_exp002_verify.py](../tests/test_exp002_verify.py) | [002-verify.csv](../docs/experiments/002-verify.csv) | ✓ 32 個預選案例都有驗證結果<br>✓ 差異先隔離<br>✓ 同引擎重跑不冒充獨立驗證 | UL-028<br>UL-043 | 2cb5414<br>72674c5 | 無 |
 | 026 | 已驗收 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-analysis.json](../docs/experiments/002-analysis.json) | ✓ 分母為零標無法估計<br>✓ 結果能重算<br>✓ 零新增亦可交付<br>✓ 未完成案例單列 | UL-028 | 735bd13 | 無 |
-| 027 | 進行中 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-results.md](../docs/experiments/002-results.md) | ✓ 每個數字可回查<br>✓ 故意加入的錯誤引用能被辨識<br>✓ 缺模型仍能產出報告<br>✓ 未實測角色標未驗 | UL-028<br>UL-043 | 7836fb9<br>be15ebd | UL-074 EXP-005 公布後用新題目做第三版空白接手 |
-| 028 | 進行中 | 尚無 | 尚無 | [M2-ACCEPTANCE.md](../docs/M2-ACCEPTANCE.md)<br>[002-results.md](../docs/experiments/002-results.md) | ✗ 空白對話能從交接解釋結論限制（UL-074，試過一次，少寫一項限制，依固定條件未通過）<br>✓ 提出一個有證據的 M3 單因子問題 | UL-028<br>UL-043 | 649f4f0 | UL-074 EXP-005 公布後用新題目做第三版空白接手 |
+| 027 | 進行中 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-results.md](../docs/experiments/002-results.md) | ✓ 每個數字可回查<br>✓ 故意加入的錯誤引用能被辨識<br>✓ 缺模型仍能產出報告<br>✓ 未實測角色標未驗 | UL-028<br>UL-043 | 7836fb9<br>be15ebd | UL-074 執行第三版空白接手並公布評分要點 |
+| 028 | 進行中 | 尚無 | 尚無 | [M2-ACCEPTANCE.md](../docs/M2-ACCEPTANCE.md)<br>[002-results.md](../docs/experiments/002-results.md) | ✗ 空白對話能從交接解釋結論限制（UL-074，試過一次，少寫一項限制，依固定條件未通過）<br>✓ 提出一個有證據的 M3 單因子問題 | UL-028<br>UL-043 | 649f4f0 | UL-074 執行第三版空白接手並公布評分要點 |
 
 ## M3
 
