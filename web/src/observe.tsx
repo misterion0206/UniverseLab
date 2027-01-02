@@ -9,16 +9,18 @@ function Cases({open}:{open:(s:Source,add:boolean)=>void}){
   const list=usePoll<any[]>("/api/history/experiments",10000)
   const [name,N]=useState(""),[find,F]=useState(""),[cases,C]=useState<any[]>([]),[key,K]=useState("")
   const [after,A]=useState(""),[error,E]=useState<string|null>(null),[follow,W]=useState(false)
+  const [busy,B]=useState(false)
   const chosen=list.data?.find(e=>e.id===name)
   useEffect(()=>{if(!name&&list.data?.length)N(list.data[list.data.length-1].id)},[list.data])
   useEffect(()=>{A("")},[name,find])
   useEffect(()=>{
     if(!name)return
     const c=new AbortController()
-    C([]);K("");E(null)
+    C([]);K("");E(null);B(true)
     get(`/api/history/experiments/${name}?find=${encodeURIComponent(find)}&after=${encodeURIComponent(after)}`,c.signal)
       .then(rows=>{C(rows);K(rows.find((r:any)=>r.status!=="unobserved")?.key??"")})
       .catch(e=>{if(!c.signal.aborted)E(why(e))})
+      .finally(()=>{if(!c.signal.aborted)B(false)})
     return ()=>c.abort()
   },[name,find,after,chosen?.ledger?.observed])
   const latest=chosen?.ledger?.latest
@@ -32,7 +34,7 @@ function Cases({open}:{open:(s:Source,add:boolean)=>void}){
       </select>
       <input type="search" aria-label="搜尋案例" placeholder="案例、規則或種子" value={find} onChange={e=>F(e.target.value)}/>
       <select aria-label="案例" value={key} onChange={e=>K(e.target.value)}>
-        {!cases.length&&<option value="">沒有符合的案例</option>}
+        {!cases.length&&<option value="">{busy?"讀取中":error?"讀取失敗":"沒有符合的案例"}</option>}
         {cases.map(c=><option key={c.key} value={c.key} disabled={c.status==="unobserved"}>
           {c.key}　{CASE_STATE[c.status]}{c.first_repeat?`　第 ${c.first_repeat} 步重複`:""}</option>)}
       </select>

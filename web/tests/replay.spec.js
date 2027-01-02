@@ -25,7 +25,7 @@ const openCase=async(page,experiment,key,add=false)=>{
   const picker=page.getByRole('region',{name:'研究案例'})
   await picker.getByLabel('實驗').selectOption(experiment)
   await picker.getByLabel('搜尋案例').fill(key)
-  await expect(picker.getByLabel('案例',{exact:true})).toHaveValue(key)
+  await expect(picker.getByLabel('案例',{exact:true})).toHaveValue(key,{timeout:20000})   // The first read checks the whole published table.
   await picker.getByRole('button',{name:add?'加入比較':'觀看',exact:true}).click()
 }
 const pictures=page=>page.locator('canvas').evaluateAll(all=>all.map(c=>c.dataset.frame))
