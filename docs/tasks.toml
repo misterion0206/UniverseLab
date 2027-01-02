@@ -1095,15 +1095,15 @@ stage = "M3"
 track = "B R1"
 origin = "原案 UL-027、UL-028 未驗部分"
 depends = ["UL-032"]
-status = "planned"
+status = "active"
 question = "外部協作者能否找出假引用，新對話能否只靠交接接手？"
-deliver = "去識別證據包、錯誤引用題組、模板報告、接手紀錄"
+deliver = "lab/packet.py、docs/collaboration/R1-PROTOCOL.md：去識別證據包、植入錯誤的題組、模板報告、接手試驗與結果"
 accept = "植入的錯誤引用與數字全部被查出。拿掉模型時模板仍能產出報告。新對話只讀版本庫即可說出結論限制與下一步。現成模型的表現不算自研成果"
 falsify = "任一假引用通過，或接手時需要聊天紀錄"
 budget = "既有訂閱與本機，不新增費用"
-tests = ""
-result = ""
-next = "準備證據包與植入錯誤清單"
+tests = "tests/test_packet.py"
+result = "程式能找出全部植入的錯數字、假引用與資料缺口。AI 協作者與空白接手的試驗做法已固定，尚未執行"
+next = "依固定做法執行核對、提案、反證與空白接手試驗"
 commit = []
 
 [[task]]
