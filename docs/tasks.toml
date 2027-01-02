@@ -666,9 +666,9 @@ deliver = "實驗登錄、檢索"
 accept = "對改寫與近似條件的查詢，勝過關鍵字比對與隨機基準，回傳可查來源"
 falsify = "把不同條件的實驗判為重複，或漏掉完全相同者"
 budget = "CPU 離線"
-tests = "tests/test_memory.py、tools/memory_check.py"
+tests = "tests/test_memory.py、tests/test_duplicates.py、tools/memory_check.py"
 result = "第一次考試未通過：p = 0.057，漏認 15 個相同實驗"
-next = "以可執行規格比對相同實驗，另出新題重考"
+next = "另出分層新題，重考自由問句檢索"
 commit = []
 
 [[task]]
