@@ -680,7 +680,7 @@ goal = "另取新規則與新初態，小面板全程觀察，不依分數提前
 accept = "能計算真正漏失數，評估面板與調參資料不混用。"
 clauses = [
   { text = "能計算真正漏失數", task = "UL-048", proof = [] },
-  { text = "評估面板與調參資料不混用", task = "UL-046", proof = [] },
+  { text = "評估面板與調參資料不混用", task = "UL-046", proof = ["tests/test_early.py::test_sealed_panels_are_refused", "tests/test_early.py::test_parts_follow_the_panels_and_share_no_family", "tests/test_panels.py::test_a_selector_cannot_ask_for_a_held_out_rule"] },
 ]
 to = ["UL-046", "UL-048"]
 relation = "拆分"
@@ -702,9 +702,9 @@ clauses = [
 to = ["UL-044", "UL-045"]
 relation = "拆分"
 note = "對照組在 UL-044，局部結構與資訊傳遞在 UL-045。"
-code = []
-tests = []
-evidence = []
+code = ["lab/world_measure.py", "lab/descriptors2.py", "lab/transfer2.py"]
+tests = ["tests/test_world_measure.py", "tests/test_descriptors2.py", "tests/test_transfer2.py"]
+evidence = ["docs/descriptors/RESULT-3.md", "docs/descriptors/RESULT-2.md", "docs/descriptors/INFLUENCE-RESULT-2.md"]
 
 [[origin]]
 id = "UL-040"
@@ -755,9 +755,9 @@ clauses = [
 to = ["UL-046"]
 relation = "合併"
 note = "與原案 038 的面板部分合併。現行表原先漏列抽查下限與面板退役，已補進驗收。"
-code = []
-tests = []
-evidence = []
+code = ["lab/panels.py"]
+tests = ["tests/test_panels.py"]
+evidence = ["docs/panels/PROTOCOL.md"]
 
 [[origin]]
 id = "UL-043"

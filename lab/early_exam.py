@@ -17,8 +17,9 @@ from . import batch, early, network
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "docs/early"
 SETTINGS = FOLDER / "settings.json"
-GRID = [(hidden, decay) for hidden in (8, 16, 32) for decay in (.003, .01, .03, .1)]
+GRID = [(hidden, decay) for hidden in (64, 128, 256) for decay in (.001, .003, .01)]
 TUNING_SEEDS, SEEDS, DRAWS = (101, 102, 103), (1, 2, 3, 4, 5), 2000
+FEWEST = 100             # Repeating and not repeating test worlds needed for any verdict.
 OPPONENTS = ("base rate", "fixed rule", "logistic", "nearest", "trees")
 WITHOUT = {"without path": ("rule", "shape"), "without rule": ("shape", "path")}
 
@@ -99,11 +100,14 @@ def examine(train, test, groups, settings):
     bounds, single = interval(gap, groups), [early.loss(p, Y) for p in each]
     out["verdict"] = dict(
         rival=rival, gap=float(gap.mean()), interval=bounds,
-        better=bounds[1] < 0 and all(v < out[rival]["log_loss"] for v in single),
+        # The rival may be poor on the test, so every start must beat every opponent.
+        better=bounds[1] < 0 and max(single) < min(out[n]["log_loss"] for n in OPPONENTS),
         telling_columns=telling(x, y),
         broken_training=min(false) < out["base rate"]["log_loss"] - .01)    # Says nothing about leaking features.
     out["rows"] = dict(train=len(y), train_repeated=int(y.sum()), test=len(Y), test_repeated=int(Y.sum()),
                        test_families=len(set(groups)))
+    if min(Y.sum(), (1 - Y).sum()) < FEWEST:
+        out["verdict"]["better"] = None              # Too few of one kind. No promotion either way.
     return out
 
 
@@ -116,7 +120,7 @@ if __name__ == "__main__":
             train=[len(y), int(y.sum()), len(set(g))], develop=[len(Y), int(Y.sum()), len(set(G))]))
         SETTINGS.write_text(json.dumps(found, indent=1) + "\n", encoding="ascii", newline="\n")
         print(json.dumps(found, indent=1))
-    else:
+    else:                                            # PANEL, PANEL-seeds or starts.
         fixed()
         X, Y, G, _ = early.examples(sys.argv[2])
         with open(FOLDER / f"result-{sys.argv[2]}.json", "x", encoding="ascii", newline="\n") as file:    # Once only.

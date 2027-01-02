@@ -29,18 +29,24 @@ def gradient(w, x, y, decay):
     return [x.T @ back + decay * w[0], back.sum(0), h.T @ error + decay * w[2], np.array([error.sum()])]
 
 
-def train(x, y, hidden=16, decay=.01, seed=0, steps=1500, rate=.01):
-    """Adam on all rows at once, a fixed number of steps. Returns a guesser with its history and digest."""
+def train(x, y, hidden=64, decay=.003, seed=0, epochs=100, size=256, rate=.003):
+    """Adam on small shuffled batches, step length falling to zero. Returns a guesser with its digest."""
     fix = scale(x)
-    a, w = fix(x), begin(x.shape[1], hidden, seed)
+    a, w, order = fix(x), begin(x.shape[1], hidden, seed), np.random.default_rng([seed, 1])
+    size = min(size, len(y))
+    each, t = len(y) // size, 0
     first, second, history = [np.zeros_like(v) for v in w], [np.zeros_like(v) for v in w], []
-    for t in range(1, steps + 1):
-        if t % 100 == 1:
+    for epoch in range(epochs):
+        if epoch % 10 == 0:
             history.append(objective(w, a, y, decay))
-        for i, g in enumerate(gradient(w, a, y, decay)):
-            first[i] = .9 * first[i] + .1 * g
-            second[i] = .999 * second[i] + .001 * g * g
-            w[i] = w[i] - rate * (first[i] / (1 - .9 ** t)) / (np.sqrt(second[i] / (1 - .999 ** t)) + 1e-8)
+        mixed = order.permutation(len(y))
+        for b in range(each):
+            rows, t = mixed[b * size:(b + 1) * size], t + 1
+            length = rate / 2 * (1 + np.cos(np.pi * t / (each * epochs)))
+            for i, g in enumerate(gradient(w, a[rows], y[rows], decay)):
+                first[i] = .9 * first[i] + .1 * g
+                second[i] = .999 * second[i] + .001 * g * g
+                w[i] = w[i] - length * (first[i] / (1 - .9 ** t)) / (np.sqrt(second[i] / (1 - .999 ** t)) + 1e-8)
     history.append(objective(w, a, y, decay))
 
     def guess(z):

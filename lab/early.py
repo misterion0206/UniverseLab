@@ -69,12 +69,13 @@ def start(row):
 
 def examples(which):
     """Rows of one part: (features, answers, family of each row, keys). Panel rows need an opened panel."""
-    if which in panels.sealed():
+    if which.split("-")[0] in panels.sealed():
         raise PermissionError(f"{which} stays closed until its design is committed and the opening recorded")
     x, y, groups, keys = [], [], [], []
     for name in OPEN if which in ("train", "develop") else (f"early/{which}.csv",):
         with open(DOCS / name, encoding="utf-8", newline="") as file:
-            lines = [r for r in csv.DictReader(file) if r.get("status", "done") == "done" and part(r["rule"]) == which]
+            lines = [r for r in csv.DictReader(file) if r.get("status", "done") == "done"
+                     and part(r["rule"]) == ("train" if which == "starts" else which.split("-")[0])]
         if which in ("train", "develop"):
             panels.for_choice(r["rule"] for r in lines)
         for row in lines:
@@ -133,20 +134,24 @@ def logistic(x, y, penalty=1.0):
     return lambda z: 1 / (1 + np.exp(-np.c_[np.ones(len(z)), fix(z)] @ w))
 
 
-def nearest(x, y, k=15):
+def nearest(x, y, k=15, part=500):
     fix, rate = scale(x), float(y.mean())
     a = fix(x)
+    own = (a ** 2).sum(1)
 
     def guess(z):
-        far = ((fix(z)[:, None] - a[None]) ** 2).sum(2)
-        near = np.argsort(far, 1, kind="stable")[:, :k]
-        return (y[near].sum(1) + 2 * rate) / (k + 2)        # Two rows' worth of the base rate.
+        out = []
+        for b in np.array_split(fix(z), max(1, len(z) // part)):
+            far = own - 2 * b @ a.T                    # The square of b itself does not change the order.
+            near = np.argpartition(far, k - 1, 1)[:, :k]
+            out.append((y[near].sum(1) + 2 * rate) / (k + 2))      # Two rows' worth of the base rate.
+        return np.concatenate(out)
     return guess
 
 
-def trees(x, y, setting=(100, 3), rate=.1, leaf=10):
+def trees(x, y, setting=(100, 3, .1), leaf=10):
     """Boosted trees on log loss, written here. Splits are tried at up to 15 quantiles of a column."""
-    rounds, depth = setting
+    rounds, depth, rate = setting
     edges = [np.unique(np.quantile(c, np.linspace(0, 1, 17)[1:-1])) for c in x.T]
     width = 16
     place = np.stack([np.searchsorted(e, c, "left") for e, c in zip(edges, x.T)], 1)    # x <= edge k when place <= k.
@@ -185,7 +190,8 @@ def trees(x, y, setting=(100, 3), rate=.1, leaf=10):
 
 OPPONENTS = {"base rate": (base_rate, (None,)), "fixed rule": (fixed_rule, (None,)),
              "logistic": (logistic, (.3, 1, 3, 10, 30, 100, 300)), "nearest": (nearest, (5, 10, 15, 25, 50)),
-             "trees": (trees, [(n, d) for d in (2, 3, 4, 5) for n in (50, 100, 200)])}
+             "trees": (trees, [(200, 4, .1), (300, 5, .05), (400, 4, .05), (600, 5, .03), (300, 6, .05),
+                               (600, 6, .03)])}
 
 
 def loss(p, y):
@@ -197,7 +203,9 @@ def score(p, y):
     """Log loss, squared error, and the chance that a repeating world is ranked above another."""
     order = np.sort(p[y == 0])
     above = (np.searchsorted(order, p[y == 1], "left") + np.searchsorted(order, p[y == 1], "right")) / 2
-    return dict(log_loss=loss(p, y), squared=float(((p - y) ** 2).mean()), ranked=float(above.mean() / len(order)))
+    said = p >= .5
+    return dict(log_loss=loss(p, y), squared=float(((p - y) ** 2).mean()), ranked=float(above.mean() / len(order)),
+                found=float(said[y == 1].mean()), false_alarms=float(said[y == 0].mean()))
 
 
 def calibration(p, y, bins=10):

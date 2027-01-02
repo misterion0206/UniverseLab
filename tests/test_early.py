@@ -40,16 +40,18 @@ class WhatAPredictorMaySeeTests(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 early.examples(name)
             with self.assertRaises(PermissionError):
-                early_data.make(name, 1, io.StringIO())
+                early_data.make(name, 0, 1, io.StringIO())
 
     def test_new_worlds_come_from_unseen_rules_of_their_side(self):
         drawn = early_data.cases("open", 5)
         self.assertEqual(drawn, early_data.cases("open", 5))
         self.assertEqual(panels.unseen({c["rule"] for c in drawn}, "open").__len__(), 5)
         out = io.StringIO()
-        early_data.make("open", 1, out)
+        told = early_data.make("open", 2, 10, out)
         rows = list(csv.DictReader(io.StringIO(out.getvalue())))
-        self.assertEqual(len(rows), 3)
+        self.assertEqual(told["worlds"], 24)
+        self.assertEqual(len(rows) + told["repeated_by_cut"], 24)
+        self.assertTrue(rows)
         for row in rows:                       # Two implementations give the same answer.
             self.assertEqual(early_data.again(row), [row[c] for c in early_data.ANSWER])
 
@@ -74,9 +76,9 @@ class LearnerTests(unittest.TestCase):
 
     def test_same_seed_same_weights_and_it_learns_what_a_line_cannot(self):
         x = self.x[:, :4]
-        a, b = (network.train(x, self.y, 8, .001, 5) for _ in range(2))
+        a, b = (network.train(x, self.y, 16, .0001, 5, epochs=400, size=64, rate=.01) for _ in range(2))
         self.assertEqual(a.sha256, b.sha256)
-        self.assertNotEqual(a.sha256, network.train(x, self.y, 8, .001, 6, steps=1).sha256)
+        self.assertNotEqual(a.sha256, network.train(x, self.y, 16, .0001, 6, epochs=1).sha256)
         self.assertLess(early.loss(a(x), self.y), .2)
         self.assertGreater(early.loss(early.logistic(x, self.y)(x), self.y), .6)
 
@@ -85,7 +87,7 @@ class LearnerTests(unittest.TestCase):
         plain = early.loss(early.base_rate(self.x, y)(self.x), y)
         for name in ("logistic", "nearest", "trees"):
             fit, choices = early.OPPONENTS[name]
-            p = (fit(self.x, y, (5, 3)) if name == "trees" else fit(self.x, y, choices[0]))(self.x)
+            p = (fit(self.x, y, (5, 3, .1)) if name == "trees" else fit(self.x, y, choices[0]))(self.x)
             self.assertTrue(((p >= 0) & (p <= 1)).all())
             self.assertLess(early.loss(p, y), plain)
 

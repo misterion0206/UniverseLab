@@ -15,7 +15,7 @@ class ExamTests(unittest.TestCase):
         cls.x = rng.normal(size=(500, 100))
         cls.groups = np.repeat(np.arange(100), 5)
         cls.plain = {n: dict(develop_loss=1, choice=early.OPPONENTS[n][1][0]) for n in E.OPPONENTS}
-        cls.plain["trees"]["choice"] = (3, 3)
+        cls.plain["trees"]["choice"] = (3, 3, .1)
         cls.plain["logistic"]["develop_loss"] = .5
 
     def verdict(self, y):
@@ -26,7 +26,13 @@ class ExamTests(unittest.TestCase):
     def test_noise_is_never_called_better(self):
         found = self.verdict((np.random.default_rng(5).random(500) < .4).astype(float))
         self.assertEqual(found["verdict"]["rival"], "logistic")
-        self.assertFalse(found["verdict"]["better"])
+        self.assertLess(found["verdict"]["gap"], 0)      # Less bad than an overfitted rival is not enough.
+        self.assertIs(found["verdict"]["better"], None)  # 200 test rows hold fewer than 100 repeats.
+        keep, E.FEWEST = E.FEWEST, 10
+        try:
+            self.assertIs(self.verdict((np.random.default_rng(5).random(500) < .4).astype(float))["verdict"]["better"], False)
+        finally:
+            E.FEWEST = keep
         self.assertEqual(len(found["network"]["each"]), 5)
         self.assertEqual(len({n["sha256"] for n in found["network"]["each"]}), 5)
 
