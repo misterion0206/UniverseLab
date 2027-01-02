@@ -96,7 +96,7 @@
 | 030 | **抽出共用引擎界面**<br>統一版本解析、初始化、轉移、編碼與解碼，保留各模型的專屬狀態。 | UL-033<br>UL-034 | 拆分 | 033 lab/worlds.py、lab/volume.py、reference/volume_reference.py、tests/test_worlds.py<br>034 lab/batch.py、lab/trace.py、tests/test_batch.py | 拆成法則介面與批次執行器。非矩陣狀態與隱藏狀態要到 UL-037、UL-039 才能驗。 |
 | 031 | **接通 3D 離散研究**<br>擴充正式生成、排程、快照和切片重演，核對 26 鄰域與角落。 | UL-033<br>UL-035<br>UL-036 | 拆分 | 033 lab/worlds.py、lab/volume.py、reference/volume_reference.py、tests/test_worlds.py<br>035 docs/experiments/004.md、004-panel.json、004-calibration.json、lab/exp004.py、lab/exp004_analysis.py<br>036 docs/experiments/004-results.md、004-results.csv、004-ledger.json、004-analysis.json、reference/exp004_recheck.py | 拆成工程接通、實驗設計與正式研究。切片畫面見 UL-041。 |
 | 032 | **接通連續場研究**<br>凍結精度、步長、誤差與硬體條件，比較步長減半後同一物理時間。 | UL-037<br>UL-038 | 拆分 | 037 lab/field.py、lab/field_calibration.py、reference/field_reference.py、docs/experiments/field-calibration.md<br>038 docs/experiments/005.md、005-panel.json、005-calibration.json、lab/exp005.py、lab/exp005_analysis.py、lab/tables.py，以及之後的公開表與報告 | 拆成法則與誤差量測、正式研究。 |
-| 033 | **接通圖結構研究**<br>保存生成器、拓樸與節點狀態，測節點置換及還原。 | UL-039<br>UL-040 | 拆分 | 039 lab/graph.py、reference/graph_reference.py<br>040 凍結設計、公開表、報告 | 拆成規格與恢復、正式研究。 |
+| 033 | **接通圖結構研究**<br>保存生成器、拓樸與節點狀態，測節點置換及還原。 | UL-039<br>UL-040 | 拆分 | 039 lab/graph.py、reference/graph_reference.py<br>040 docs/experiments/006.md、006-panel.json、006-calibration.json、lab/exp006.py、lab/exp006_analysis.py，以及之後的公開表與報告 | 拆成規格與恢復、正式研究。 |
 | 034 | **加入即時跟隨與返回最新**<br>顯示最新提交步、查看步、延遲與斷線狀態，分開畫面暫停和研究暫停。 | UL-041 | 合併 | 041 唯讀 API、即時跟隨、暫停、回到最新、時間軸、3D 切片 | 與原案 035 合併。 |
 | 035 | **移除示範畫面的固定步數**<br>按真實期限選比較錨點，顯示原版與後算報告、精度和資料缺口。 | UL-041 | 合併 | 041 唯讀 API、即時跟隨、暫停、回到最新、時間軸、3D 切片 | 與原案 034 合併。現行表原先漏列第 16、46 步範例與兩版報告並列，已補進驗收。 |
 | 036 | **實測 R2 本機模型**<br>讓真實本機模型旁路提案，測離線、格式錯誤、逾時、缺模型與回退。 | UL-075 | 缺失 | 075 旁路提案紀錄、故障測試、報告 | 現行表原先沒有對應項，補為 UL-075。 |
@@ -110,7 +110,7 @@
 | 030 | 已驗收 | [worlds.py](../lab/worlds.py)<br>[batch.py](../lab/batch.py)<br>[trace.py](../lab/trace.py) | [test_worlds.py](../tests/test_worlds.py)<br>[test_batch.py](../tests/test_batch.py) | 尚無 | 原 2D 基準不變，非矩陣狀態可接入，隱藏狀態能恢復。 | UL-043 | 72674c5<br>72674c5 | 無 |
 | 031 | 已驗收 | [volume.py](../lab/volume.py)<br>[volume_reference.py](../reference/volume_reference.py) | [test_worlds.py](../tests/test_worlds.py) | 尚無 | 兩種形狀共用流程，3D 逐格參照通過，旋轉和切片不改世界。 | UL-043 | 72674c5<br>d044a4c<br>1f8aa47 | 無 |
 | 032 | 進行中 | 尚無 | 尚無 | 尚無 | 保存原浮點狀態，區分位元、容差與統計一致。8 位畫面不可證實循環。 | UL-043 | 尚無 | UL-037 通過 CI 並整合後改為完成<br>UL-038 由凍結提交執行觀測與查證 |
-| 033 | 進行中 | 尚無 | 尚無 | 尚無 | 映回原編號得到相同轉移，布局不影響法則，斷點可續算。 | UL-043 | 尚無 | UL-039 通過 CI 並整合後改為完成<br>UL-040 等待 UL-039 |
+| 033 | 進行中 | 尚無 | 尚無 | 尚無 | 映回原編號得到相同轉移，布局不影響法則，斷點可續算。 | UL-043 | 尚無 | UL-039 通過 CI 並整合後改為完成<br>UL-040 EXP-005 完成後，由凍結提交執行觀測與查證 |
 | 034 | 未開始 | 尚無 | 尚無 | 尚無 | 回看再返回最新不倒退作業。斷線不顯示假即時，所有模型可查歷史。 | UL-043 | 尚無 | UL-041 由 archive_reader 提供四類的區段讀取 |
 | 035 | 未開始 | 尚無 | 尚無 | 尚無 | 短窗口與長窗口均不越界，第 16、46 步範例仍可重現。 | UL-043 | 尚無 | UL-041 由 archive_reader 提供四類的區段讀取 |
 | 036 | 未開始 | 尚無 | 尚無 | 尚無 | 至少一輪真實模型提案到報告可查。模板替代只算韌性通過，原模型仍標未驗。 | UL-043 | 尚無 | UL-075 確認主機已有的本機模型 |

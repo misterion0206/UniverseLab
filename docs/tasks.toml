@@ -478,15 +478,15 @@ stage = "M3"
 track = "A"
 origin = "任務書 M3-D"
 depends = ["UL-039"]
-status = "planned"
+status = "active"
 question = "在相同節點數與邊數下，連接方式是否改變重複行為？"
-deliver = "凍結設計、公開表、報告"
+deliver = "docs/experiments/006.md、006-panel.json、006-calibration.json、lab/exp006.py、lab/exp006_analysis.py，以及之後的公開表與報告"
 accept = "保留度分布的重接對照，獨立實作相符"
-falsify = "差異在重接對照中同樣出現"
-budget = "由 UL-039 校準後凍結"
-tests = ""
-result = ""
-next = "等待 UL-039"
+falsify = "依 006.md 凍結的判準。主要比較方向相反，或重接與規則格子沒有差別"
+budget = "3600 CPU 秒、10800 秒、256 MiB、384 MiB，估計約 1950 CPU 秒"
+tests = "tests/test_exp006.py"
+result = "設計已凍結，尚未執行正式案例。獨立覆核五項已處理"
+next = "EXP-005 完成後，由凍結提交執行觀測與查證"
 commit = []
 
 [[task]]
