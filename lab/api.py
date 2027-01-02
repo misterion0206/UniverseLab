@@ -13,6 +13,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from . import observatory, research_view
 from .engine import FIELD, GRAPH, VOLUME, VERSION, World, graph, replay
 from .research import observe, research_card
 from .verify import REFERENCE
@@ -88,6 +89,14 @@ def trace(key: str):
             return history(World(**rows[0]))
     raise HTTPException(404, "No completed world with this id")
 
+
+def ledger_roots():
+    more = os.getenv("UNIVERSELAB_LEDGERS", "")
+    return [DATA, *[Path(p) for p in more.split(os.pathsep) if p]]
+
+
+app.include_router(observatory.build(lambda: DATA, ledger_roots))
+app.include_router(research_view.build(lambda: DATA, ledger_roots))
 
 dist = ROOT / "web" / "dist"
 if dist.is_dir():

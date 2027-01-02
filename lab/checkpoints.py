@@ -38,16 +38,14 @@ def _digest(law, job, attempt, tick, raw):
     return sha256(header + raw).hexdigest()
 
 
-def recover(db, job):
-    run = plans.latest(db, job)
-    spec, plan = plans.read_plan(db, job)
-    if not 0 <= run.tick <= plan.end:
-        raise ValueError("Invalid progress")
-    law = worlds.law(spec)
+def nearest(db, job, law, tick):
+    """Last intact committed state at or before tick. Birth when none is left."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='checkpoints'").fetchone():
+        return 0, law.initial()
     folder = directory(db)
     rows = db.execute("""SELECT c.tick,c.attempt,c.digest FROM checkpoints c
         JOIN progress p USING(job,attempt,tick)
-        WHERE c.job=? AND c.tick BETWEEN 1 AND ? ORDER BY c.tick DESC""", (job, run.tick))
+        WHERE c.job=? AND c.tick BETWEEN 1 AND ? ORDER BY c.tick DESC""", (job, tick))
     for base, attempt, digest in rows:
         if not isinstance(digest, str) or len(digest) != 64 or not all(
                 c in "0123456789abcdef" for c in digest):
@@ -58,11 +56,17 @@ def recover(db, job):
         except OSError:
             continue
         if len(raw) == law.size and _digest(law, job, attempt, base, raw) == digest:
-            state = law.decode(raw)
-            break
-    else:
-        base = 0
-        state = law.initial()
+            return base, law.decode(raw)
+    return 0, law.initial()
+
+
+def recover(db, job):
+    run = plans.latest(db, job)
+    spec, plan = plans.read_plan(db, job)
+    if not 0 <= run.tick <= plan.end:
+        raise ValueError("Invalid progress")
+    law = worlds.law(spec)
+    base, state = nearest(db, job, law, run.tick)
     for _ in range(base, run.tick):
         state = law.step(state)
     raw = law.encode(state)

@@ -1,11 +1,13 @@
 """Read-only, keyset-paged observation history. No frame cache or worker calls."""
 from contextlib import closing, contextmanager
-from itertools import islice
 from pathlib import Path
 import sqlite3
 
+from .checkpoints import nearest
 from .plans import latest, read_plan
-from .worlds import law, replay
+from .worlds import law
+
+SPAN = 32
 
 
 def initialize(db):
@@ -42,18 +44,28 @@ def page(db, *, after="", limit=30, world=None, experiment=None, engine=None, se
         if value is not None:
             filters.append(column + "=?")
             values.append(value)
-    query = """SELECT o.job,o.world,c.experiment,json_extract(CAST(o.spec AS TEXT),'$.engine') AS engine,
+    # An archive without proposals has no experiment names. Do not create the table.
+    chosen = db.execute("SELECT 1 FROM sqlite_master WHERE name='candidates'").fetchone()
+    if not chosen and experiment is not None:
+        return []
+    name, join = ("c.experiment", "LEFT JOIN candidates c ON o.job=c.id") if chosen else ("NULL", "")
+    query = f"""SELECT o.job,o.world,{name} AS experiment,
+               json_extract(CAST(o.spec AS TEXT),'$.engine') AS engine,
                json_extract(CAST(o.spec AS TEXT),'$.seed') AS seed,
                (SELECT tick FROM progress p WHERE p.job=o.job ORDER BY sequence DESC LIMIT 1) AS tick
-               FROM observations o LEFT JOIN candidates c ON o.job=c.id WHERE """
+               FROM observations o {join} WHERE """
     return [dict(row) for row in db.execute(query + " AND ".join(filters) +
                                             " ORDER BY o.job LIMIT ?", (*values, limit))]
 
 
-def frames(db, job, start, stop):
-    """Return at most 32 raw frames in [start, stop), through committed progress."""
-    if type(start) is not int or type(stop) is not int or start < 0 or not 1 <= stop-start <= 32:
+def interval(start, stop):
+    if type(start) is not int or type(stop) is not int or start < 0 or not 1 <= stop-start <= SPAN:
         raise ValueError("Invalid frame interval")
+
+
+def locate(db, job, start, stop):
+    """Everything needed to recompute [start, stop), so the database can be closed first."""
+    interval(start, stop)
     if stop > latest(db, job).tick + 1:
         raise ValueError("Beyond committed progress")
     try:
@@ -61,4 +73,20 @@ def frames(db, job, start, stop):
         world = law(spec)
     except (ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Cannot replay {job}: {exc}") from exc
-    return tuple(world.encode(a) for a in islice(replay(world, stop-1), start, stop))
+    return world, *nearest(db, job, world, start)
+
+
+def cut(world, base, state, start, stop):
+    """Raw frames of [start, stop) from any earlier state. Touches no database."""
+    for _ in range(base, start):
+        state = world.step(state)
+    out = [world.encode(state)]
+    for _ in range(start + 1, stop):
+        state = world.step(state)
+        out.append(world.encode(state))
+    return tuple(out)
+
+
+def frames(db, job, start, stop):
+    """Return at most 32 raw frames in [start, stop), through committed progress."""
+    return cut(*locate(db, job, start, stop), start, stop)
