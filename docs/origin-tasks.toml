@@ -600,7 +600,7 @@ relation = "拆分"
 note = "拆成規格與恢復、正式研究。"
 code = ["lab/graph.py", "reference/graph_reference.py"]
 tests = ["tests/test_graph.py"]
-evidence = ["docs/experiments/006.md"]
+evidence = ["docs/experiments/006.md", "docs/experiments/006-results.md"]
 
 [[origin]]
 id = "UL-034"

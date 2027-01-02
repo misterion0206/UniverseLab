@@ -863,7 +863,8 @@ def claims_006(data, mine):
     return out + [f"| 缺失 | {mine['missing']} |", *use_rows(data["006-ledger.json"])]
 
 
-CHECKS = {"EXP-002": check_002, "EXP-003": check_003, "EXP-004": check_004, "EXP-005": check_005}
+CHECKS = {"EXP-002": check_002, "EXP-003": check_003, "EXP-004": check_004, "EXP-005": check_005,
+          "EXP-006": check_006}
 
 
 # ---- files, history, ledger and replay ----

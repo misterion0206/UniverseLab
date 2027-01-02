@@ -485,8 +485,8 @@ accept = "保留度分布的重接對照，獨立實作相符"
 falsify = "依 006.md 凍結的判準。主要比較方向相反，或重接與規則格子沒有差別"
 budget = "3600 CPU 秒、10800 秒、256 MiB、384 MiB，估計約 1950 CPU 秒"
 tests = "tests/test_exp006.py"
-result = "設計已凍結，尚未執行正式案例。獨立覆核五項已處理"
-next = "EXP-005 完成後，由凍結提交執行觀測與查證"
+result = "主要與次要都支持：rewired 比 random 多 7.1 個百分點，比 lattice 多 9.5 個百分點。6144 例無缺失，第三份程式 0 處不符"
+next = "CI 通過並整合後驗收"
 commit = []
 
 [[task]]

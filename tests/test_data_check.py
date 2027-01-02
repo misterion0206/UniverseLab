@@ -164,7 +164,9 @@ def test_every_published_number_of_the_analysis_is_checked(name):
     ("EXP-004", "| 觀測 | 3456 | 288.56", "| 觀測 | 3456 | 285.66"),
     ("EXP-004", "+47 | +20 | +28", "+95 | 0 | 0"),
     ("EXP-005", "28／4／32", "28／3／33"), ("EXP-005", "| coarse | 57", "| coarse | 75"),
-    ("EXP-005", "總判定：支持", "總判定：未定")])
+    ("EXP-005", "總判定：支持", "總判定：未定"),
+    ("EXP-006", "69／17／426", "69／11／432"), ("EXP-006", "| 少一條邊 | 795", "| 少一條邊 | 759"),
+    ("EXP-006", "| 1024 | 0.0713", "| 1024 | 0.0731"), ("EXP-006", "| 週期 2 | 307", "| 週期 2 | 370")])
 def test_report_must_agree_with_the_table(name, old, new):
     file = f"{name[4:]}-results.md"
     data = dict(published(name))
@@ -300,3 +302,31 @@ def test_a_field_gap_is_not_a_negative():
                                                            "stream_sha256")} | dict(status="missing"))
     data["005-ledger.json"] = dict(data["005-ledger.json"])
     refuse("EXP-005", data, "analysis", "missing")
+
+
+def network_case(pick, what):
+    data = damaged("EXP-006", "006-results.csv")
+    row = next(r for r in data["006-results.csv"] if pick(r))
+    row.update(what(row))
+    return data, row["key"]
+
+
+@pytest.mark.parametrize("pick, what, column, reason", [
+    (lambda r: r["level"] == "rewired", dict(largest_degree="9"), "largest_degree", "eight neighbours"),
+    (lambda r: r["level"] == "lattice", dict(components="2"), "components", ""),
+    (lambda r: r["level"] == "random", dict(largest_degree="256"), "largest_degree", ""),
+    (lambda r: r["level"] == "lattice", dict(world="0" * 64), "world", "not the identity"),
+    (lambda r: r["level"] == "random", dict(topology_seed="5"), "topology_seed", ""),
+    (lambda r: r["one_edge_less"] == "", dict(one_edge_less="3"), "one_edge_less", "no controls"),
+    (lambda r: r["one_edge_less"] == "same", dict(one_edge_less="0"), "one_edge_less", ""),
+    (lambda r: r["repeated"] == "0", dict(repeated="1"), "repeated", "cycle columns"),
+    (lambda r: r["level"] == "random", dict(frames="1024"), "frames", "incomplete verification")])
+def test_impossible_networks_are_refused(pick, what, column, reason):
+    data, key = network_case(pick, lambda r: what)
+    refuse("EXP-006", data, key, column, reason)
+
+
+def test_a_believable_repeat_contradicts_the_network_analysis():
+    data, _ = network_case(lambda r: r["repeated"] == "0" and r["level"] == "rewired", lambda r: dict(
+        repeated="1", first_repeat="900", entry="100", period="800"))
+    refuse("EXP-006", data, "analysis", "detected")
