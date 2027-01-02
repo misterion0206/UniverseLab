@@ -7,11 +7,12 @@ const CASE_STATE:Record<string,string>={published:"已公布",recorded:"已觀�
 
 function Cases({open}:{open:(s:Source,add:boolean)=>void}){
   const list=usePoll<any[]>("/api/history/experiments",10000)
-  const [name,N]=useState(""),[find,F]=useState(""),[cases,C]=useState<any[]>([]),[key,K]=useState("")
+  const [picked,N]=useState(""),[find,F]=useState(""),[cases,C]=useState<any[]>([]),[key,K]=useState("")
   const [after,A]=useState(""),[error,E]=useState<string|null>(null),[follow,W]=useState(false)
   const [busy,B]=useState(false)
+  // The default is worked out, never stored. Storing it late could overwrite a choice made meanwhile.
+  const name=picked||(list.data?.length?list.data[list.data.length-1].id:"")
   const chosen=list.data?.find(e=>e.id===name)
-  useEffect(()=>{if(!name&&list.data?.length)N(list.data[list.data.length-1].id)},[list.data])
   useEffect(()=>{A("")},[name,find])
   useEffect(()=>{
     if(!name)return

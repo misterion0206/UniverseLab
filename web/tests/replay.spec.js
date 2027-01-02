@@ -25,7 +25,7 @@ const openCase=async(page,experiment,key,add=false)=>{
   const picker=page.getByRole('region',{name:'研究案例'})
   await picker.getByLabel('實驗').selectOption(experiment)
   await picker.getByLabel('搜尋案例').fill(key)
-  await expect(picker.getByLabel('案例',{exact:true})).toHaveValue(key,{timeout:20000})   // The first read checks the whole published table.
+  await expect(picker.getByLabel('案例',{exact:true})).toHaveValue(key)
   await picker.getByRole('button',{name:add?'加入比較':'觀看',exact:true}).click()
 }
 const pictures=page=>page.locator('canvas').evaluateAll(all=>all.map(c=>c.dataset.frame))
@@ -228,4 +228,20 @@ test('research context: sources, five questions, keyboard and narrow screen',asy
   await page.getByRole('button',{name:'播放'}).focus()
   await page.keyboard.press('Space')
   await expect(page.getByTestId('tick')).not.toHaveText('0')
+})
+
+test('a quick choice is not replaced by the default experiment',async ({page})=>{
+  await page.addInitScript(()=>{   // Choose in the very task that puts the list on the page.
+    new MutationObserver((_,watch)=>{
+      const select=document.querySelector('select[aria-label="實驗"]')
+      if(!select?.querySelector('option[value="EXP-004"]'))return
+      watch.disconnect()
+      select.value='EXP-004'
+      select.dispatchEvent(new Event('change',{bubbles:true}))
+    }).observe(document,{childList:true,subtree:true})
+  })
+  await page.goto('/')
+  const picker=page.getByRole('region',{name:'研究案例'})
+  await expect(picker.getByLabel('案例',{exact:true})).toHaveValue(/^R001-S1-/)
+  await expect(picker.getByLabel('實驗')).toHaveValue('EXP-004')
 })
