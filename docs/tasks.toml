@@ -667,8 +667,8 @@ accept = "對改寫與近似條件的查詢，勝過關鍵字比對與隨機基�
 falsify = "把不同條件的實驗判為重複，或漏掉完全相同者"
 budget = "CPU 離線"
 tests = "tests/test_memory.py、tools/memory_check.py"
-result = ""
-next = "打開測試題一次並公布"
+result = "第一次考試未通過：p = 0.057，漏認 15 個相同實驗"
+next = "以可執行規格比對相同實驗，另出新題重考"
 commit = []
 
 [[task]]

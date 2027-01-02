@@ -1,0 +1,356 @@
+{
+ "part": "test",
+ "questions": 64,
+ "hit": {
+  "memory": {
+   "1": 0.266,
+   "3": 0.375,
+   "5": 0.5
+  },
+  "words": {
+   "1": 0.094,
+   "3": 0.25,
+   "5": 0.281
+  },
+  "chance": {
+   "1": 0.0,
+   "3": 0.0,
+   "5": 0.0
+  }
+ },
+ "against_words": {
+  "equal": 50,
+  "worse": 3,
+  "better": 11,
+  "sign_p": 0.057373046875
+ },
+ "by_type": {
+  "paraphrase": "20/55",
+  "disambiguation": "4/9"
+ },
+ "unknown": {
+  "asked": 12,
+  "said_unknown": 1,
+  "wrongly_unknown": 0
+ },
+ "proposals": {
+  "same": {
+   "near": 10,
+   "same": 4,
+   "new": 5
+  },
+  "near": {
+   "near": 14
+  },
+  "new": {
+   "new": 9,
+   "near": 2
+  }
+ },
+ "proposal_errors": [
+  {
+   "id": "P01",
+   "expected": [
+    "same",
+    "EXP-001"
+   ],
+   "got": [
+    "near",
+    "EXP-001"
+   ],
+   "differ": [
+    "density",
+    "rules"
+   ]
+  },
+  {
+   "id": "P03",
+   "expected": [
+    "same",
+    "EXP-002"
+   ],
+   "got": [
+    "near",
+    "EXP-002"
+   ],
+   "differ": [
+    "rules",
+    "seeds"
+   ]
+  },
+  {
+   "id": "P05",
+   "expected": [
+    "same",
+    "EXP-003"
+   ],
+   "got": [
+    "near",
+    "EXP-003"
+   ],
+   "differ": [
+    "factor"
+   ]
+  },
+  {
+   "id": "P06",
+   "expected": [
+    "same",
+    "EXP-003"
+   ],
+   "got": [
+    "near",
+    "EXP-003"
+   ],
+   "differ": [
+    "levels",
+    "density",
+    "seeds"
+   ]
+  },
+  {
+   "id": "P07",
+   "expected": [
+    "same",
+    "EXP-003"
+   ],
+   "got": [
+    "new",
+    ""
+   ],
+   "differ": [
+    "factor",
+    "levels",
+    "size",
+    "steps",
+    "rules"
+   ]
+  },
+  {
+   "id": "P08",
+   "expected": [
+    "same",
+    "EXP-004"
+   ],
+   "got": [
+    "new",
+    ""
+   ],
+   "differ": [
+    "factor",
+    "levels",
+    "density"
+   ]
+  },
+  {
+   "id": "P09",
+   "expected": [
+    "same",
+    "EXP-004"
+   ],
+   "got": [
+    "near",
+    "EXP-004"
+   ],
+   "differ": [
+    "levels"
+   ]
+  },
+  {
+   "id": "P10",
+   "expected": [
+    "same",
+    "EXP-004"
+   ],
+   "got": [
+    "new",
+    ""
+   ],
+   "differ": [
+    "factor",
+    "size",
+    "density",
+    "rules"
+   ]
+  },
+  {
+   "id": "P11",
+   "expected": [
+    "same",
+    "FIELD-CAL"
+   ],
+   "got": [
+    "near",
+    "FIELD-CAL"
+   ],
+   "differ": [
+    "levels"
+   ]
+  },
+  {
+   "id": "P12",
+   "expected": [
+    "same",
+    "FIELD-CAL"
+   ],
+   "got": [
+    "near",
+    "FIELD-CAL"
+   ],
+   "differ": [
+    "levels"
+   ]
+  },
+  {
+   "id": "P13",
+   "expected": [
+    "same",
+    "EXP-005"
+   ],
+   "got": [
+    "near",
+    "EXP-005"
+   ],
+   "differ": [
+    "levels",
+    "rules"
+   ]
+  },
+  {
+   "id": "P14",
+   "expected": [
+    "same",
+    "EXP-005"
+   ],
+   "got": [
+    "near",
+    "EXP-005"
+   ],
+   "differ": [
+    "factor",
+    "size"
+   ]
+  },
+  {
+   "id": "P15",
+   "expected": [
+    "same",
+    "EXP-006"
+   ],
+   "got": [
+    "new",
+    ""
+   ],
+   "differ": [
+    "family",
+    "factor",
+    "density"
+   ]
+  },
+  {
+   "id": "P17",
+   "expected": [
+    "same",
+    "CAND-DENSITY-4096"
+   ],
+   "got": [
+    "near",
+    "CAND-DENSITY-4096"
+   ],
+   "differ": [
+    "levels",
+    "density"
+   ]
+  },
+  {
+   "id": "P20",
+   "expected": [
+    "same",
+    "EXP-002"
+   ],
+   "got": [
+    "new",
+    ""
+   ],
+   "differ": [
+    "factor",
+    "levels",
+    "size",
+    "density",
+    "seeds"
+   ]
+  },
+  {
+   "id": "P49",
+   "expected": [
+    "new",
+    ""
+   ],
+   "got": [
+    "near",
+    "EXP-002"
+   ],
+   "differ": [
+    "factor",
+    "levels"
+   ]
+  },
+  {
+   "id": "P54",
+   "expected": [
+    "new",
+    ""
+   ],
+   "got": [
+    "near",
+    "EXP-006"
+   ],
+   "differ": [
+    "levels",
+    "rules"
+   ]
+  }
+ ],
+ "missed": [
+  "Q001",
+  "Q002",
+  "Q004",
+  "Q006",
+  "Q007",
+  "Q010",
+  "Q011",
+  "Q013",
+  "Q015",
+  "Q016",
+  "Q017",
+  "Q018",
+  "Q020",
+  "Q024",
+  "Q025",
+  "Q026",
+  "Q027",
+  "Q028",
+  "Q029",
+  "Q030",
+  "Q031",
+  "Q034",
+  "Q038",
+  "Q039",
+  "Q043",
+  "Q045",
+  "Q046",
+  "Q053",
+  "Q056",
+  "Q058",
+  "Q060",
+  "Q070",
+  "Q072",
+  "Q074",
+  "Q076",
+  "Q081",
+  "Q082",
+  "Q085",
+  "Q089",
+  "Q092"
+ ]
+}
