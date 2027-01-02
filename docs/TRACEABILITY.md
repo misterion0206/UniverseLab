@@ -2,7 +2,7 @@
 
 由 tools/origin.py 產生，請勿手改。原文與對照在 [origin-tasks.toml](origin-tasks.toml)，進度只看 [tasks.toml](tasks.toml)。
 
-原案與現行表都用 UL 編號，029 起意義不同。原案項目的所有現行任務都驗收後，才標為已驗收。各項大小不同，項數不代表研究完成率，階段以驗收項為準。
+原案與現行表都用 UL 編號，029 起意義不同。原案項目的所有現行任務都驗收，而且每一句驗收條件都有證據，才標為已驗收。✓ 表示該句有證據，✗ 表示還缺。各項大小不同，項數不代表研究完成率，階段以驗收項為準。
 
 關係的意思：對應是一項接一項，合併是多項併成一項，拆分是一項分成多項，延後是部分內容移到較晚的階段，缺失是原本沒有去向，現在已補成任務。
 
@@ -20,43 +20,43 @@
 | 006 | **加入唯讀映射與旁表**<br>將舊列連到版本化規格。不能解析的列保留原文並標待處理。 | UL-006 | 對應 | 006 舊庫唯讀索引 | 無 |
 | 007 | **區分觀察、重算與主張**<br>保留原始觀察，新增分析版本、證據關係、更正與撤回事件。 | UL-007 | 對應 | 007 觀察與主張分層 | 無 |
 | 008 | **登錄資料來源與用途**<br>開始 L0 來源登錄，分開探索、已知校準圖、重演、語料、盲測與外來模型產物。 | UL-008 | 對應 | 008 L0 樣本來源登錄 | 無 |
-| 009 | **強化跨階段交接檢查**<br>核對上次提交、五欄交接及需求去向，保留追加更正方式。 | UL-009 | 對應 | 009 M1b 交接檢查 | 空白對話接手沒有實測，見原案 028。 |
+| 009 | **強化跨階段交接檢查**<br>核對上次提交、五欄交接及需求去向，保留追加更正方式。 | UL-009<br>UL-074 | 對應 | 009 M1b 交接檢查<br>074 去識別證據包、錯誤引用題組、模板報告、接手紀錄 | 空白對話接手沒有實測，見原案 028。 |
 | 010 | **拆開觀測計畫與執行紀錄**<br>同一世界允許多個期限，各工作保存原計畫、嘗試編號和提交步數。 | UL-010 | 對應 | 010 分離觀測計畫與執行紀錄 | 無 |
 | 011 | **支援不同期限與不完整尾段**<br>移除固定終點假設，測試 0、1、31、32、33、255、256、257 步。 | UL-011 | 對應 | 011 短窗口與尾段 | 無 |
 | 012 | **固定兩種活動率定義**<br>分開最後一次轉移與最近 16 次轉移，保存分母、終點、指標版本和缺值。 | UL-012 | 對應 | 012 分開兩種活動率 | 無 |
 | 013 | **記錄完整候選與取捨**<br>提案連接假設、成本、決策前特徵、抽樣機率與入選、拒絕、延後或抽查原因。 | UL-013 | 對應 | 013 候選與選擇紀錄 | 無 |
-| 014 | **測試不干預邊界**<br>把種子抽取交給排程器，拒絕指定圖樣、從歷史改寫、動態程式與越權提案。 | UL-014 | 對應 | 014 M1c 不干預邊界 | 換模型以模擬輸入測試，真實模型見 UL-075。 |
+| 014 | **測試不干預邊界**<br>把種子抽取交給排程器，拒絕指定圖樣、從歷史改寫、動態程式與越權提案。 | UL-014<br>UL-075 | 對應 | 014 M1c 不干預邊界<br>075 旁路提案紀錄、故障測試、報告 | 換模型以模擬輸入測試，真實模型見 UL-075。 |
 | 015 | **驗證快照提交與復原**<br>實作暫存寫入、同步、更名、提交索引和有效快照回退。 | UL-015 | 對應 | 015 快照提交與回退 | 無 |
 | 016 | **建立單寫者與有限重試**<br>加入資料目錄寫入權、租約世代、逾時及錯誤隔離。 | UL-016 | 對應 | 016 單寫者與有限重試 | 無 |
 | 017 | **按可重建性管理 B／C／D**<br>寫入前計算暫存與可用磁碟，降級前驗證較低保存層。 | UL-017 | 對應 | 017 容量與可重建性 | 無 |
 | 018 | **用有限記憶體找循環**<br>以摘要定位候選，再核對完整狀態與第 0 步，記下首次重複、進入時刻和週期。 | UL-018 | 對應 | 018 有限記憶體循環檢查 | 無 |
-| 019 | **實作按區間讀取與歷史索引**<br>按世界、實驗、版本、種子查詢，限制單次傳輸量及快取。 | UL-019 | 對應 | 019 唯讀區間與歷史索引 | 讀取函式已完成，網頁與 HTTP 接口見 UL-041。 |
+| 019 | **實作按區間讀取與歷史索引**<br>按世界、實驗、版本、種子查詢，限制單次傳輸量及快取。 | UL-019<br>UL-041 | 對應 | 019 唯讀區間與歷史索引<br>041 lab/observatory.py、lab/api.py、lab/archive_reader.py、web/src：唯讀 API、即時跟隨、暫停觀看、回到最新、時間軸、3D 旋轉與切片、四格比較 | 讀取函式已完成，網頁與 HTTP 接口見 UL-041。 |
 | 020 | **驗收 M1 全流程**<br>用測試資料跑不同期限、重新啟動、回放、低磁碟與未知版本，量測資源上界。 | UL-020 | 對應 | 020 M1 隔離整合驗收 | 無 |
 
 ### 證據與進度
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 001 | 已驗收 | [world_spec.py](../lab/world_spec.py) | [test_world_spec.py](../tests/test_world_spec.py) | 尚無 | 舊測試仍通過，新測試只因缺少指定能力而失敗。留存測試名稱與預期差異，不合併紅燈版本。 | UL-020 | a334fa4 | 無 |
-| 002 | 已驗收 | [world_spec.py](../lab/world_spec.py) | [test_world_spec.py](../tests/test_world_spec.py) | 尚無 | 舊參數能展開所有物理欄位。非法種子、缺欄、未知物理欄位及版本明確拒絕。 | UL-020 | ae56d48 | 無 |
-| 003 | 已驗收 | [world_spec.py](../lab/world_spec.py) | [test_world_spec.py](../tests/test_world_spec.py) | 尚無 | 改欄位順序與期限仍同身分，改有效規則或種子則不同。相同世界共同步數逐格一致。 | UL-020 | e523b27 | 無 |
-| 004 | 已驗收 | [world_spec.py](../lab/world_spec.py)<br>[verify.py](../lab/verify.py) | [test_world_spec_replay.py](../tests/test_world_spec_replay.py) | [pilot-v1.json](../reference/pilot-v1.json) | 640 筆逐欄一致，1,280 個摘要相符。保留新路徑證據，未改資料庫、排程、畫面、基準或物理法則。 | UL-020 | 9dc21e5 | 無 |
-| 005 | 已驗收 | 尚無 | [legacy_samples.py](../tests/legacy_samples.py)<br>[test_legacy_backup.py](../tests/test_legacy_backup.py) | 尚無 | 另目錄還原後索引、步數與內容對得上，原庫無寫入。 | UL-020 | fd438fd | 無 |
-| 006 | 已驗收 | [legacy_index.py](../lab/legacy_index.py) | [test_legacy_index.py](../tests/test_legacy_index.py) | 尚無 | 重跑兩次不重複建檔，已對應與待處理合計等於原始列數，舊入口能恢復。 | UL-020 | 979aca6 | 無 |
-| 007 | 已驗收 | [evidence.py](../lab/evidence.py) | [test_evidence.py](../tests/test_evidence.py) | 尚無 | 同一世界可並列兩版量測。撤回解釋後原始記錄與歷史引用仍可查。 | UL-020 | d2c8298 | 無 |
-| 008 | 已驗收 | [provenance.py](../lab/provenance.py) | [test_provenance.py](../tests/test_provenance.py) | 尚無 | 從任一樣本反查來源、用途與版本。來源不明者隔離，校準圖不計入發現。 | UL-020 | 81c75f1 | 無 |
-| 009 | 已驗收 | [resume.py](../tools/resume.py) | [test_history.py](../tests/test_history.py) | 尚無 | 刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗。新對話找得到下一步。 | UL-020 | 9dc2b22 | 無 |
-| 010 | 已驗收 | [plans.py](../lab/plans.py) | [test_plans.py](../tests/test_plans.py) | 尚無 | 重試不新增獨立樣本，舊作業沿用舊期限，修改播放設定不影響狀態。 | UL-020 | 18b0ee2 | 無 |
-| 011 | 已驗收 | [windows.py](../lab/windows.py) | [test_windows.py](../tests/test_windows.py) | 尚無 | 每案正好停在目標步，重啟與不中斷版本共同前綴相同，無前幀時不捏造數值。 | UL-020 | d49ac0c | 無 |
-| 012 | 已驗收 | [activity.py](../lab/activity.py) | [test_activity.py](../tests/test_activity.py) | [universe_observations.csv](../reference/universe_observations.csv) | 用舊面板獨立複查 504 筆差異、9 筆跨過 5% 的事後分析。若不同先解釋差異，不改原 CSV。 | UL-020 | 90d257f | 無 |
-| 013 | 已驗收 | [selection.py](../lab/selection.py) | [test_selection.py](../tests/test_selection.py) | 尚無 | 能重建所有候選去向。未觀測結局標未知，重送不重算樣本或成本。 | UL-020 | df93bbd | 無 |
-| 014 | 已驗收 | [plans.py](../lab/plans.py)<br>[scheduler.py](../lab/scheduler.py) | [test_scheduler.py](../tests/test_scheduler.py) | 尚無 | 惡意或錯誤輸入有拒因。觀測、換模型和暫停不能改變世界，預先配對的新世界可運行。 | UL-020 | cd86cd4 | 無 |
-| 015 | 已驗收 | [checkpoints.py](../lab/checkpoints.py) | [test_checkpoints.py](../tests/test_checkpoints.py) | 尚無 | 在各寫入點中止或破壞檔案，只恢復到可信步數，孤兒檔不當作證據。 | UL-020 | 722ffb9 | 無 |
-| 016 | 已驗收 | [checkpoints.py](../lab/checkpoints.py)<br>[writer.py](../lab/writer.py) | [test_checkpoints.py](../tests/test_checkpoints.py)<br>[test_writer.py](../tests/test_writer.py) | 尚無 | 不同埠搶同一目錄時只有一個寫者。過期程序不能提交，壞工作不阻塞其他世界。 | UL-020 | 269822e | 無 |
-| 017 | 已驗收 | [checkpoints.py](../lab/checkpoints.py)<br>[retention.py](../lab/retention.py) | [test_checkpoints.py](../tests/test_checkpoints.py)<br>[test_retention.py](../tests/test_retention.py)<br>[test_writer.py](../tests/test_writer.py) | 尚無 | 容量不足時停止新增，無法重建的唯一證據保留，抽查與淘汰紀錄可追溯。 | UL-020 | 76908a3 | 無 |
-| 018 | 已驗收 | [cycles.py](../lab/cycles.py) | [test_cycles.py](../tests/test_cycles.py) | [universe_observations.csv](../reference/universe_observations.csv) | 小型全量參照一致，強制摘要碰撞不誤判。複查 166／474 的事後計數，列峰值與差異。 | UL-020 | 14d0158 | 無 |
-| 019 | 已驗收 | [archive_reader.py](../lab/archive_reader.py) | [test_archive_reader.py](../tests/test_archive_reader.py) | 尚無 | 可查 30 筆以外的工作，拼接區段與完整回放一致，找不到舊引擎時明示原因。 | UL-020 | 06e85fc | 無 |
-| 020 | 已驗收 | [scheduler.py](../lab/scheduler.py)<br>[checkpoints.py](../lab/checkpoints.py)<br>[archive_reader.py](../lab/archive_reader.py) | [test_m1.py](../tests/test_m1.py) | [M1-ACCEPTANCE.md](../docs/M1-ACCEPTANCE.md) | 出具舊資料不變、共同前綴一致、有限記憶體與復原證據。不能證實時保留舊入口。 | UL-020 | 7f50a8e | 無 |
+| 001 | 已驗收 | [world_spec.py](../lab/world_spec.py) | [test_world_spec.py](../tests/test_world_spec.py) | 尚無 | ✓ 舊測試仍通過<br>✓ 新測試只因缺少指定能力而失敗<br>✓ 留存測試名稱與預期差異<br>✓ 不合併紅燈版本 | UL-020 | a334fa4 | 無 |
+| 002 | 已驗收 | [world_spec.py](../lab/world_spec.py) | [test_world_spec.py](../tests/test_world_spec.py) | 尚無 | ✓ 舊參數能展開所有物理欄位<br>✓ 非法種子、缺欄、未知物理欄位及版本明確拒絕 | UL-020 | ae56d48 | 無 |
+| 003 | 已驗收 | [world_spec.py](../lab/world_spec.py) | [test_world_spec.py](../tests/test_world_spec.py) | 尚無 | ✓ 改欄位順序與期限仍同身分<br>✓ 改有效規則或種子則不同<br>✓ 相同世界共同步數逐格一致 | UL-020 | e523b27 | 無 |
+| 004 | 已驗收 | [world_spec.py](../lab/world_spec.py)<br>[verify.py](../lab/verify.py) | [test_world_spec_replay.py](../tests/test_world_spec_replay.py) | [pilot-v1.json](../reference/pilot-v1.json) | ✓ 640 筆逐欄一致<br>✓ 1,280 個摘要相符<br>✓ 保留新路徑證據<br>✓ 未改資料庫、排程、畫面、基準或物理法則 | UL-020 | 9dc21e5 | 無 |
+| 005 | 已驗收 | 尚無 | [legacy_samples.py](../tests/legacy_samples.py)<br>[test_legacy_backup.py](../tests/test_legacy_backup.py) | 尚無 | ✓ 另目錄還原後索引、步數與內容對得上<br>✓ 原庫無寫入 | UL-020 | fd438fd | 無 |
+| 006 | 已驗收 | [legacy_index.py](../lab/legacy_index.py) | [test_legacy_index.py](../tests/test_legacy_index.py) | 尚無 | ✓ 重跑兩次不重複建檔<br>✓ 已對應與待處理合計等於原始列數<br>✓ 舊入口能恢復 | UL-020 | 979aca6 | 無 |
+| 007 | 已驗收 | [evidence.py](../lab/evidence.py) | [test_evidence.py](../tests/test_evidence.py) | 尚無 | ✓ 同一世界可並列兩版量測<br>✓ 撤回解釋後原始記錄與歷史引用仍可查 | UL-020 | d2c8298 | 無 |
+| 008 | 已驗收 | [provenance.py](../lab/provenance.py) | [test_provenance.py](../tests/test_provenance.py) | 尚無 | ✓ 從任一樣本反查來源、用途與版本<br>✓ 來源不明者隔離<br>✓ 校準圖不計入發現 | UL-020 | 81c75f1 | 無 |
+| 009 | 進行中 | [resume.py](../tools/resume.py) | [test_history.py](../tests/test_history.py) | 尚無 | ✓ 刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗<br>✗ 新對話找得到下一步（UL-074，尚無證據） | UL-020<br>UL-043 | 9dc2b22 | UL-074 準備證據包與植入錯誤清單 |
+| 010 | 已驗收 | [plans.py](../lab/plans.py) | [test_plans.py](../tests/test_plans.py) | 尚無 | ✓ 重試不新增獨立樣本<br>✓ 舊作業沿用舊期限<br>✓ 修改播放設定不影響狀態 | UL-020 | 18b0ee2 | 無 |
+| 011 | 已驗收 | [windows.py](../lab/windows.py) | [test_windows.py](../tests/test_windows.py) | 尚無 | ✓ 每案正好停在目標步<br>✓ 重啟與不中斷版本共同前綴相同<br>✓ 無前幀時不捏造數值 | UL-020 | d49ac0c | 無 |
+| 012 | 已驗收 | [activity.py](../lab/activity.py) | [test_activity.py](../tests/test_activity.py) | [universe_observations.csv](../reference/universe_observations.csv) | ✓ 用舊面板獨立複查 504 筆差異、9 筆跨過 5% 的事後分析<br>✓ 若不同先解釋差異<br>✓ 不改原 CSV | UL-020 | 90d257f | 無 |
+| 013 | 已驗收 | [selection.py](../lab/selection.py) | [test_selection.py](../tests/test_selection.py) | 尚無 | ✓ 能重建所有候選去向<br>✓ 未觀測結局標未知<br>✓ 重送不重算樣本或成本 | UL-020 | df93bbd | 無 |
+| 014 | 進行中 | [plans.py](../lab/plans.py)<br>[scheduler.py](../lab/scheduler.py) | [test_scheduler.py](../tests/test_scheduler.py) | 尚無 | ✓ 惡意或錯誤輸入有拒因<br>✗ 觀測、換模型和暫停不能改變世界（UL-075，測試中的換模型只是另一個候選代號，沒有模型參與）<br>✓ 預先配對的新世界可運行 | UL-020<br>UL-043 | cd86cd4 | UL-075 確認主機已有的本機模型 |
+| 015 | 已驗收 | [checkpoints.py](../lab/checkpoints.py) | [test_checkpoints.py](../tests/test_checkpoints.py) | 尚無 | ✓ 在各寫入點中止或破壞檔案<br>✓ 只恢復到可信步數<br>✓ 孤兒檔不當作證據 | UL-020 | 722ffb9 | 無 |
+| 016 | 已驗收 | [checkpoints.py](../lab/checkpoints.py)<br>[writer.py](../lab/writer.py) | [test_checkpoints.py](../tests/test_checkpoints.py)<br>[test_writer.py](../tests/test_writer.py) | 尚無 | ✓ 不同埠搶同一目錄時只有一個寫者<br>✓ 過期程序不能提交<br>✓ 壞工作不阻塞其他世界 | UL-020 | 269822e | 無 |
+| 017 | 已驗收 | [checkpoints.py](../lab/checkpoints.py)<br>[retention.py](../lab/retention.py) | [test_checkpoints.py](../tests/test_checkpoints.py)<br>[test_retention.py](../tests/test_retention.py)<br>[test_writer.py](../tests/test_writer.py) | 尚無 | ✓ 容量不足時停止新增<br>✓ 無法重建的唯一證據保留<br>✓ 抽查與淘汰紀錄可追溯 | UL-020 | 76908a3 | 無 |
+| 018 | 已驗收 | [cycles.py](../lab/cycles.py) | [test_cycles.py](../tests/test_cycles.py) | [universe_observations.csv](../reference/universe_observations.csv) | ✓ 小型全量參照一致<br>✓ 強制摘要碰撞不誤判<br>✓ 複查 166／474 的事後計數<br>✓ 列峰值與差異 | UL-020 | 14d0158 | 無 |
+| 019 | 已驗收 | [archive_reader.py](../lab/archive_reader.py) | [test_archive_reader.py](../tests/test_archive_reader.py) | 尚無 | ✓ 可查 30 筆以外的工作<br>✓ 拼接區段與完整回放一致<br>✓ 找不到舊引擎時明示原因 | UL-020<br>UL-043 | 06e85fc<br>f86a518 | 無 |
+| 020 | 已驗收 | [scheduler.py](../lab/scheduler.py)<br>[checkpoints.py](../lab/checkpoints.py)<br>[archive_reader.py](../lab/archive_reader.py) | [test_m1.py](../tests/test_m1.py) | [M1-ACCEPTANCE.md](../docs/M1-ACCEPTANCE.md) | ✓ 出具舊資料不變、共同前綴一致、有限記憶體與復原證據<br>✓ 不能證實時保留舊入口 | UL-020 | 7f50a8e | 無 |
 
 ## M2
 
@@ -68,23 +68,23 @@
 | 022 | **建立可重跑的抽樣器**<br>列出允許的規則全集，排除先導規則及舊種子，分開抽樣規則與初態。 | UL-022 | 對應 | 022 EXP-002 可重跑抽樣 | 無 |
 | 023 | **凍結實驗面板**<br>記錄假設、256 組案例、主要指標、程式與資料版本、抽樣起點、獨立對照與預算。 | UL-023 | 對應 | 023 EXP-002 預先登記 | 無 |
 | 024 | **執行 256／4096 步配對觀察**<br>每個案例從第 0 步連續演進，在兩個期限截取。分開實算、週期推導及中斷。 | UL-024 | 對應 | 024 EXP-002 正式觀測 | 無 |
-| 025 | **獨立重演並查錯**<br>每條核對共同前綴，每種規則至少一例走獨立逐格參照，另測錯誤邊界。 | UL-025 | 對應 | 025 EXP-002 獨立查證 | 無 |
+| 025 | **獨立重演並查錯**<br>每條核對共同前綴，每種規則至少一例走獨立逐格參照，另測錯誤邊界。 | UL-025<br>UL-034 | 對應 | 025 EXP-002 獨立查證<br>034 lab/batch.py、lab/trace.py、tests/test_batch.py | 無 |
 | 026 | **結算漏失與不確定性**<br>報新增循環數、合格分母、缺失上下界、逐規則及共用初態差異。 | UL-026 | 對應 | 026 EXP-002 漏失比例 | 無 |
-| 027 | **驗證 R1 外部協作與五問卡**<br>用同一去識別證據包分工提案、反證、核對與繁中教學，保留模板替代路徑。 | UL-027<br>UL-074 | 延後 | 027 EXP-002 正式報告<br>074 去識別證據包、錯誤引用題組、模板報告、接手紀錄 | 正式報告已完成。分工核對、錯誤引用辨識與模板替代路徑沒有證據，移到 UL-074。 |
+| 027 | **驗證 R1 外部協作與五問卡**<br>用同一去識別證據包分工提案、反證、核對與繁中教學，保留模板替代路徑。 | UL-027<br>UL-074<br>UL-085 | 延後 | 027 EXP-002 正式報告<br>074 去識別證據包、錯誤引用題組、模板報告、接手紀錄<br>085 tools/data_check.py、docs/experiments/evidence.toml | 正式報告已完成。分工核對、錯誤引用辨識與模板替代路徑沒有證據，移到 UL-074。 |
 | 028 | **封存 EXP-002 並選下個問題**<br>整理結果、偏離、負例和重跑入口，分開預先登記與事後分析。 | UL-028<br>UL-074 | 延後 | 028 M2 整體驗收<br>074 去識別證據包、錯誤引用題組、模板報告、接手紀錄 | 封存與 M3 問題已完成。空白對話接手沒有實測，移到 UL-074。 |
 
 ### 證據與進度
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 021 | 已驗收 | [calibration.py](../lab/calibration.py) | [test_calibration.py](../tests/test_calibration.py) | [002-calibration.json](../docs/experiments/002-calibration.json)<br>[002-calibration.md](../docs/experiments/002-calibration.md) | 留下獨立校準資料、停止條件及超限處置，校準案例排除於正式評估。 | UL-028 | 36f232b | 無 |
-| 022 | 已驗收 | [sampler.py](../lab/sampler.py) | [test_sampler.py](../tests/test_sampler.py) | 尚無 | 130,560 減 68 得 130,492。32 種規則與共用 8 顆種子無重複、無舊案，重跑清單一致。 | UL-028 | 6bafea3 | 無 |
-| 023 | 已驗收 | [exp002.py](../lab/exp002.py) | [test_exp002.py](../tests/test_exp002.py) | [002-panel.json](../docs/experiments/002-panel.json)<br>[002.md](../docs/experiments/002.md) | 正式結果產生前已有不可混淆的版本，逐規則預選一例，未因畫面好看而更換樣本。 | UL-028 | 9154270 | 無 |
-| 024 | 已驗收 | [exp002_batch.py](../lab/exp002_batch.py)<br>[exp002_export.py](../lab/exp002_export.py) | [test_exp002_batch.py](../tests/test_exp002_batch.py) | [002-observe.csv](../docs/experiments/002-observe.csv) | 256 條皆有去向，重試不重複計數。提前中止保留理由，不能當完整陰性。 | UL-028 | 633f8f4 | 無 |
-| 025 | 已驗收 | [exp002_verify.py](../lab/exp002_verify.py) | [test_exp002_verify.py](../tests/test_exp002_verify.py) | [002-verify.csv](../docs/experiments/002-verify.csv) | 32 個預選案例都有驗證結果。差異先隔離，同引擎重跑不冒充獨立驗證。 | UL-028 | 2cb5414 | 無 |
-| 026 | 已驗收 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-analysis.json](../docs/experiments/002-analysis.json) | 分母為零標無法估計。結果能重算，零新增亦可交付，未完成案例單列。 | UL-028 | 735bd13 | 無 |
-| 027 | 進行中 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-results.md](../docs/experiments/002-results.md) | 每個數字可回查，故意加入的錯誤引用能被辨識。缺模型仍能產出報告，未實測角色標未驗。 | UL-028<br>UL-043 | 7836fb9 | UL-074 準備證據包與植入錯誤清單 |
-| 028 | 進行中 | 尚無 | 尚無 | [M2-ACCEPTANCE.md](../docs/M2-ACCEPTANCE.md)<br>[002-results.md](../docs/experiments/002-results.md) | 空白對話能從交接解釋結論限制，提出一個有證據的 M3 單因子問題。 | UL-028<br>UL-043 | 649f4f0 | UL-074 準備證據包與植入錯誤清單 |
+| 021 | 已驗收 | [calibration.py](../lab/calibration.py) | [test_calibration.py](../tests/test_calibration.py) | [002-calibration.json](../docs/experiments/002-calibration.json)<br>[002-calibration.md](../docs/experiments/002-calibration.md) | ✓ 留下獨立校準資料、停止條件及超限處置<br>✓ 校準案例排除於正式評估 | UL-028 | 36f232b | 無 |
+| 022 | 已驗收 | [sampler.py](../lab/sampler.py) | [test_sampler.py](../tests/test_sampler.py) | 尚無 | ✓ 130,560 減 68 得 130,492<br>✓ 32 種規則與共用 8 顆種子無重複、無舊案<br>✓ 重跑清單一致 | UL-028 | 6bafea3 | 無 |
+| 023 | 已驗收 | [exp002.py](../lab/exp002.py) | [test_exp002.py](../tests/test_exp002.py) | [002-panel.json](../docs/experiments/002-panel.json)<br>[002.md](../docs/experiments/002.md) | ✓ 正式結果產生前已有不可混淆的版本<br>✓ 逐規則預選一例<br>✓ 未因畫面好看而更換樣本 | UL-028 | 9154270 | 無 |
+| 024 | 已驗收 | [exp002_batch.py](../lab/exp002_batch.py)<br>[exp002_export.py](../lab/exp002_export.py) | [test_exp002_batch.py](../tests/test_exp002_batch.py) | [002-observe.csv](../docs/experiments/002-observe.csv) | ✓ 256 條皆有去向<br>✓ 重試不重複計數<br>✓ 提前中止保留理由<br>✓ 不能當完整陰性 | UL-028 | 633f8f4 | 無 |
+| 025 | 已驗收 | [exp002_verify.py](../lab/exp002_verify.py) | [test_exp002_verify.py](../tests/test_exp002_verify.py) | [002-verify.csv](../docs/experiments/002-verify.csv) | ✓ 32 個預選案例都有驗證結果<br>✓ 差異先隔離<br>✓ 同引擎重跑不冒充獨立驗證 | UL-028<br>UL-043 | 2cb5414<br>72674c5 | 無 |
+| 026 | 已驗收 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-analysis.json](../docs/experiments/002-analysis.json) | ✓ 分母為零標無法估計<br>✓ 結果能重算<br>✓ 零新增亦可交付<br>✓ 未完成案例單列 | UL-028 | 735bd13 | 無 |
+| 027 | 進行中 | [exp002_analysis.py](../lab/exp002_analysis.py) | [test_exp002_analysis.py](../tests/test_exp002_analysis.py) | [002-results.md](../docs/experiments/002-results.md) | ✗ 每個數字可回查（UL-074，分析檔的數字全部核對，報告內文只核對選定的句子）<br>✗ 故意加入的錯誤引用能被辨識（UL-074，尚無證據）<br>✗ 缺模型仍能產出報告（UL-074，尚無證據）<br>✗ 未實測角色標未驗（UL-074，尚無證據） | UL-028<br>UL-043 | 7836fb9<br>be15ebd | UL-074 準備證據包與植入錯誤清單 |
+| 028 | 進行中 | 尚無 | 尚無 | [M2-ACCEPTANCE.md](../docs/M2-ACCEPTANCE.md)<br>[002-results.md](../docs/experiments/002-results.md) | ✗ 空白對話能從交接解釋結論限制（UL-074，尚無證據）<br>✗ 提出一個有證據的 M3 單因子問題（UL-074，尚無證據） | UL-028<br>UL-043 | 649f4f0 | UL-074 準備證據包與植入錯誤清單 |
 
 ## M3
 
@@ -93,8 +93,8 @@
 | 原案 | 原始研究目標 | 現行編號 | 關係 | 現行交付內容 | 差異與缺口 |
 |---|---|---|---|---|---|
 | 029 | **完成一次 2D 單因子比較**<br>依 M2 證據選密度或尺寸，凍結其他條件、配對與成本。 | UL-029<br>UL-030<br>UL-031 | 拆分 | 029 初始密度單因子設計<br>030 EXP-003 批次執行器與設計凍結<br>031 公開表、分析、負對照、報告 | 拆成設計、執行工具與正式結果。編號 030、031 因此與原案意義不同。 |
-| 030 | **抽出共用引擎界面**<br>統一版本解析、初始化、轉移、編碼與解碼，保留各模型的專屬狀態。 | UL-033<br>UL-034 | 拆分 | 033 lab/worlds.py、lab/volume.py、reference/volume_reference.py、tests/test_worlds.py<br>034 lab/batch.py、lab/trace.py、tests/test_batch.py | 拆成法則介面與批次執行器。非矩陣狀態與隱藏狀態要到 UL-037、UL-039 才能驗。 |
-| 031 | **接通 3D 離散研究**<br>擴充正式生成、排程、快照和切片重演，核對 26 鄰域與角落。 | UL-033<br>UL-035<br>UL-036 | 拆分 | 033 lab/worlds.py、lab/volume.py、reference/volume_reference.py、tests/test_worlds.py<br>035 docs/experiments/004.md、004-panel.json、004-calibration.json、lab/exp004.py、lab/exp004_analysis.py<br>036 docs/experiments/004-results.md、004-results.csv、004-ledger.json、004-analysis.json、reference/exp004_recheck.py | 拆成工程接通、實驗設計與正式研究。切片畫面見 UL-041。 |
+| 030 | **抽出共用引擎界面**<br>統一版本解析、初始化、轉移、編碼與解碼，保留各模型的專屬狀態。 | UL-033<br>UL-034<br>UL-037<br>UL-039 | 拆分 | 033 lab/worlds.py、lab/volume.py、reference/volume_reference.py、tests/test_worlds.py<br>034 lab/batch.py、lab/trace.py、tests/test_batch.py<br>037 lab/field.py、lab/field_calibration.py、reference/field_reference.py、docs/experiments/field-calibration.md<br>039 lab/graph.py、reference/graph_reference.py | 拆成法則介面與批次執行器。非矩陣狀態與隱藏狀態要到 UL-037、UL-039 才能驗。 |
+| 031 | **接通 3D 離散研究**<br>擴充正式生成、排程、快照和切片重演，核對 26 鄰域與角落。 | UL-033<br>UL-035<br>UL-036<br>UL-041 | 拆分 | 033 lab/worlds.py、lab/volume.py、reference/volume_reference.py、tests/test_worlds.py<br>035 docs/experiments/004.md、004-panel.json、004-calibration.json、lab/exp004.py、lab/exp004_analysis.py<br>036 docs/experiments/004-results.md、004-results.csv、004-ledger.json、004-analysis.json、reference/exp004_recheck.py<br>041 lab/observatory.py、lab/api.py、lab/archive_reader.py、web/src：唯讀 API、即時跟隨、暫停觀看、回到最新、時間軸、3D 旋轉與切片、四格比較 | 拆成工程接通、實驗設計與正式研究。切片畫面見 UL-041。 |
 | 032 | **接通連續場研究**<br>凍結精度、步長、誤差與硬體條件，比較步長減半後同一物理時間。 | UL-037<br>UL-038 | 拆分 | 037 lab/field.py、lab/field_calibration.py、reference/field_reference.py、docs/experiments/field-calibration.md<br>038 docs/experiments/005.md、005-panel.json、005-calibration.json、lab/exp005.py、lab/exp005_analysis.py、lab/tables.py，以及之後的公開表與報告 | 拆成法則與誤差量測、正式研究。 |
 | 033 | **接通圖結構研究**<br>保存生成器、拓樸與節點狀態，測節點置換及還原。 | UL-039<br>UL-040 | 拆分 | 039 lab/graph.py、reference/graph_reference.py<br>040 docs/experiments/006.md、006-panel.json、006-calibration.json、lab/exp006.py、lab/exp006_analysis.py，以及之後的公開表與報告 | 拆成規格與恢復、正式研究。 |
 | 034 | **加入即時跟隨與返回最新**<br>顯示最新提交步、查看步、延遲與斷線狀態，分開畫面暫停和研究暫停。 | UL-041 | 合併 | 041 lab/observatory.py、lab/api.py、lab/archive_reader.py、web/src：唯讀 API、即時跟隨、暫停觀看、回到最新、時間軸、3D 旋轉與切片、四格比較 | 與原案 035 合併。 |
@@ -106,15 +106,15 @@
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 029 | 已驗收 | [density.py](../lab/density.py)<br>[exp003.py](../lab/exp003.py)<br>[exp003_batch.py](../lab/exp003_batch.py)<br>[exp003_analysis.py](../lab/exp003_analysis.py)<br>[exp003_controls.py](../lab/exp003_controls.py)<br>[exp003_recheck.py](../reference/exp003_recheck.py) | [test_density.py](../tests/test_density.py)<br>[test_exp003.py](../tests/test_exp003.py)<br>[test_exp003_batch.py](../tests/test_exp003_batch.py)<br>[test_exp003_analysis.py](../tests/test_exp003_analysis.py)<br>[test_exp003_controls.py](../tests/test_exp003_controls.py)<br>[test_exp003_recheck.py](../tests/test_exp003_recheck.py) | [003.md](../docs/experiments/003.md)<br>[003-results.md](../docs/experiments/003-results.md)<br>[003-results.csv](../docs/experiments/003-results.csv)<br>[003-controls.json](../docs/experiments/003-controls.json) | 僅放寬一項主要假設，報告其影響與限制。無差異也保留實驗。 | UL-043 | 54815e5<br>9c0a21e<br>99dba53<br>bb6e4a9 | 無 |
-| 030 | 已驗收 | [worlds.py](../lab/worlds.py)<br>[batch.py](../lab/batch.py)<br>[trace.py](../lab/trace.py) | [test_worlds.py](../tests/test_worlds.py)<br>[test_batch.py](../tests/test_batch.py) | 尚無 | 原 2D 基準不變，非矩陣狀態可接入，隱藏狀態能恢復。 | UL-043 | 72674c5<br>72674c5 | 無 |
-| 031 | 已驗收 | [volume.py](../lab/volume.py)<br>[volume_reference.py](../reference/volume_reference.py) | [test_worlds.py](../tests/test_worlds.py) | 尚無 | 兩種形狀共用流程，3D 逐格參照通過，旋轉和切片不改世界。 | UL-043 | 72674c5<br>d044a4c<br>1f8aa47 | 無 |
-| 032 | 進行中 | 尚無 | 尚無 | 尚無 | 保存原浮點狀態，區分位元、容差與統計一致。8 位畫面不可證實循環。 | UL-043 | d7037c6 | UL-038 由凍結提交執行觀測與查證 |
-| 033 | 進行中 | 尚無 | 尚無 | 尚無 | 映回原編號得到相同轉移，布局不影響法則，斷點可續算。 | UL-043 | d7037c6 | UL-040 EXP-005 完成後，由凍結提交執行觀測與查證 |
-| 034 | 進行中 | 尚無 | 尚無 | 尚無 | 回看再返回最新不倒退作業。斷線不顯示假即時，所有模型可查歷史。 | UL-043 | 尚無 | UL-041 通過 CI 並整合後改為完成 |
-| 035 | 進行中 | 尚無 | 尚無 | 尚無 | 短窗口與長窗口均不越界，第 16、46 步範例仍可重現。 | UL-043 | 尚無 | UL-041 通過 CI 並整合後改為完成 |
-| 036 | 未開始 | 尚無 | 尚無 | 尚無 | 至少一輪真實模型提案到報告可查。模板替代只算韌性通過，原模型仍標未驗。 | UL-043 | 尚無 | UL-075 確認主機已有的本機模型 |
-| 037 | 未開始 | 尚無 | 尚無 | 尚無 | 四份驗收紀錄分開列出。只接通兩種形狀不能宣告四類完成。 | UL-043 | 尚無 | UL-043 等待相依項 |
+| 029 | 已驗收 | [density.py](../lab/density.py)<br>[exp003.py](../lab/exp003.py)<br>[exp003_batch.py](../lab/exp003_batch.py)<br>[exp003_analysis.py](../lab/exp003_analysis.py)<br>[exp003_controls.py](../lab/exp003_controls.py)<br>[exp003_recheck.py](../reference/exp003_recheck.py) | [test_density.py](../tests/test_density.py)<br>[test_exp003.py](../tests/test_exp003.py)<br>[test_exp003_batch.py](../tests/test_exp003_batch.py)<br>[test_exp003_analysis.py](../tests/test_exp003_analysis.py)<br>[test_exp003_controls.py](../tests/test_exp003_controls.py)<br>[test_exp003_recheck.py](../tests/test_exp003_recheck.py) | [003.md](../docs/experiments/003.md)<br>[003-results.md](../docs/experiments/003-results.md)<br>[003-results.csv](../docs/experiments/003-results.csv)<br>[003-controls.json](../docs/experiments/003-controls.json) | ✓ 僅放寬一項主要假設<br>✓ 報告其影響與限制<br>✓ 無差異也保留實驗 | UL-043 | 54815e5<br>9c0a21e<br>99dba53<br>bb6e4a9 | 無 |
+| 030 | 已驗收 | [worlds.py](../lab/worlds.py)<br>[batch.py](../lab/batch.py)<br>[checkpoints.py](../lab/checkpoints.py) | [test_worlds.py](../tests/test_worlds.py)<br>[test_batch.py](../tests/test_batch.py)<br>[test_families.py](../tests/test_families.py)<br>[test_graph.py](../tests/test_graph.py)<br>[test_origin_evidence.py](../tests/test_origin_evidence.py) | 尚無 | ✓ 原 2D 基準不變<br>✓ 非矩陣狀態可接入<br>✓ 隱藏狀態能恢復 | UL-043 | 72674c5<br>72674c5<br>d7037c6<br>d7037c6 | 無 |
+| 031 | 已驗收 | [volume.py](../lab/volume.py)<br>[worlds.py](../lab/worlds.py)<br>[exp004.py](../lab/exp004.py)<br>[view.tsx](../web/src/view.tsx) | [test_worlds.py](../tests/test_worlds.py)<br>[test_batch.py](../tests/test_batch.py)<br>[test_observatory.py](../tests/test_observatory.py)<br>[replay.spec.js](../web/tests/replay.spec.js) | 尚無 | ✓ 兩種形狀共用流程<br>✓ 3D 逐格參照通過<br>✓ 旋轉和切片不改世界 | UL-043 | 72674c5<br>d044a4c<br>1f8aa47<br>f86a518 | 無 |
+| 032 | 進行中 | [field.py](../lab/field.py)<br>[field_reference.py](../reference/field_reference.py) | [test_field.py](../tests/test_field.py) | [field-calibration.md](../docs/experiments/field-calibration.md)<br>[005.md](../docs/experiments/005.md) | ✓ 保存原浮點狀態<br>✗ 區分位元、容差與統計一致（UL-038，位元與容差已有測試，統計一致要等 EXP-005 的正式結果）<br>✓ 8 位畫面不可證實循環 | UL-043 | d7037c6 | UL-038 由凍結提交執行觀測與查證 |
+| 033 | 進行中 | [graph.py](../lab/graph.py)<br>[graph_reference.py](../reference/graph_reference.py) | [test_graph.py](../tests/test_graph.py) | [006.md](../docs/experiments/006.md) | ✓ 映回原編號得到相同轉移<br>✓ 布局不影響法則<br>✓ 斷點可續算 | UL-043 | d7037c6 | UL-040 EXP-005 完成後，由凍結提交執行觀測與查證 |
+| 034 | 已驗收 | [observatory.py](../lab/observatory.py)<br>[observe.tsx](../web/src/observe.tsx)<br>[pane.tsx](../web/src/pane.tsx) | [test_observatory.py](../tests/test_observatory.py)<br>[replay.spec.js](../web/tests/replay.spec.js) | 尚無 | ✓ 回看再返回最新不倒退作業<br>✓ 斷線不顯示假即時<br>✓ 所有模型可查歷史 | UL-043 | f86a518 | 無 |
+| 035 | 已驗收 | [observatory.py](../lab/observatory.py)<br>[observe.tsx](../web/src/observe.tsx)<br>[pane.tsx](../web/src/pane.tsx) | [test_observatory.py](../tests/test_observatory.py)<br>[replay.spec.js](../web/tests/replay.spec.js)<br>[test_lab.py](../tests/test_lab.py) | 尚無 | ✓ 短窗口與長窗口均不越界<br>✓ 第 16、46 步範例仍可重現 | UL-043 | f86a518 | 無 |
+| 036 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 至少一輪真實模型提案到報告可查（UL-075，尚無證據）<br>✗ 模板替代只算韌性通過（UL-075，尚無證據）<br>✗ 原模型仍標未驗（UL-075，尚無證據） | UL-043 | 尚無 | UL-075 確認主機已有的本機模型 |
+| 037 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 四份驗收紀錄分開列出（UL-043，尚無證據）<br>✗ 只接通兩種形狀不能宣告四類完成（UL-043，尚無證據） | UL-043 | 尚無 | UL-043 等待相依項 |
 
 ## M4
 
@@ -127,7 +127,7 @@
 | 040 | **建立未知事件檔案**<br>保存候選前後原始狀態、尺度、替代描述及無法分類的理由。 | UL-048 | 對應 | 048 找回率表、候選編號與重演流程 | 無 |
 | 041 | **建立同成本帳本**<br>計入提案、模擬、打分、推論、重演、I/O 與重試，分列 CPU、GPU 及讓步時間。 | UL-034<br>UL-047 | 拆分 | 034 lab/batch.py、lab/trace.py、tests/test_batch.py<br>047 凍結設計、同一帳本、報告 | 計量在 UL-034，同成本比較在 UL-047。現行表原先漏列 GPU 與讓步時間，已補進 UL-047 驗收。 |
 | 042 | **凍結盲測與抽查規則**<br>固定分類器、特徵縮放、各族抽查下限、抽取機率與面板退役政策。 | UL-046 | 合併 | 046 分割清單、存取紀錄 | 與原案 038 的面板部分合併。現行表原先漏列抽查下限與面板退役，已補進驗收。 |
-| 043 | **建立三種搜尋策略**<br>分別實作隨機、單一活動率及多尺度多樣性選擇，保留隨機路徑。 | UL-047 | 合併 | 047 凍結設計、同一帳本、報告 | 與原案 044 合併。 |
+| 043 | **建立三種搜尋策略**<br>分別實作隨機、單一活動率及多尺度多樣性選擇，保留隨機路徑。 | UL-046<br>UL-047 | 合併 | 046 分割清單、存取紀錄<br>047 凍結設計、同一帳本、報告 | 與原案 044 合併。 |
 | 044 | **執行同成本盲測**<br>比較獨立重演後的新類別數、漏失、未分類、重演失敗與成本。 | UL-047 | 合併 | 047 凍結設計、同一帳本、報告 | 與原案 043 合併。 |
 | 045 | **驗證自然湧現的候選現象**<br>為局部持續、傳遞、記憶、複製、穩定差異等建立假說及反例，換初態與尺寸重驗。 | UL-045<br>UL-076 | 缺失 | 045 追蹤器、傳遞熵類量測、替代資料檢定<br>076 假說、反例、重驗紀錄 | 量測工具在 UL-045。候選現象的假說、反例、換初態與尺寸重驗現行表原先漏列，補為 UL-076。 |
 | 046 | **建立文獻與更正流程**<br>索引最接近研究、差異、日期、限制及反證。測無網路和已撤回結論。 | UL-077 | 缺失 | 077 文獻索引、更正與撤回紀錄 | 現行表原先沒有對應項，補為 UL-077。 |
@@ -136,15 +136,15 @@
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 038 | 未開始 | 尚無 | 尚無 | 尚無 | 能計算真正漏失數，評估面板與調參資料不混用。 | UL-049 | 尚無 | UL-046 等待 UL-044<br>UL-048 等待 UL-047 |
-| 039 | 未開始 | 尚無 | 尚無 | 尚無 | 列出錯分與未知類。打亂、邊界和渲染假象不計為發現。 | UL-049 | 尚無 | UL-044 定義對照組與判準<br>UL-045 等待 UL-044 |
-| 040 | 未開始 | 尚無 | 尚無 | 尚無 | 隱藏一種已知罕見類型可測找回率。沒有合適分類仍能留案。 | UL-049 | 尚無 | UL-048 等待 UL-047 |
-| 041 | 進行中 | 尚無 | 尚無 | 尚無 | 同池同機輪替，分組成本可對帳，費用無重複歸屬。 | UL-043<br>UL-049 | 72674c5 | UL-047 等待相依項 |
-| 042 | 未開始 | 尚無 | 尚無 | 尚無 | 低分樣本有被觀察的機會，預算占比不當入選機率，已曝光面板不得再作盲測。 | UL-049 | 尚無 | UL-046 等待 UL-044 |
-| 043 | 未開始 | 尚無 | 尚無 | 尚無 | 相同候選池能回放每次選擇與拒因，評分器無法讀取答案。 | UL-049 | 尚無 | UL-047 等待相依項 |
-| 044 | 未開始 | 尚無 | 尚無 | 尚無 | 按規則和共用種子報告不確定性與敏感度，優勢不穩就保留簡單方法。 | UL-049 | 尚無 | UL-047 等待相依項 |
-| 045 | 未開始 | 尚無 | 尚無 | 尚無 | 區分現象與解釋。若無候選，留下已排除的條件和未知，不以意識出現作通關要求。 | UL-049 | 尚無 | UL-045 等待 UL-044<br>UL-076 等待相依項 |
-| 046 | 未開始 | 尚無 | 尚無 | 尚無 | 本地未見與文獻查新分開。可從主張回查證據與更正，無來源不得稱原創。 | UL-049 | 尚無 | UL-077 先索引 EXP-002 與 EXP-003 最接近的研究 |
+| 038 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 能計算真正漏失數（UL-048，尚無證據）<br>✗ 評估面板與調參資料不混用（UL-046，尚無證據） | UL-049 | 尚無 | UL-046 等待 UL-044<br>UL-048 等待 UL-047 |
+| 039 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 列出錯分與未知類（UL-044，尚無證據）<br>✗ 打亂、邊界和渲染假象不計為發現（UL-044，尚無證據） | UL-049 | 尚無 | UL-044 定義對照組與判準<br>UL-045 等待 UL-044 |
+| 040 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 隱藏一種已知罕見類型可測找回率（UL-048，尚無證據）<br>✗ 沒有合適分類仍能留案（UL-048，尚無證據） | UL-049 | 尚無 | UL-048 等待 UL-047 |
+| 041 | 進行中 | 尚無 | 尚無 | 尚無 | ✗ 同池同機輪替（UL-047，尚無證據）<br>✗ 分組成本可對帳（UL-047，已有部分基礎，承接的任務尚未開始）<br>✗ 費用無重複歸屬（UL-047，已有部分基礎，承接的任務尚未開始） | UL-043<br>UL-049 | 72674c5 | UL-047 等待相依項 |
+| 042 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 低分樣本有被觀察的機會（UL-046，尚無證據）<br>✗ 預算占比不當入選機率（UL-046，尚無證據）<br>✗ 已曝光面板不得再作盲測（UL-046，尚無證據） | UL-049 | 尚無 | UL-046 等待 UL-044 |
+| 043 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 相同候選池能回放每次選擇與拒因（UL-047，已有部分基礎，承接的任務尚未開始）<br>✗ 評分器無法讀取答案（UL-046，尚無證據） | UL-049 | 尚無 | UL-046 等待 UL-044<br>UL-047 等待相依項 |
+| 044 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 按規則和共用種子報告不確定性與敏感度（UL-047，尚無證據）<br>✗ 優勢不穩就保留簡單方法（UL-047，尚無證據） | UL-049 | 尚無 | UL-047 等待相依項 |
+| 045 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 區分現象與解釋（UL-076，尚無證據）<br>✗ 若無候選，留下已排除的條件和未知（UL-076，尚無證據）<br>✗ 不以意識出現作通關要求（UL-076，尚無證據） | UL-049 | 尚無 | UL-045 等待 UL-044<br>UL-076 等待相依項 |
+| 046 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 本地未見與文獻查新分開（UL-077，尚無證據）<br>✗ 可從主張回查證據與更正（UL-077，已有部分基礎，承接的任務尚未開始）<br>✗ 無來源不得稱原創（UL-077，尚無證據） | UL-049 | 尚無 | UL-077 先索引 EXP-002 與 EXP-003 最接近的研究 |
 
 ## M5
 
@@ -154,7 +154,7 @@
 |---|---|---|---|---|---|
 | 047 | **建立訓練資料卡**<br>只取決策前特徵，規則與初態分組留出，處理沒有後續觀測的資料。 | UL-051 | 對應 | 051 資料集、切點與規則分組切割 | 無 |
 | 048 | **建立預測基準**<br>試問第 64 步時能否預測 65–256 步首次重複，與常數及簡單統計比較。 | UL-052 | 對應 | 052 基本率、邏輯迴歸、最近鄰 | 無 |
-| 049 | **訓練第一個時序模型**<br>保留初始化、特徵、模型卡、訓練環境、損失及檢查點。 | UL-053 | 對應 | 053 自寫訓練程式、權重譜系、消融 | 無 |
+| 049 | **訓練第一個時序模型**<br>保留初始化、特徵、模型卡、訓練環境、損失及檢查點。 | UL-053<br>UL-078 | 對應 | 053 自寫訓練程式、權重譜系、消融<br>078 決策比較報告 | 無 |
 | 050 | **驗收續算決策**<br>把預測結果放到 M4 參照上測實際決策價值。 | UL-078 | 缺失 | 078 決策比較報告 | 現行表原先只比較預測能力，沒有續算決策的實際收益，補為 UL-078。 |
 | 051 | **建立研究記憶與檢索**<br>串接問題、證據、錯誤、撤回、相近研究和待查事項。 | UL-050 | 對應 | 050 實驗登錄、檢索 | 無 |
 | 052 | **自動提出可驗證問題**<br>輸出機制、預測、替代解釋、參數、反證和成本。 | UL-054 | 合併 | 054 提案器、設計器、選擇策略 | 與原案 054 合併。 |
@@ -163,24 +163,24 @@
 | 055 | **盲測、試用與退回 R4**<br>先旁路再小批試用，以新面板和已凍結容許差決定任務移交。 | UL-079 | 缺失 | 079 旁路紀錄、小批試用、移交或退回決定 | 現行表原先沒有旁路試用與退回步驟，補為 UL-079。 |
 | 056 | **整合日常研究閉環**<br>由問題自動走到提案、運算、獨立驗證、繁中研究卡和下一步。 | UL-056<br>UL-057 | 拆分 | 056 報告產生器、數字查核<br>057 斷網執行紀錄 | 報告在 UL-056，整輪閉環在 UL-057。 |
 | 057 | **拔除外部帳號與網路**<br>在隔離環境測正常研究、模型中斷、假設失敗與重啟接續。 | UL-057 | 對應 | 057 斷網執行紀錄 | 無 |
-| 058 | **驗收 R5 任務移交**<br>逐一登記記憶、提案、續算、反證、報告、工程工具的目前版本與退回版。 | UL-058 | 對應 | 058 docs/M5-ACCEPTANCE.md | 無 |
+| 058 | **驗收 R5 任務移交**<br>逐一登記記憶、提案、續算、反證、報告、工程工具的目前版本與退回版。 | UL-057<br>UL-058 | 對應 | 057 斷網執行紀錄<br>058 docs/M5-ACCEPTANCE.md | 無 |
 
 ### 證據與進度
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 047 | 未開始 | 尚無 | 尚無 | 尚無 | 同一世界的時間切片不能跨組，終點與未來欄位不可見。0 正例不作升級依據。 | UL-058 | 尚無 | UL-051 等待 UL-046 |
-| 048 | 未開始 | 尚無 | 尚無 | 尚無 | 已重複個案另列，標籤可重算，回報召回、誤報、校準及成本。 | UL-058 | 尚無 | UL-052 等待 UL-051 |
-| 049 | 未開始 | 尚無 | 尚無 | 尚無 | 新初態、新規則及同時未見兩者分開報。模型未改善時不替換原策略。 | UL-058 | 尚無 | UL-053 等待 UL-052 |
-| 050 | 未開始 | 尚無 | 尚無 | 尚無 | 衡量覆蓋與漏失，不能用預測循環的準確率代替研究收益。未過就留在旁路。 | UL-058 | 尚無 | UL-078 等待 UL-053 |
-| 051 | 未開始 | 尚無 | 尚無 | 尚無 | 遇同名實驗能辨正版本，缺證據時答未知，盲測答案不進檢索。 | UL-058 | 尚無 | UL-050 定義查詢集與答案 |
-| 052 | 未開始 | 尚無 | 尚無 | 尚無 | 拒絕指定種子、非法格式與無法驗證的聲明。重複提案需指出新條件。 | UL-058 | 尚無 | UL-054 等待相依項 |
-| 053 | 未開始 | 尚無 | 尚無 | 尚無 | 能查出錯誤邊界、未來資料洩漏與假引用，作者不能修改本輪評估標準。 | UL-058 | 尚無 | UL-055 等待 UL-054 |
-| 054 | 未開始 | 尚無 | 尚無 | 尚無 | 已出生的世界不被改動，稀有類別漏失與全成本可查，正式預登記批次不被中途改組。 | UL-058 | 尚無 | UL-054 等待相依項 |
-| 055 | 未開始 | 尚無 | 尚無 | 尚無 | 至少兩批獨立比較，有收益、漏失與成本證據。未達標不切換，保留失敗案例與改善方向。 | UL-058 | 尚無 | UL-079 等待相依項 |
-| 056 | 未開始 | 尚無 | 尚無 | 尚無 | 每項結論、數字、成本與反例可追查，研究員不自我認證。 | UL-058 | 尚無 | UL-056 等待 UL-055<br>UL-057 等待 UL-056 |
-| 057 | 未開始 | 尚無 | 尚無 | 尚無 | 無外部 AI 仍可完成整輪。列出仍使用的第三方本機權重，降級不能算原能力通過。 | UL-058 | 尚無 | UL-057 等待 UL-056 |
-| 058 | 未開始 | 尚無 | 尚無 | 尚無 | 本機可重建下一步，未過關任務不能標已接手。R5 尚不代表完全自研。 | UL-058 | 尚無 | UL-058 等待相依項 |
+| 047 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 同一世界的時間切片不能跨組（UL-051，尚無證據）<br>✗ 終點與未來欄位不可見（UL-051，尚無證據）<br>✗ 0 正例不作升級依據（UL-051，尚無證據） | UL-058 | 尚無 | UL-051 等待 UL-046 |
+| 048 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 已重複個案另列（UL-052，尚無證據）<br>✗ 標籤可重算（UL-052，尚無證據）<br>✗ 回報召回、誤報、校準及成本（UL-052，尚無證據） | UL-058 | 尚無 | UL-052 等待 UL-051 |
+| 049 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 新初態、新規則及同時未見兩者分開報（UL-053，尚無證據）<br>✗ 模型未改善時不替換原策略（UL-078，尚無證據） | UL-058 | 尚無 | UL-053 等待 UL-052<br>UL-078 等待 UL-053 |
+| 050 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 衡量覆蓋與漏失（UL-078，尚無證據）<br>✗ 不能用預測循環的準確率代替研究收益（UL-078，尚無證據）<br>✗ 未過就留在旁路（UL-078，尚無證據） | UL-058 | 尚無 | UL-078 等待 UL-053 |
+| 051 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 遇同名實驗能辨正版本（UL-050，尚無證據）<br>✗ 缺證據時答未知（UL-050，尚無證據）<br>✗ 盲測答案不進檢索（UL-050，尚無證據） | UL-058 | 尚無 | UL-050 定義查詢集與答案 |
+| 052 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 拒絕指定種子、非法格式與無法驗證的聲明（UL-054，已有部分基礎，承接的任務尚未開始）<br>✗ 重複提案需指出新條件（UL-054，尚無證據） | UL-058 | 尚無 | UL-054 等待相依項 |
+| 053 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 能查出錯誤邊界、未來資料洩漏與假引用（UL-055，尚無證據）<br>✗ 作者不能修改本輪評估標準（UL-055，尚無證據） | UL-058 | 尚無 | UL-055 等待 UL-054 |
+| 054 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 已出生的世界不被改動（UL-054，已有部分基礎，承接的任務尚未開始）<br>✗ 稀有類別漏失與全成本可查（UL-054，尚無證據）<br>✗ 正式預登記批次不被中途改組（UL-054，已有部分基礎，承接的任務尚未開始） | UL-058 | 尚無 | UL-054 等待相依項 |
+| 055 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 至少兩批獨立比較（UL-079，尚無證據）<br>✗ 有收益、漏失與成本證據（UL-079，尚無證據）<br>✗ 未達標不切換（UL-079，尚無證據）<br>✗ 保留失敗案例與改善方向（UL-079，尚無證據） | UL-058 | 尚無 | UL-079 等待相依項 |
+| 056 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 每項結論、數字、成本與反例可追查（UL-056，尚無證據）<br>✗ 研究員不自我認證（UL-056，尚無證據） | UL-058 | 尚無 | UL-056 等待 UL-055<br>UL-057 等待 UL-056 |
+| 057 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 無外部 AI 仍可完成整輪（UL-057，尚無證據）<br>✗ 列出仍使用的第三方本機權重（UL-057，尚無證據）<br>✗ 降級不能算原能力通過（UL-057，尚無證據） | UL-058 | 尚無 | UL-057 等待 UL-056 |
+| 058 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 本機可重建下一步（UL-057，尚無證據）<br>✗ 未過關任務不能標已接手（UL-058，尚無證據）<br>✗ R5 尚不代表完全自研（UL-058，尚無證據） | UL-058 | 尚無 | UL-057 等待 UL-056<br>UL-058 等待相依項 |
 
 ## M6
 
@@ -190,13 +190,13 @@
 |---|---|---|---|---|---|
 | 059 | **建立本機月額度帳本**<br>新增服務費預設 US$0，排除正常用電和既有訂閱基本費。實作預留、待結、結算與跨月。 | UL-080 | 缺失 | 080 預留、待結、結算與跨月帳本 | 現行表原先只要求額度為零仍可運作，沒有帳本，補為 UL-080。 |
 | 060 | **建立前景效能基準**<br>前景工作在研究開關兩種狀態各至少五次，輪換順序並量 CPU、GPU、RAM、顯存與磁碟。 | UL-059 | 合併 | 059 排程、佇列、資源控制、每日與每週摘要 | 與原案 061 合併。現行表原先漏列開關各五次與 5% 目標，已補進驗收。 |
-| 061 | **完成閒置升載與即時退讓**<br>按前景活動和系統壓力調度模擬、訓練及推論，設定恢復等待與手動暫停。 | UL-059 | 合併 | 059 排程、佇列、資源控制、每日與每週摘要 | 與原案 060 合併。 |
+| 061 | **完成閒置升載與即時退讓**<br>按前景活動和系統壓力調度模擬、訓練及推論，設定恢復等待與手動暫停。 | UL-059<br>UL-060 | 合併 | 059 排程、佇列、資源控制、每日與每週摘要<br>060 演練程式與紀錄 | 與原案 060 合併。 |
 | 062 | **驗證乾淨重建與跨平台啟停**<br>比對程式、環境與前端建置指紋，補 Windows 故障測試與 Linux 回歸。 | UL-061 | 對應 | 061 備份工具、乾淨目錄重建紀錄 | 現行表原先漏列建置指紋與啟停殘留，已補進驗收。 |
 | 063 | **讓 AI 在隔離分支自行修補**<br>從故障建立最小案例，產生候選，獨立比較正確性、成本及退回能力。 | UL-073 | 對應 | 073 登錄檔、隔離修補與退回紀錄 | 無 |
 | 064 | **演練自動推送與合併**<br>在隔離測試倉庫先查機密、附件與可發範圍，再驗證基準、CI 和合併規則。 | UL-081 | 缺失 | 081 隔離測試倉庫、部署與回復紀錄 | 與原案 065 合併補為 UL-081。 |
 | 065 | **演練本機部署與回復**<br>留可恢復備份，先小範圍部署，再以健康與重演檢查決定切換。 | UL-081 | 缺失 | 081 隔離測試倉庫、部署與回復紀錄 | 與原案 064 合併補為 UL-081。 |
-| 066 | **驗收自主研究發布**<br>從允許清單重建研究包，測試重演、隱私、來源、重複發布與撤回，逐項啟用合格流程。 | UL-082 | 缺失 | 082 研究包建置、隱私與撤回測試 | 隱私反例在 UL-061，研究包重建、重複發布與撤回補為 UL-082。 |
-| 067 | **完成故障與換機演練**<br>測強制結束、休眠、斷網、損壞、容量不足和異機或乾淨環境備份還原。 | UL-060<br>UL-061 | 拆分 | 060 演練程式與紀錄<br>061 備份工具、乾淨目錄重建紀錄 | 故障在 UL-060，換機還原在 UL-061。 |
+| 066 | **驗收自主研究發布**<br>從允許清單重建研究包，測試重演、隱私、來源、重複發布與撤回，逐項啟用合格流程。 | UL-061<br>UL-082 | 缺失 | 061 備份工具、乾淨目錄重建紀錄<br>082 研究包建置、隱私與撤回測試 | 隱私反例在 UL-061，研究包重建、重複發布與撤回補為 UL-082。 |
+| 067 | **完成故障與換機演練**<br>測強制結束、休眠、斷網、損壞、容量不足和異機或乾淨環境備份還原。 | UL-060<br>UL-061<br>UL-080 | 拆分 | 060 演練程式與紀錄<br>061 備份工具、乾淨目錄重建紀錄<br>080 預留、待結、結算與跨月帳本 | 故障在 UL-060，換機還原在 UL-061。 |
 | 068 | **通過 24 小時離線測試**<br>以實際時間記錄實算、讓步、停機、異常、峰值與重演差異。 | UL-062 | 對應 | 062 運行紀錄 | 無 |
 | 069 | **通過 7 天日常測試**<br>在平常使用情境運作，檢查資源、模型退回、資料增長、帳本與前景影響。 | UL-064 | 對應 | 064 運行紀錄 | 新表在 24 小時與 7 天之間加入 72 小時，之後加入 30 天。 |
 
@@ -204,17 +204,17 @@
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 059 | 未開始 | 尚無 | 尚無 | 尚無 | 用模擬帳單測競爭、超額、重送、未知費用與降額，只有確需提高上限才詢問，不做真實扣款測試。 | UL-065 | 尚無 | UL-080 定義帳本狀態 |
-| 060 | 未開始 | 尚無 | 尚無 | 尚無 | 列中位數、最差值及實機上限。以 5% 增幅為初始校準目標，沒有量測不宣稱無感。 | UL-065 | 尚無 | UL-059 先做受控短測 |
-| 061 | 未開始 | 尚無 | 尚無 | 尚無 | 測遊戲或編譯切換、感測失效和低磁碟。超標自動縮批或禁用背景加速。 | UL-065 | 尚無 | UL-059 先做受控短測 |
-| 062 | 未開始 | 尚無 | 尚無 | 尚無 | 舊 dist 和舊套件能被發現，離線缺依賴可回復，啟停不遺留工作程序。 | UL-065 | 尚無 | UL-061 等待 UL-059 |
-| 063 | 未開始 | 尚無 | 尚無 | 尚無 | 故意使測試放寬的候選不被採用。舊決策、原始資料及測試不能遭候選覆寫。 | UL-065 | 尚無 | UL-073 等待 UL-059 |
-| 064 | 未開始 | 尚無 | 尚無 | 尚無 | 虛構金鑰不外傳。舊提交綠燈、衝突與失敗 CI 都不能放行。 | UL-065 | 尚無 | UL-081 等待 UL-073 |
-| 065 | 未開始 | 尚無 | 尚無 | 尚無 | 故障版本能回到已知合格版，保留事件，舊資料沒有被新版污染。 | UL-065 | 尚無 | UL-081 等待 UL-073 |
-| 066 | 未開始 | 尚無 | 尚無 | 尚無 | 測試發布可重建且不洩漏資料，未過只阻擋該動作。公開成果要能更正與追溯。 | UL-065 | 尚無 | UL-082 等待相依項 |
-| 067 | 未開始 | 尚無 | 尚無 | 尚無 | 原始索引與共同前綴一致，無重複提交或扣款。未做實體換機要明列限制。 | UL-065 | 尚無 | UL-060 等待 UL-059<br>UL-061 等待 UL-059 |
-| 068 | 未開始 | 尚無 | 尚無 | 尚無 | 完整 24 小時報告符合預登記門檻，無靜默遺失。失敗修正後重驗，不能用加速模擬代替。 | UL-065 | 尚無 | UL-062 等待相依項 |
-| 069 | 未開始 | 尚無 | 尚無 | 尚無 | 連續觀察 7 天，列出實際停機。換空白對話可從 Git 與本機證據接手。未達標項目重驗。 | UL-065 | 尚無 | UL-064 等待 UL-063 |
+| 059 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 用模擬帳單測競爭、超額、重送、未知費用與降額（UL-080，尚無證據）<br>✗ 只有確需提高上限才詢問（UL-080，尚無證據）<br>✗ 不做真實扣款測試（UL-080，尚無證據） | UL-065 | 尚無 | UL-080 定義帳本狀態 |
+| 060 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 列中位數、最差值及實機上限（UL-059，尚無證據）<br>✗ 以 5% 增幅為初始校準目標（UL-059，尚無證據）<br>✗ 沒有量測不宣稱無感（UL-059，尚無證據） | UL-065 | 尚無 | UL-059 先做受控短測 |
+| 061 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 測遊戲或編譯切換、感測失效和低磁碟（UL-059，尚無證據）<br>✗ 超標自動縮批或禁用背景加速（UL-059，尚無證據） | UL-065 | 尚無 | UL-059 先做受控短測<br>UL-060 等待 UL-059 |
+| 062 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 舊 dist 和舊套件能被發現（UL-061，尚無證據）<br>✗ 離線缺依賴可回復（UL-061，尚無證據）<br>✗ 啟停不遺留工作程序（UL-061，尚無證據） | UL-065 | 尚無 | UL-061 等待 UL-059 |
+| 063 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 故意使測試放寬的候選不被採用（UL-073，尚無證據）<br>✗ 舊決策、原始資料及測試不能遭候選覆寫（UL-073，尚無證據） | UL-065 | 尚無 | UL-073 等待 UL-059 |
+| 064 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 虛構金鑰不外傳（UL-081，尚無證據）<br>✗ 舊提交綠燈、衝突與失敗 CI 都不能放行（UL-081，尚無證據） | UL-065 | 尚無 | UL-081 等待 UL-073 |
+| 065 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 故障版本能回到已知合格版（UL-081，尚無證據）<br>✗ 保留事件（UL-081，尚無證據）<br>✗ 舊資料沒有被新版污染（UL-081，尚無證據） | UL-065 | 尚無 | UL-081 等待 UL-073 |
+| 066 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 測試發布可重建且不洩漏資料（UL-082，尚無證據）<br>✗ 未過只阻擋該動作（UL-082，尚無證據）<br>✗ 公開成果要能更正與追溯（UL-082，尚無證據） | UL-065 | 尚無 | UL-061 等待 UL-059<br>UL-082 等待相依項 |
+| 067 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 原始索引與共同前綴一致（UL-061，尚無證據）<br>✗ 無重複提交或扣款（UL-080，尚無證據）<br>✗ 未做實體換機要明列限制（UL-061，尚無證據） | UL-065 | 尚無 | UL-060 等待 UL-059<br>UL-061 等待 UL-059<br>UL-080 定義帳本狀態 |
+| 068 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 完整 24 小時報告符合預登記門檻（UL-062，尚無證據）<br>✗ 無靜默遺失（UL-062，尚無證據）<br>✗ 失敗修正後重驗（UL-062，尚無證據）<br>✗ 不能用加速模擬代替（UL-062，尚無證據） | UL-065 | 尚無 | UL-062 等待相依項 |
+| 069 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 連續觀察 7 天（UL-064，尚無證據）<br>✗ 列出實際停機（UL-064，尚無證據）<br>✗ 換空白對話可從 Git 與本機證據接手（UL-064，尚無證據）<br>✗ 未達標項目重驗（UL-064，尚無證據） | UL-065 | 尚無 | UL-064 等待 UL-063 |
 
 ## M7
 
@@ -223,15 +223,15 @@
 | 原案 | 原始研究目標 | 現行編號 | 關係 | 現行交付內容 | 差異與缺口 |
 |---|---|---|---|---|---|
 | 070 | **完成自研語料清單**<br>承接 M1 來源登錄，分開一般語料、科研、合成練習、外來產物與盲測，去重後分組切分。 | UL-066 | 對應 | 066 來源清單、雜湊、去重、持出 | 無 |
-| 071 | **建立可逆編碼與自有詞表**<br>在訓練組建立位元組或自研分詞，測繁中、英文、罕見字與數值。 | UL-067 | 對應 | 067 訓練與編解碼程式 | 無 |
+| 071 | **建立可逆編碼與自有詞表**<br>在訓練組建立位元組或自研分詞，測繁中、英文、罕見字與數值。 | UL-066<br>UL-067 | 對應 | 066 來源清單、雜湊、去重、持出<br>067 訓練與編解碼程式 | 無 |
 | 072 | **量測可負擔的訓練規模**<br>用極小批次估計吞吐、記憶體、檢查點、閒置時間與費用，選下一個能執行的規模。 | UL-068 | 合併 | 068 模型、最佳化、檢查點、推論 | 與原案 073、074 合併。現行表原先漏列規模量測，已補進驗收。 |
 | 073 | **從隨機初始化訓練微型模型**<br>自建因果序列模型、損失、更新流程、取樣與停止機制。 | UL-068 | 合併 | 068 模型、最佳化、檢查點、推論 | 與原案 072、074 合併。 |
 | 074 | **驗證斷點與從頭重建**<br>保存初始參數、詞表、批次、最佳化、亂數、學習率與環境。 | UL-068 | 合併 | 068 模型、最佳化、檢查點、推論 | 與原案 072、073 合併。 |
 | 075 | **設計首個自主架構假說**<br>規格化嵌入、位置、序列、記憶與輸出，提出長期事件記憶能否增加有效反例的問題。 | UL-083 | 缺失 | 083 架構規格、消融報告 | 與原案 076 合併補為 UL-083。 |
 | 076 | **執行等成本消融**<br>比較移除長記憶、打亂檢索、短狀態、完整候選，核對每位元組損失與實際成本。 | UL-083 | 缺失 | 083 架構規格、消融報告 | 與原案 075 合併補為 UL-083。 |
 | 077 | **凍結通用能力評估**<br>建立繁中與英文新題、至少三個非宇宙領域、跨格式及未知題，從開發集設定絕對合格線。 | UL-084 | 缺失 | 084 題組、合格線、保管紀錄 | 評估題組須在訓練前凍結，現行表原先把它放在訓練後，補為 UL-084。 |
-| 078 | **分階段訓練通用語言模型**<br>用合規來源進行預訓練與指令學習，每次只擴大一個因素，追蹤損失與舊能力。 | UL-069 | 對應 | 069 權重譜系、學習曲線、消融 | 無 |
-| 079 | **驗收 L3 跨領域能力**<br>移除宇宙專用模組分項測試，加入無答案、假前提及干擾手冊。 | UL-070 | 對應 | 070 盲測題組、評分紀錄 | 無 |
+| 078 | **分階段訓練通用語言模型**<br>用合規來源進行預訓練與指令學習，每次只擴大一個因素，追蹤損失與舊能力。 | UL-068<br>UL-069 | 對應 | 068 模型、最佳化、檢查點、推論<br>069 權重譜系、學習曲線、消融 | 無 |
+| 079 | **驗收 L3 跨領域能力**<br>移除宇宙專用模組分項測試，加入無答案、假前提及干擾手冊。 | UL-070<br>UL-084 | 對應 | 070 盲測題組、評分紀錄<br>084 題組、合格線、保管紀錄 | 無 |
 | 080 | **接入自研語言與研究模組**<br>整合自研記憶、觀測編碼、規劃、反證、工程、語言和驗證，逐項替換外部元件。 | UL-071 | 對應 | 071 專項訓練、逐任務比較 | 無 |
 | 081 | **在乾淨環境重建**<br>依清單重建小型訓練與正式推論，核對依賴、版本、檔案來源和停止機制。 | UL-061<br>UL-072 | 拆分 | 061 備份工具、乾淨目錄重建紀錄<br>072 隔離環境紀錄、M7 驗收 | 乾淨重建在 UL-061，無外來權重的重建在 UL-072。 |
 | 082 | **完成 R6 斷網雙案例**<br>停用外部帳號、網路、推論端點及第三方權重，使用未見問題測一次成功、一次反證或證據不足。 | UL-072 | 合併 | 072 隔離環境紀錄、M7 驗收 | 與原案 083 合併。現行表原先漏列一次成功與一次反證，已補進驗收。 |
@@ -241,20 +241,20 @@
 
 | 原案 | 狀態 | 程式 | 測試證據 | 研究證據 | 原始驗收條件 | 階段驗收項 | 完成提交 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| 070 | 未開始 | 尚無 | 尚無 | 尚無 | 可追查來源和撤回影響，最終從零基準排除外部教師與來源不明資料。 | UL-072 | 尚無 | UL-066 選定可公開使用的語料 |
-| 071 | 未開始 | 尚無 | 尚無 | 尚無 | 往返無失真，詞表指紋可重建，持出集不參與建立。 | UL-072 | 尚無 | UL-067 等待 UL-066 |
-| 072 | 未開始 | 尚無 | 尚無 | 尚無 | 列資源假設與上限。超出能力先縮小，不假設一定能訓練大型模型。 | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型 |
-| 073 | 未開始 | 尚無 | 尚無 | 尚無 | 極小樣本可刻意記住。改未來 token 不影響較早輸出，梯度與數值穩定。 | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型 |
-| 074 | 未開始 | 尚無 | 尚無 | 尚無 | 比較續訓與未中斷下一批，滿足聲明的重現等級。無第三方權重。 | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型 |
-| 075 | 未開始 | 尚無 | 尚無 | 尚無 | 可畫出張量形狀、資料流、成本和可推翻條件，清楚區分沿用方法與新猜想。 | UL-072 | 尚無 | UL-083 等待 UL-069 |
-| 076 | 未開始 | 尚無 | 尚無 | 尚無 | 若打亂記憶無影響則撤回相關主張，沒有優勢保留簡單版。 | UL-072 | 尚無 | UL-083 等待 UL-069 |
-| 077 | 未開始 | 尚無 | 尚無 | 尚無 | 閱讀、摘要、多輪、推理、程式及新規則都有對照，保留兩批新盲測資料。 | UL-072 | 尚無 | UL-084 等待 UL-066 |
-| 078 | 未開始 | 尚無 | 尚無 | 尚無 | 保留實際成本與檢查點。發散、遺忘或無持出改善時可停下回退。 | UL-072 | 尚無 | UL-069 等待相依項 |
-| 079 | 未開始 | 尚無 | 尚無 | 尚無 | 兩批獨立面板各必要領域都達標，無重大證據捏造和資料洩漏。不足時停在試驗版。 | UL-072 | 尚無 | UL-070 等待 UL-069 |
-| 080 | 未開始 | 尚無 | 尚無 | 尚無 | 能從輸入到報告追查全部必要模組、資料與權重來源，與 R5 同成本對照。 | UL-072 | 尚無 | UL-071 等待相依項 |
-| 081 | 未開始 | 尚無 | 尚無 | 尚無 | 未再次全量訓練需明列。移除必要元件應明確報錯或標降級，不得暗用第三方替代。 | UL-065<br>UL-072 | 尚無 | UL-061 等待 UL-059<br>UL-072 等待相依項 |
-| 082 | 未開始 | 尚無 | 尚無 | 尚無 | 兩輪皆能自研完成、重算數字、保留反例與繁中交接。載入清單證明無隱性外來權重。 | UL-072 | 尚無 | UL-072 等待相依項 |
-| 083 | 未開始 | 尚無 | 尚無 | 尚無 | 所有必要能力有證據才標 R6。若仍有依賴，列缺口與最近合格版。通過後選一個新研究問題，開始下一輪。 | UL-072 | 尚無 | UL-072 等待相依項 |
+| 070 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 可追查來源和撤回影響（UL-066，尚無證據）<br>✗ 最終從零基準排除外部教師與來源不明資料（UL-066，尚無證據） | UL-072 | 尚無 | UL-066 選定可公開使用的語料 |
+| 071 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 往返無失真（UL-067，尚無證據）<br>✗ 詞表指紋可重建（UL-067，尚無證據）<br>✗ 持出集不參與建立（UL-066，尚無證據） | UL-072 | 尚無 | UL-066 選定可公開使用的語料<br>UL-067 等待 UL-066 |
+| 072 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 列資源假設與上限（UL-068，尚無證據）<br>✗ 超出能力先縮小（UL-068，尚無證據）<br>✗ 不假設一定能訓練大型模型（UL-068，尚無證據） | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型 |
+| 073 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 極小樣本可刻意記住（UL-068，尚無證據）<br>✗ 改未來 token 不影響較早輸出（UL-068，尚無證據）<br>✗ 梯度與數值穩定（UL-068，尚無證據） | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型 |
+| 074 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 比較續訓與未中斷下一批（UL-068，尚無證據）<br>✗ 滿足聲明的重現等級（UL-068，尚無證據）<br>✗ 無第三方權重（UL-068，尚無證據） | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型 |
+| 075 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 可畫出張量形狀、資料流、成本和可推翻條件（UL-083，尚無證據）<br>✗ 清楚區分沿用方法與新猜想（UL-083，尚無證據） | UL-072 | 尚無 | UL-083 等待 UL-069 |
+| 076 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 若打亂記憶無影響則撤回相關主張（UL-083，尚無證據）<br>✗ 沒有優勢保留簡單版（UL-083，尚無證據） | UL-072 | 尚無 | UL-083 等待 UL-069 |
+| 077 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 閱讀、摘要、多輪、推理、程式及新規則都有對照（UL-084，尚無證據）<br>✗ 保留兩批新盲測資料（UL-084，尚無證據） | UL-072 | 尚無 | UL-084 等待 UL-066 |
+| 078 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 保留實際成本與檢查點（UL-069，尚無證據）<br>✗ 發散、遺忘或無持出改善時可停下回退（UL-069，尚無證據） | UL-072 | 尚無 | UL-068 先做可用 CPU 驗證的小模型<br>UL-069 等待相依項 |
+| 079 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 兩批獨立面板各必要領域都達標（UL-070，尚無證據）<br>✗ 無重大證據捏造和資料洩漏（UL-070，尚無證據）<br>✗ 不足時停在試驗版（UL-070，尚無證據） | UL-072 | 尚無 | UL-070 等待 UL-069<br>UL-084 等待 UL-066 |
+| 080 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 能從輸入到報告追查全部必要模組、資料與權重來源（UL-071，尚無證據）<br>✗ 與 R5 同成本對照（UL-071，尚無證據） | UL-072 | 尚無 | UL-071 等待相依項 |
+| 081 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 未再次全量訓練需明列（UL-072，尚無證據）<br>✗ 移除必要元件應明確報錯或標降級（UL-072，尚無證據）<br>✗ 不得暗用第三方替代（UL-072，尚無證據） | UL-065<br>UL-072 | 尚無 | UL-061 等待 UL-059<br>UL-072 等待相依項 |
+| 082 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 兩輪皆能自研完成、重算數字、保留反例與繁中交接（UL-072，尚無證據）<br>✗ 載入清單證明無隱性外來權重（UL-072，尚無證據） | UL-072 | 尚無 | UL-072 等待相依項 |
+| 083 | 未開始 | 尚無 | 尚無 | 尚無 | ✗ 所有必要能力有證據才標 R6（UL-072，尚無證據）<br>✗ 若仍有依賴（UL-072，尚無證據）<br>✗ 列缺口與最近合格版（UL-072，尚無證據）<br>✗ 通過後選一個新研究問題（UL-072，尚無證據）<br>✗ 開始下一輪（UL-072，尚無證據） | UL-072 | 尚無 | UL-072 等待相依項 |
 
 ## 原案沒有的現行任務
 
@@ -265,4 +265,4 @@
 | UL-049 | M4 整體驗收 | PLAN M4 |
 | UL-063 | 72 小時運行 | 任務書第九節 |
 | UL-065 | 30 天運行與 M6 驗收 | 任務書第九節 |
-| UL-085 | 公開研究證據的獨立驗證入口 | 2027-01-02 外部檢查：EXP-004 凍結分析會接受不可能的格數、識別碼與摘要。G07、G14 |
+| UL-086 | 逐句驗收與完成條件的自動把關 | 2027-01-02 稽核：原案有 4 項在條件未滿足時已標為完成。G01、G07 |

@@ -1,0 +1,207 @@
+# 由 python tools/ci.py --record 產生，請勿手改。
+# 每項任務最早一次涵蓋其全部提交、且通過的 CI。run 是 GitHub Actions 的執行編號。
+
+[task.UL-001]
+run = 52793973062
+commit = "9dc21e5eec86b449f623318b73b4154f3af01b56"
+at = "2026-12-30T16:40:26Z"
+
+[task.UL-002]
+run = 52793973062
+commit = "9dc21e5eec86b449f623318b73b4154f3af01b56"
+at = "2026-12-30T16:40:26Z"
+
+[task.UL-003]
+run = 52793973062
+commit = "9dc21e5eec86b449f623318b73b4154f3af01b56"
+at = "2026-12-30T16:40:26Z"
+
+[task.UL-004]
+run = 52793973062
+commit = "9dc21e5eec86b449f623318b73b4154f3af01b56"
+at = "2026-12-30T16:40:26Z"
+
+[task.UL-005]
+run = 52905519311
+commit = "9dc2b22d7a0d45fb6fb6113c2d8e67eeea3af7ec"
+at = "2026-12-31T05:02:02Z"
+
+[task.UL-006]
+run = 52905519311
+commit = "9dc2b22d7a0d45fb6fb6113c2d8e67eeea3af7ec"
+at = "2026-12-31T05:02:02Z"
+
+[task.UL-007]
+run = 52905519311
+commit = "9dc2b22d7a0d45fb6fb6113c2d8e67eeea3af7ec"
+at = "2026-12-31T05:02:02Z"
+
+[task.UL-008]
+run = 52905519311
+commit = "9dc2b22d7a0d45fb6fb6113c2d8e67eeea3af7ec"
+at = "2026-12-31T05:02:02Z"
+
+[task.UL-009]
+run = 52905519311
+commit = "9dc2b22d7a0d45fb6fb6113c2d8e67eeea3af7ec"
+at = "2026-12-31T05:02:02Z"
+
+[task.UL-010]
+run = 52906446411
+commit = "cd86cd4cbcf284f11035faa891f61f4c65d66eca"
+at = "2026-12-31T05:09:42Z"
+
+[task.UL-011]
+run = 52906446411
+commit = "cd86cd4cbcf284f11035faa891f61f4c65d66eca"
+at = "2026-12-31T05:09:42Z"
+
+[task.UL-012]
+run = 52906446411
+commit = "cd86cd4cbcf284f11035faa891f61f4c65d66eca"
+at = "2026-12-31T05:09:42Z"
+
+[task.UL-013]
+run = 52906446411
+commit = "cd86cd4cbcf284f11035faa891f61f4c65d66eca"
+at = "2026-12-31T05:09:42Z"
+
+[task.UL-014]
+run = 52906446411
+commit = "cd86cd4cbcf284f11035faa891f61f4c65d66eca"
+at = "2026-12-31T05:09:42Z"
+
+[task.UL-015]
+run = 52907975590
+commit = "7f50a8e990139005403c07840507f76dfa385c5a"
+at = "2026-12-31T05:22:01Z"
+
+[task.UL-016]
+run = 52907975590
+commit = "7f50a8e990139005403c07840507f76dfa385c5a"
+at = "2026-12-31T05:22:01Z"
+
+[task.UL-017]
+run = 52907975590
+commit = "7f50a8e990139005403c07840507f76dfa385c5a"
+at = "2026-12-31T05:22:01Z"
+
+[task.UL-018]
+run = 52907975590
+commit = "7f50a8e990139005403c07840507f76dfa385c5a"
+at = "2026-12-31T05:22:01Z"
+
+[task.UL-019]
+run = 52907975590
+commit = "7f50a8e990139005403c07840507f76dfa385c5a"
+at = "2026-12-31T05:22:01Z"
+
+[task.UL-020]
+run = 52907975590
+commit = "7f50a8e990139005403c07840507f76dfa385c5a"
+at = "2026-12-31T05:22:01Z"
+
+[task.UL-021]
+run = 52908942858
+commit = "9154270804fda7b26c53082731b4ba53c80f4241"
+at = "2026-12-31T05:30:09Z"
+
+[task.UL-022]
+run = 52908942858
+commit = "9154270804fda7b26c53082731b4ba53c80f4241"
+at = "2026-12-31T05:30:09Z"
+
+[task.UL-023]
+run = 52908942858
+commit = "9154270804fda7b26c53082731b4ba53c80f4241"
+at = "2026-12-31T05:30:09Z"
+
+[task.UL-024]
+run = 52943688368
+commit = "649f4f02274ffa76f703737ef0b82c834a485f23"
+at = "2026-12-31T09:56:48Z"
+
+[task.UL-025]
+run = 52943688368
+commit = "649f4f02274ffa76f703737ef0b82c834a485f23"
+at = "2026-12-31T09:56:48Z"
+
+[task.UL-026]
+run = 52943688368
+commit = "649f4f02274ffa76f703737ef0b82c834a485f23"
+at = "2026-12-31T09:56:48Z"
+
+[task.UL-027]
+run = 52943688368
+commit = "649f4f02274ffa76f703737ef0b82c834a485f23"
+at = "2026-12-31T09:56:48Z"
+
+[task.UL-028]
+run = 52943688368
+commit = "649f4f02274ffa76f703737ef0b82c834a485f23"
+at = "2026-12-31T09:56:48Z"
+
+[task.UL-029]
+run = 52943692367
+commit = "9c0a21ebfa4af83abdb18ead8ccaa37e729b4995"
+at = "2026-12-31T09:56:50Z"
+
+[task.UL-030]
+run = 52943692367
+commit = "9c0a21ebfa4af83abdb18ead8ccaa37e729b4995"
+at = "2026-12-31T09:56:50Z"
+
+[task.UL-031]
+run = 53049125657
+commit = "bb6e4a9d466fb448e51da5e9def3f1e16f93c057"
+at = "2026-12-31T22:33:21Z"
+
+[task.UL-032]
+run = 53049521495
+commit = "d8d09d35a3e58357f037d785586542d085a17d84"
+at = "2026-12-31T22:36:34Z"
+
+[task.UL-033]
+run = 53050491168
+commit = "72674c5f9d80983b817d3e5a0d42f8aa10aff123"
+at = "2026-12-31T22:44:57Z"
+
+[task.UL-034]
+run = 53050491168
+commit = "72674c5f9d80983b817d3e5a0d42f8aa10aff123"
+at = "2026-12-31T22:44:57Z"
+
+[task.UL-035]
+run = 53053366976
+commit = "d044a4c9ba1203df2bbd618b5f12557a2ea26856"
+at = "2026-12-31T23:09:50Z"
+
+[task.UL-036]
+run = 53057061695
+commit = "1f8aa47860aef2400a471b7ddefc69b20ea40b0b"
+at = "2026-12-31T23:42:25Z"
+
+[task.UL-037]
+run = 53057213862
+commit = "d7037c6d7d914d9a55d258617b6a894de571a755"
+at = "2026-12-31T23:43:48Z"
+
+[task.UL-039]
+run = 53057213862
+commit = "d7037c6d7d914d9a55d258617b6a894de571a755"
+at = "2026-12-31T23:43:48Z"
+
+[task.UL-041]
+run = 53272763444
+commit = "f86a518160c1119f8611a8f1aaba77af5400100a"
+at = "2027-01-02T08:32:50Z"
+
+[task.UL-042]
+run = 53272763444
+commit = "f86a518160c1119f8611a8f1aaba77af5400100a"
+at = "2027-01-02T08:32:50Z"
+
+[task.UL-085]
+run = 53271849711
+commit = "be15ebd92b39b97bd8513be0717eaf14a8df8e91"
+at = "2027-01-02T08:24:00Z"

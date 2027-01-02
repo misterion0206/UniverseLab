@@ -3,6 +3,8 @@
 # title、package、goal、accept 逐字取自原稿，不改寫。to 是 docs/tasks.toml 的現行編號。
 # relation  對應、合併、拆分、延後、缺失。缺失指原本沒有去向，已在現行表補上。
 # note      差異與尚無證據的部分。
+# clauses   accept 逐句拆開，合起來必須等於原文。task 是負責這一句的現行任務，proof 是證據。
+#           missing 寫明還缺什麼。沒有證據或寫了 missing 的句子，會擋住負責它的任務改為完成。
 # code、tests、evidence  只列已存在的檔案。空白表示還沒有。
 # 狀態、提交、階段驗收與下一步由 docs/tasks.toml 推導，不在這裡另記。
 # 修改後執行 python tools/origin.py --write，再執行 python tools/origin.py --check。
@@ -13,6 +15,12 @@ title = "先寫會失敗的規格測試"
 package = "M1a　唯讀 v1 世界規格"
 goal = "在隔離工作樹記錄舊測試基準，新增 v1 來回、非法輸入、未知版本、身分及共同前綴案例。"
 accept = "舊測試仍通過，新測試只因缺少指定能力而失敗。留存測試名稱與預期差異，不合併紅燈版本。"
+clauses = [
+  { text = "舊測試仍通過", task = "UL-001", proof = ["docs/PROGRESS.md"] },
+  { text = "新測試只因缺少指定能力而失敗", task = "UL-001", proof = ["docs/PROGRESS.md"] },
+  { text = "留存測試名稱與預期差異", task = "UL-001", proof = ["docs/PROGRESS.md"] },
+  { text = "不合併紅燈版本", task = "UL-001", proof = ["docs/PROGRESS.md"] },
+]
 to = ["UL-001"]
 relation = "對應"
 note = ""
@@ -26,6 +34,10 @@ title = "展開舊 2D 世界規格"
 package = "M1a　唯讀 v1 世界規格"
 goal = "從 pilot-v1.json 核對 rule、seed、128×72、環面、同步八鄰域、亂數、密度與資料型別，建立不可變規格。"
 accept = "舊參數能展開所有物理欄位。非法種子、缺欄、未知物理欄位及版本明確拒絕。"
+clauses = [
+  { text = "舊參數能展開所有物理欄位", task = "UL-002", proof = ["tests/test_world_spec.py::test_spec_exposes_every_physical_field_from_the_pilot"] },
+  { text = "非法種子、缺欄、未知物理欄位及版本明確拒絕", task = "UL-002", proof = ["tests/test_world_spec.py::test_invalid_legacy_seed", "tests/test_world_spec.py::test_reader_rejects_missing_physical_field", "tests/test_world_spec.py::test_reader_cannot_ignore_incompatible_physics", "tests/test_world_spec.py::test_unknown_serialized_versions_are_explicit", "tests/test_world_spec.py::test_unknown_legacy_engine_is_not_silently_upgraded"] },
+]
 to = ["UL-002"]
 relation = "對應"
 note = ""
@@ -39,6 +51,11 @@ title = "固定序列化與世界身分"
 package = "M1a　唯讀 v1 世界規格"
 goal = "定義規範化位元組、版本解析及讀回，將觀測期限、取樣和播放設定排除於身分之外。"
 accept = "改欄位順序與期限仍同身分，改有效規則或種子則不同。相同世界共同步數逐格一致。"
+clauses = [
+  { text = "改欄位順序與期限仍同身分", task = "UL-003", proof = ["tests/test_world_spec.py::test_frozen_document_and_reordered_json_have_one_identity", "tests/test_world_spec.py::test_observation_settings_do_not_belong_in_world_bytes", "tests/test_plans.py::test_attempts_preserve_plan"] },
+  { text = "改有效規則或種子則不同", task = "UL-003", proof = ["tests/test_world_spec.py::test_changing_rule_or_seed_changes_identity"] },
+  { text = "相同世界共同步數逐格一致", task = "UL-003", proof = ["tests/test_world_spec.py::test_round_trip_preserves_identity_and_every_shared_step"] },
+]
 to = ["UL-003"]
 relation = "對應"
 note = ""
@@ -52,6 +69,12 @@ title = "驗收 M1a 的新讀取路徑"
 package = "M1a　唯讀 v1 世界規格"
 goal = "讓全部先導資料實際經新解析器重演，同時執行 lab.verify、pytest 和交接檢查。"
 accept = "640 筆逐欄一致，1,280 個摘要相符。保留新路徑證據，未改資料庫、排程、畫面、基準或物理法則。"
+clauses = [
+  { text = "640 筆逐欄一致", task = "UL-004", proof = ["tests/test_world_spec_replay.py::test_full_pilot_from_saved_specs"] },
+  { text = "1,280 個摘要相符", task = "UL-004", proof = ["tests/test_world_spec_replay.py::test_full_pilot_from_saved_specs"] },
+  { text = "保留新路徑證據", task = "UL-004", proof = ["docs/PROGRESS.md"] },
+  { text = "未改資料庫、排程、畫面、基準或物理法則", task = "UL-004", proof = ["docs/PROGRESS.md"] },
+]
 to = ["UL-004"]
 relation = "對應"
 note = ""
@@ -65,6 +88,10 @@ title = "建立可還原的舊庫樣本"
 package = "M1b　舊資料相容與傳承"
 goal = "在隔離目錄準備舊 jobs、快照、空庫、缺檔與未知版本樣本，保存一致性備份。"
 accept = "另目錄還原後索引、步數與內容對得上，原庫無寫入。"
+clauses = [
+  { text = "另目錄還原後索引、步數與內容對得上", task = "UL-005", proof = ["tests/test_legacy_backup.py::test_restore_committed_only"] },
+  { text = "原庫無寫入", task = "UL-005", proof = ["tests/test_legacy_backup.py::test_restore_committed_only"] },
+]
 to = ["UL-005"]
 relation = "對應"
 note = ""
@@ -78,6 +105,11 @@ title = "加入唯讀映射與旁表"
 package = "M1b　舊資料相容與傳承"
 goal = "將舊列連到版本化規格。不能解析的列保留原文並標待處理。"
 accept = "重跑兩次不重複建檔，已對應與待處理合計等於原始列數，舊入口能恢復。"
+clauses = [
+  { text = "重跑兩次不重複建檔", task = "UL-006", proof = ["tests/test_legacy_index.py::test_repeated_index_and_rollback"] },
+  { text = "已對應與待處理合計等於原始列數", task = "UL-006", proof = ["tests/test_legacy_index.py::test_repeated_index_and_rollback"] },
+  { text = "舊入口能恢復", task = "UL-006", proof = ["tests/test_legacy_index.py::test_repeated_index_and_rollback"] },
+]
 to = ["UL-006"]
 relation = "對應"
 note = ""
@@ -91,6 +123,10 @@ title = "區分觀察、重算與主張"
 package = "M1b　舊資料相容與傳承"
 goal = "保留原始觀察，新增分析版本、證據關係、更正與撤回事件。"
 accept = "同一世界可並列兩版量測。撤回解釋後原始記錄與歷史引用仍可查。"
+clauses = [
+  { text = "同一世界可並列兩版量測", task = "UL-007", proof = ["tests/test_evidence.py::test_versions_and_history"] },
+  { text = "撤回解釋後原始記錄與歷史引用仍可查", task = "UL-007", proof = ["tests/test_evidence.py::test_versions_and_history"] },
+]
 to = ["UL-007"]
 relation = "對應"
 note = ""
@@ -104,6 +140,11 @@ title = "登錄資料來源與用途"
 package = "M1b　舊資料相容與傳承"
 goal = "開始 L0 來源登錄，分開探索、已知校準圖、重演、語料、盲測與外來模型產物。"
 accept = "從任一樣本反查來源、用途與版本。來源不明者隔離，校準圖不計入發現。"
+clauses = [
+  { text = "從任一樣本反查來源、用途與版本", task = "UL-008", proof = ["tests/test_provenance.py::test_purpose_and_provenance"] },
+  { text = "來源不明者隔離", task = "UL-008", proof = ["tests/test_provenance.py::test_purpose_and_provenance"] },
+  { text = "校準圖不計入發現", task = "UL-008", proof = ["tests/test_provenance.py::test_purpose_and_provenance"] },
+]
 to = ["UL-008"]
 relation = "對應"
 note = ""
@@ -117,7 +158,11 @@ title = "強化跨階段交接檢查"
 package = "M1b　舊資料相容與傳承"
 goal = "核對上次提交、五欄交接及需求去向，保留追加更正方式。"
 accept = "刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗。新對話找得到下一步。"
-to = ["UL-009"]
+clauses = [
+  { text = "刪除 M0、刪除最新 M1、把 25 改成 999 三個測試都能暴露缺漏或標未驗", task = "UL-009", proof = ["tests/test_history.py::test_append_only_history"] },
+  { text = "新對話找得到下一步", task = "UL-074", proof = [] },
+]
+to = ["UL-009", "UL-074"]
 relation = "對應"
 note = "空白對話接手沒有實測，見原案 028。"
 code = ["tools/resume.py"]
@@ -130,6 +175,11 @@ title = "拆開觀測計畫與執行紀錄"
 package = "M1c　分離觀測、執行與研究決策"
 goal = "同一世界允許多個期限，各工作保存原計畫、嘗試編號和提交步數。"
 accept = "重試不新增獨立樣本，舊作業沿用舊期限，修改播放設定不影響狀態。"
+clauses = [
+  { text = "重試不新增獨立樣本", task = "UL-010", proof = ["tests/test_plans.py::test_attempts_preserve_plan"] },
+  { text = "舊作業沿用舊期限", task = "UL-010", proof = ["tests/test_plans.py::test_legacy_plan"] },
+  { text = "修改播放設定不影響狀態", task = "UL-010", proof = ["tests/test_plans.py::test_attempts_preserve_plan", "tests/test_observer_contract.py::test_observation_and_horizon_do_not_change_the_world"] },
+]
 to = ["UL-010"]
 relation = "對應"
 note = ""
@@ -143,6 +193,11 @@ title = "支援不同期限與不完整尾段"
 package = "M1c　分離觀測、執行與研究決策"
 goal = "移除固定終點假設，測試 0、1、31、32、33、255、256、257 步。"
 accept = "每案正好停在目標步，重啟與不中斷版本共同前綴相同，無前幀時不捏造數值。"
+clauses = [
+  { text = "每案正好停在目標步", task = "UL-011", proof = ["tests/test_windows.py::test_windows"] },
+  { text = "重啟與不中斷版本共同前綴相同", task = "UL-011", proof = ["tests/test_windows.py::test_windows"] },
+  { text = "無前幀時不捏造數值", task = "UL-011", proof = ["tests/test_windows.py::test_windows"] },
+]
 to = ["UL-011"]
 relation = "對應"
 note = ""
@@ -156,6 +211,11 @@ title = "固定兩種活動率定義"
 package = "M1c　分離觀測、執行與研究決策"
 goal = "分開最後一次轉移與最近 16 次轉移，保存分母、終點、指標版本和缺值。"
 accept = "用舊面板獨立複查 504 筆差異、9 筆跨過 5% 的事後分析。若不同先解釋差異，不改原 CSV。"
+clauses = [
+  { text = "用舊面板獨立複查 504 筆差異、9 筆跨過 5% 的事後分析", task = "UL-012", proof = ["tests/test_activity.py::test_posthoc_panel"] },
+  { text = "若不同先解釋差異", task = "UL-012", proof = ["tests/test_activity.py::test_posthoc_panel"] },
+  { text = "不改原 CSV", task = "UL-012", proof = ["tests/test_observer_contract.py::test_frozen_pilot_identity"] },
+]
 to = ["UL-012"]
 relation = "對應"
 note = ""
@@ -169,6 +229,11 @@ title = "記錄完整候選與取捨"
 package = "M1c　分離觀測、執行與研究決策"
 goal = "提案連接假設、成本、決策前特徵、抽樣機率與入選、拒絕、延後或抽查原因。"
 accept = "能重建所有候選去向。未觀測結局標未知，重送不重算樣本或成本。"
+clauses = [
+  { text = "能重建所有候選去向", task = "UL-013", proof = ["tests/test_selection.py::test_reconstruct_dispositions"] },
+  { text = "未觀測結局標未知", task = "UL-013", proof = ["tests/test_selection.py::test_reconstruct_dispositions"] },
+  { text = "重送不重算樣本或成本", task = "UL-013", proof = ["tests/test_selection.py::test_reconstruct_dispositions"] },
+]
 to = ["UL-013"]
 relation = "對應"
 note = ""
@@ -182,7 +247,12 @@ title = "測試不干預邊界"
 package = "M1c　分離觀測、執行與研究決策"
 goal = "把種子抽取交給排程器，拒絕指定圖樣、從歷史改寫、動態程式與越權提案。"
 accept = "惡意或錯誤輸入有拒因。觀測、換模型和暫停不能改變世界，預先配對的新世界可運行。"
-to = ["UL-014"]
+clauses = [
+  { text = "惡意或錯誤輸入有拒因", task = "UL-014", proof = ["tests/test_scheduler.py::test_refuse_before_draw"] },
+  { text = "觀測、換模型和暫停不能改變世界", task = "UL-075", proof = ["tests/test_scheduler.py::test_pair_and_paused_resume", "tests/test_observer_contract.py::test_observation_and_horizon_do_not_change_the_world"], missing = "測試中的換模型只是另一個候選代號，沒有模型參與" },
+  { text = "預先配對的新世界可運行", task = "UL-014", proof = ["tests/test_scheduler.py::test_pair_and_paused_resume"] },
+]
+to = ["UL-014", "UL-075"]
 relation = "對應"
 note = "換模型以模擬輸入測試，真實模型見 UL-075。"
 code = ["lab/plans.py", "lab/scheduler.py"]
@@ -195,6 +265,11 @@ title = "驗證快照提交與復原"
 package = "M1d　有界觀測與復原"
 goal = "實作暫存寫入、同步、更名、提交索引和有效快照回退。"
 accept = "在各寫入點中止或破壞檔案，只恢復到可信步數，孤兒檔不當作證據。"
+clauses = [
+  { text = "在各寫入點中止或破壞檔案", task = "UL-015", proof = ["tests/test_checkpoints.py::test_process_loss", "tests/test_checkpoints.py::test_bad_checkpoints_and_stale_commit"] },
+  { text = "只恢復到可信步數", task = "UL-015", proof = ["tests/test_checkpoints.py::test_process_loss", "tests/test_checkpoints.py::test_bad_checkpoints_and_stale_commit"] },
+  { text = "孤兒檔不當作證據", task = "UL-015", proof = ["tests/test_checkpoints.py::test_process_loss"] },
+]
 to = ["UL-015"]
 relation = "對應"
 note = ""
@@ -208,6 +283,11 @@ title = "建立單寫者與有限重試"
 package = "M1d　有界觀測與復原"
 goal = "加入資料目錄寫入權、租約世代、逾時及錯誤隔離。"
 accept = "不同埠搶同一目錄時只有一個寫者。過期程序不能提交，壞工作不阻塞其他世界。"
+clauses = [
+  { text = "不同埠搶同一目錄時只有一個寫者", task = "UL-016", proof = ["tests/test_writer.py::test_two_ports_one_directory"] },
+  { text = "過期程序不能提交", task = "UL-016", proof = ["tests/test_writer.py::test_expiry_during_commit_and_takeover"] },
+  { text = "壞工作不阻塞其他世界", task = "UL-016", proof = ["tests/test_writer.py::test_persistent_backoff_and_isolation"] },
+]
 to = ["UL-016"]
 relation = "對應"
 note = ""
@@ -221,6 +301,11 @@ title = "按可重建性管理 B／C／D"
 package = "M1d　有界觀測與復原"
 goal = "寫入前計算暫存與可用磁碟，降級前驗證較低保存層。"
 accept = "容量不足時停止新增，無法重建的唯一證據保留，抽查與淘汰紀錄可追溯。"
+clauses = [
+  { text = "容量不足時停止新增", task = "UL-017", proof = ["tests/test_retention.py::test_fail_closed"] },
+  { text = "無法重建的唯一證據保留", task = "UL-017", proof = ["tests/test_retention.py::test_fail_closed"] },
+  { text = "抽查與淘汰紀錄可追溯", task = "UL-017", proof = ["tests/test_retention.py::test_preserve_evidence", "tests/test_selection.py::test_reconstruct_dispositions"] },
+]
 to = ["UL-017"]
 relation = "對應"
 note = ""
@@ -234,6 +319,12 @@ title = "用有限記憶體找循環"
 package = "M1d　有界觀測與復原"
 goal = "以摘要定位候選，再核對完整狀態與第 0 步，記下首次重複、進入時刻和週期。"
 accept = "小型全量參照一致，強制摘要碰撞不誤判。複查 166／474 的事後計數，列峰值與差異。"
+clauses = [
+  { text = "小型全量參照一致", task = "UL-018", proof = ["tests/test_cycles.py::test_posthoc_recurrence", "tests/test_cycles.py::test_collision"] },
+  { text = "強制摘要碰撞不誤判", task = "UL-018", proof = ["tests/test_cycles.py::test_collision"] },
+  { text = "複查 166／474 的事後計數", task = "UL-018", proof = ["tests/test_cycles.py::test_posthoc_recurrence", "tests/test_cycles.py::test_parts_add_up"] },
+  { text = "列峰值與差異", task = "UL-018", proof = ["docs/M1-ACCEPTANCE.md"] },
+]
 to = ["UL-018"]
 relation = "對應"
 note = ""
@@ -247,7 +338,12 @@ title = "實作按區間讀取與歷史索引"
 package = "M1d　有界觀測與復原"
 goal = "按世界、實驗、版本、種子查詢，限制單次傳輸量及快取。"
 accept = "可查 30 筆以外的工作，拼接區段與完整回放一致，找不到舊引擎時明示原因。"
-to = ["UL-019"]
+clauses = [
+  { text = "可查 30 筆以外的工作", task = "UL-019", proof = ["tests/test_archive_reader.py::test_pages"] },
+  { text = "拼接區段與完整回放一致", task = "UL-019", proof = ["tests/test_archive_reader.py::test_committed_slices"] },
+  { text = "找不到舊引擎時明示原因", task = "UL-019", proof = ["tests/test_archive_reader.py::test_committed_slices"] },
+]
+to = ["UL-019", "UL-041"]
 relation = "對應"
 note = "讀取函式已完成，網頁與 HTTP 接口見 UL-041。"
 code = ["lab/archive_reader.py"]
@@ -260,6 +356,10 @@ title = "驗收 M1 全流程"
 package = "M1d　有界觀測與復原"
 goal = "用測試資料跑不同期限、重新啟動、回放、低磁碟與未知版本，量測資源上界。"
 accept = "出具舊資料不變、共同前綴一致、有限記憶體與復原證據。不能證實時保留舊入口。"
+clauses = [
+  { text = "出具舊資料不變、共同前綴一致、有限記憶體與復原證據", task = "UL-020", proof = ["tests/test_m1.py::test_m1", "docs/M1-ACCEPTANCE.md"] },
+  { text = "不能證實時保留舊入口", task = "UL-020", proof = ["docs/M1-ACCEPTANCE.md"] },
+]
 to = ["UL-020"]
 relation = "對應"
 note = ""
@@ -273,6 +373,10 @@ title = "校準長窗口成本"
 package = "M2a　EXP-002 預先登記"
 goal = "用非正式樣本量測每步、重演、記憶體與儲存成本，決定正式批次上限。"
 accept = "留下獨立校準資料、停止條件及超限處置，校準案例排除於正式評估。"
+clauses = [
+  { text = "留下獨立校準資料、停止條件及超限處置", task = "UL-021", proof = ["docs/experiments/002-calibration.json", "docs/experiments/002-calibration.md"] },
+  { text = "校準案例排除於正式評估", task = "UL-021", proof = ["tests/test_calibration.py::test_calibration_is_separate", "tests/test_sampler.py::test_sampler"] },
+]
 to = ["UL-021"]
 relation = "對應"
 note = ""
@@ -286,6 +390,11 @@ title = "建立可重跑的抽樣器"
 package = "M2a　EXP-002 預先登記"
 goal = "列出允許的規則全集，排除先導規則及舊種子，分開抽樣規則與初態。"
 accept = "130,560 減 68 得 130,492。32 種規則與共用 8 顆種子無重複、無舊案，重跑清單一致。"
+clauses = [
+  { text = "130,560 減 68 得 130,492", task = "UL-022", proof = ["tests/test_sampler.py::test_sampler"] },
+  { text = "32 種規則與共用 8 顆種子無重複、無舊案", task = "UL-022", proof = ["tests/test_sampler.py::test_sampler"] },
+  { text = "重跑清單一致", task = "UL-022", proof = ["tests/test_sampler.py::test_sampler"] },
+]
 to = ["UL-022"]
 relation = "對應"
 note = ""
@@ -299,6 +408,11 @@ title = "凍結實驗面板"
 package = "M2a　EXP-002 預先登記"
 goal = "記錄假設、256 組案例、主要指標、程式與資料版本、抽樣起點、獨立對照與預算。"
 accept = "正式結果產生前已有不可混淆的版本，逐規則預選一例，未因畫面好看而更換樣本。"
+clauses = [
+  { text = "正式結果產生前已有不可混淆的版本", task = "UL-023", proof = ["tests/test_exp002.py::test_frozen", "tests/test_data_check.py::test_published_evidence_passes_and_matches_its_freeze", "docs/experiments/002.md"] },
+  { text = "逐規則預選一例", task = "UL-023", proof = ["tests/test_sampler.py::test_sampler", "tests/test_exp002.py::test_frozen"] },
+  { text = "未因畫面好看而更換樣本", task = "UL-023", proof = ["tests/test_exp002.py::test_frozen", "tests/test_data_check.py::test_published_evidence_passes_and_matches_its_freeze", "docs/M2-ACCEPTANCE.md"] },
+]
 to = ["UL-023"]
 relation = "對應"
 note = ""
@@ -312,6 +426,12 @@ title = "執行 256／4096 步配對觀察"
 package = "M2b　正式運算、複核與教學"
 goal = "每個案例從第 0 步連續演進，在兩個期限截取。分開實算、週期推導及中斷。"
 accept = "256 條皆有去向，重試不重複計數。提前中止保留理由，不能當完整陰性。"
+clauses = [
+  { text = "256 條皆有去向", task = "UL-024", proof = ["docs/experiments/002-observe.csv", "tests/test_data_check.py::test_published_evidence_passes_and_matches_its_freeze"] },
+  { text = "重試不重複計數", task = "UL-024", proof = ["tests/test_exp002_batch.py::test_resume"] },
+  { text = "提前中止保留理由", task = "UL-024", proof = ["tests/test_origin_evidence.py::test_first_batch_keeps_the_reason_it_stopped"] },
+  { text = "不能當完整陰性", task = "UL-024", proof = ["tests/test_exp002_analysis.py::test_missing", "tests/test_data_check.py::test_unfinished_case_is_never_a_negative"] },
+]
 to = ["UL-024"]
 relation = "對應"
 note = ""
@@ -325,7 +445,12 @@ title = "獨立重演並查錯"
 package = "M2b　正式運算、複核與教學"
 goal = "每條核對共同前綴，每種規則至少一例走獨立逐格參照，另測錯誤邊界。"
 accept = "32 個預選案例都有驗證結果。差異先隔離，同引擎重跑不冒充獨立驗證。"
-to = ["UL-025"]
+clauses = [
+  { text = "32 個預選案例都有驗證結果", task = "UL-025", proof = ["docs/experiments/002-verify.csv", "tests/test_data_check.py::test_published_evidence_passes_and_matches_its_freeze"] },
+  { text = "差異先隔離", task = "UL-034", proof = ["tests/test_batch.py::test_damage_and_false_claims_are_quarantined", "tests/test_exp003_batch.py::test_mismatch_quarantines"] },
+  { text = "同引擎重跑不冒充獨立驗證", task = "UL-025", proof = ["docs/experiments/002-results.md", "tests/test_exp002_verify.py::test_boundary_and_bad_stream"] },
+]
+to = ["UL-025", "UL-034"]
 relation = "對應"
 note = ""
 code = ["lab/exp002_verify.py"]
@@ -338,6 +463,12 @@ title = "結算漏失與不確定性"
 package = "M2b　正式運算、複核與教學"
 goal = "報新增循環數、合格分母、缺失上下界、逐規則及共用初態差異。"
 accept = "分母為零標無法估計。結果能重算，零新增亦可交付，未完成案例單列。"
+clauses = [
+  { text = "分母為零標無法估計", task = "UL-026", proof = ["tests/test_exp002_analysis.py::test_zero"] },
+  { text = "結果能重算", task = "UL-026", proof = ["docs/M2-ACCEPTANCE.md", "docs/experiments/002-results.md", "tests/test_data_check.py::test_published_evidence_passes_and_matches_its_freeze"] },
+  { text = "零新增亦可交付", task = "UL-026", proof = ["tests/test_origin_evidence.py::test_zero_late_repeats_is_a_result"] },
+  { text = "未完成案例單列", task = "UL-026", proof = ["tests/test_exp002_analysis.py::test_missing"] },
+]
 to = ["UL-026"]
 relation = "對應"
 note = ""
@@ -351,7 +482,13 @@ title = "驗證 R1 外部協作與五問卡"
 package = "M2b　正式運算、複核與教學"
 goal = "用同一去識別證據包分工提案、反證、核對與繁中教學，保留模板替代路徑。"
 accept = "每個數字可回查，故意加入的錯誤引用能被辨識。缺模型仍能產出報告，未實測角色標未驗。"
-to = ["UL-027", "UL-074"]
+clauses = [
+  { text = "每個數字可回查", task = "UL-074", proof = ["tests/test_data_check.py::test_every_published_number_of_the_analysis_is_checked", "tests/test_data_check.py::test_report_must_agree_with_the_table"], missing = "分析檔的數字全部核對，報告內文只核對選定的句子" },
+  { text = "故意加入的錯誤引用能被辨識", task = "UL-074", proof = [] },
+  { text = "缺模型仍能產出報告", task = "UL-074", proof = [] },
+  { text = "未實測角色標未驗", task = "UL-074", proof = [] },
+]
+to = ["UL-027", "UL-074", "UL-085"]
 relation = "延後"
 note = "正式報告已完成。分工核對、錯誤引用辨識與模板替代路徑沒有證據，移到 UL-074。"
 code = ["lab/exp002_analysis.py"]
@@ -364,6 +501,10 @@ title = "封存 EXP-002 並選下個問題"
 package = "M2b　正式運算、複核與教學"
 goal = "整理結果、偏離、負例和重跑入口，分開預先登記與事後分析。"
 accept = "空白對話能從交接解釋結論限制，提出一個有證據的 M3 單因子問題。"
+clauses = [
+  { text = "空白對話能從交接解釋結論限制", task = "UL-074", proof = [] },
+  { text = "提出一個有證據的 M3 單因子問題", task = "UL-074", proof = [] },
+]
 to = ["UL-028", "UL-074"]
 relation = "延後"
 note = "封存與 M3 問題已完成。空白對話接手沒有實測，移到 UL-074。"
@@ -377,6 +518,11 @@ title = "完成一次 2D 單因子比較"
 package = "M3a　單因子與共用引擎"
 goal = "依 M2 證據選密度或尺寸，凍結其他條件、配對與成本。"
 accept = "僅放寬一項主要假設，報告其影響與限制。無差異也保留實驗。"
+clauses = [
+  { text = "僅放寬一項主要假設", task = "UL-029", proof = ["tests/test_density.py::test_density_is_the_only_change", "tests/test_density.py::test_identity", "docs/experiments/003.md"] },
+  { text = "報告其影響與限制", task = "UL-031", proof = ["docs/experiments/003-results.md"] },
+  { text = "無差異也保留實驗", task = "UL-031", proof = ["docs/experiments/003-results.md", "tests/test_exp003_analysis.py::test_published_files_agree"] },
+]
 to = ["UL-029", "UL-030", "UL-031"]
 relation = "拆分"
 note = "拆成設計、執行工具與正式結果。編號 030、031 因此與原案意義不同。"
@@ -390,11 +536,16 @@ title = "抽出共用引擎界面"
 package = "M3a　單因子與共用引擎"
 goal = "統一版本解析、初始化、轉移、編碼與解碼，保留各模型的專屬狀態。"
 accept = "原 2D 基準不變，非矩陣狀態可接入，隱藏狀態能恢復。"
-to = ["UL-033", "UL-034"]
+clauses = [
+  { text = "原 2D 基準不變", task = "UL-033", proof = ["tests/test_worlds.py::test_same_path_from_proposal_to_replay", "tests/test_worlds.py::test_identities_are_pinned", "tests/test_batch.py::test_same_evidence_as_the_frozen_runner", "tests/test_world_spec_replay.py::test_full_pilot_from_saved_specs"] },
+  { text = "非矩陣狀態可接入", task = "UL-039", proof = ["tests/test_origin_evidence.py::test_a_state_that_is_no_array_runs_resumes_and_replays", "tests/test_graph.py::test_network_start_and_steps_match_the_independent_reference"] },
+  { text = "隱藏狀態能恢復", task = "UL-039", proof = ["tests/test_graph.py::test_checkpoint_and_restart_keep_every_layer", "tests/test_families.py::test_hidden_layer_is_verified_as_part_of_the_state"] },
+]
+to = ["UL-033", "UL-034", "UL-037", "UL-039"]
 relation = "拆分"
 note = "拆成法則介面與批次執行器。非矩陣狀態與隱藏狀態要到 UL-037、UL-039 才能驗。"
-code = ["lab/worlds.py", "lab/batch.py", "lab/trace.py"]
-tests = ["tests/test_worlds.py", "tests/test_batch.py"]
+code = ["lab/worlds.py", "lab/batch.py", "lab/checkpoints.py"]
+tests = ["tests/test_worlds.py", "tests/test_batch.py", "tests/test_families.py", "tests/test_graph.py", "tests/test_origin_evidence.py"]
 evidence = []
 
 [[origin]]
@@ -403,11 +554,16 @@ title = "接通 3D 離散研究"
 package = "M3a　單因子與共用引擎"
 goal = "擴充正式生成、排程、快照和切片重演，核對 26 鄰域與角落。"
 accept = "兩種形狀共用流程，3D 逐格參照通過，旋轉和切片不改世界。"
-to = ["UL-033", "UL-035", "UL-036"]
+clauses = [
+  { text = "兩種形狀共用流程", task = "UL-033", proof = ["tests/test_worlds.py::test_same_path_from_proposal_to_replay", "tests/test_worlds.py::test_windows_and_mixed_pairs", "tests/test_batch.py::test_volumes_stop_resume_and_count_once"] },
+  { text = "3D 逐格參照通過", task = "UL-033", proof = ["tests/test_worlds.py::test_unequal_sides_match_literal_cells", "tests/test_worlds.py::test_every_count_matches_literal_cells"] },
+  { text = "旋轉和切片不改世界", task = "UL-041", proof = ["web/tests/replay.spec.js::rotating, slicing and zooming change the picture, never the state", "tests/test_observatory.py::test_viewing_changes_no_file"] },
+]
+to = ["UL-033", "UL-035", "UL-036", "UL-041"]
 relation = "拆分"
 note = "拆成工程接通、實驗設計與正式研究。切片畫面見 UL-041。"
-code = ["lab/volume.py", "reference/volume_reference.py"]
-tests = ["tests/test_worlds.py"]
+code = ["lab/volume.py", "lab/worlds.py", "lab/exp004.py", "web/src/view.tsx"]
+tests = ["tests/test_worlds.py", "tests/test_batch.py", "tests/test_observatory.py", "web/tests/replay.spec.js"]
 evidence = []
 
 [[origin]]
@@ -416,12 +572,17 @@ title = "接通連續場研究"
 package = "M3a　單因子與共用引擎"
 goal = "凍結精度、步長、誤差與硬體條件，比較步長減半後同一物理時間。"
 accept = "保存原浮點狀態，區分位元、容差與統計一致。8 位畫面不可證實循環。"
+clauses = [
+  { text = "保存原浮點狀態", task = "UL-037", proof = ["tests/test_field.py::test_checkpoint_and_restart_keep_raw_values"] },
+  { text = "區分位元、容差與統計一致", task = "UL-038", proof = ["tests/test_families.py::test_proposal_schedule_loss_resume_history", "docs/experiments/field-calibration.md"], missing = "位元與容差已有測試，統計一致要等 EXP-005 的正式結果" },
+  { text = "8 位畫面不可證實循環", task = "UL-037", proof = ["tests/test_field.py::test_no_exact_cycle_and_no_quantized_or_broken_state"] },
+]
 to = ["UL-037", "UL-038"]
 relation = "拆分"
 note = "拆成法則與誤差量測、正式研究。"
-code = []
-tests = []
-evidence = []
+code = ["lab/field.py", "reference/field_reference.py"]
+tests = ["tests/test_field.py"]
+evidence = ["docs/experiments/field-calibration.md", "docs/experiments/005.md"]
 
 [[origin]]
 id = "UL-033"
@@ -429,12 +590,17 @@ title = "接通圖結構研究"
 package = "M3a　單因子與共用引擎"
 goal = "保存生成器、拓樸與節點狀態，測節點置換及還原。"
 accept = "映回原編號得到相同轉移，布局不影響法則，斷點可續算。"
+clauses = [
+  { text = "映回原編號得到相同轉移", task = "UL-039", proof = ["tests/test_graph.py::test_renumbering_and_edge_order_change_nothing"] },
+  { text = "布局不影響法則", task = "UL-039", proof = ["tests/test_graph.py::test_identity_is_canonical_and_pinned", "tests/test_graph.py::test_renumbering_and_edge_order_change_nothing"] },
+  { text = "斷點可續算", task = "UL-039", proof = ["tests/test_graph.py::test_checkpoint_and_restart_keep_every_layer"] },
+]
 to = ["UL-039", "UL-040"]
 relation = "拆分"
 note = "拆成規格與恢復、正式研究。"
-code = []
-tests = []
-evidence = []
+code = ["lab/graph.py", "reference/graph_reference.py"]
+tests = ["tests/test_graph.py"]
+evidence = ["docs/experiments/006.md"]
 
 [[origin]]
 id = "UL-034"
@@ -442,11 +608,16 @@ title = "加入即時跟隨與返回最新"
 package = "M3b　觀測站與 R2 本機提案"
 goal = "顯示最新提交步、查看步、延遲與斷線狀態，分開畫面暫停和研究暫停。"
 accept = "回看再返回最新不倒退作業。斷線不顯示假即時，所有模型可查歷史。"
+clauses = [
+  { text = "回看再返回最新不倒退作業", task = "UL-041", proof = ["web/tests/replay.spec.js::live only while the run really advances, and back to latest", "tests/test_observatory.py::test_viewing_changes_no_file"] },
+  { text = "斷線不顯示假即時", task = "UL-041", proof = ["web/tests/replay.spec.js::a lost connection is shown, and nothing pretends to be live or current"] },
+  { text = "所有模型可查歷史", task = "UL-041", proof = ["tests/test_observatory.py::test_every_family_replays_exact_states"] },
+]
 to = ["UL-041"]
 relation = "合併"
 note = "與原案 035 合併。"
-code = []
-tests = []
+code = ["lab/observatory.py", "web/src/observe.tsx", "web/src/pane.tsx"]
+tests = ["tests/test_observatory.py", "web/tests/replay.spec.js"]
 evidence = []
 
 [[origin]]
@@ -455,11 +626,15 @@ title = "移除示範畫面的固定步數"
 package = "M3b　觀測站與 R2 本機提案"
 goal = "按真實期限選比較錨點，顯示原版與後算報告、精度和資料缺口。"
 accept = "短窗口與長窗口均不越界，第 16、46 步範例仍可重現。"
+clauses = [
+  { text = "短窗口與長窗口均不越界", task = "UL-041", proof = ["web/tests/replay.spec.js::four families replay from the archive, side by side, over their real horizon"] },
+  { text = "第 16、46 步範例仍可重現", task = "UL-041", proof = ["web/tests/replay.spec.js::step 16 and 46 example, playback and the display worlds", "tests/test_lab.py::test_compare"] },
+]
 to = ["UL-041"]
 relation = "合併"
 note = "與原案 034 合併。現行表原先漏列第 16、46 步範例與兩版報告並列，已補進驗收。"
-code = []
-tests = []
+code = ["lab/observatory.py", "web/src/observe.tsx", "web/src/pane.tsx"]
+tests = ["tests/test_observatory.py", "web/tests/replay.spec.js", "tests/test_lab.py"]
 evidence = []
 
 [[origin]]
@@ -468,6 +643,11 @@ title = "實測 R2 本機模型"
 package = "M3b　觀測站與 R2 本機提案"
 goal = "讓真實本機模型旁路提案，測離線、格式錯誤、逾時、缺模型與回退。"
 accept = "至少一輪真實模型提案到報告可查。模板替代只算韌性通過，原模型仍標未驗。"
+clauses = [
+  { text = "至少一輪真實模型提案到報告可查", task = "UL-075", proof = [] },
+  { text = "模板替代只算韌性通過", task = "UL-075", proof = [] },
+  { text = "原模型仍標未驗", task = "UL-075", proof = [] },
+]
 to = ["UL-075"]
 relation = "缺失"
 note = "現行表原先沒有對應項，補為 UL-075。"
@@ -481,6 +661,10 @@ title = "驗收四類世界"
 package = "M3b　觀測站與 R2 本機提案"
 goal = "逐類檢查搜尋、拒因、恢復、降級、重演與顯示。"
 accept = "四份驗收紀錄分開列出。只接通兩種形狀不能宣告四類完成。"
+clauses = [
+  { text = "四份驗收紀錄分開列出", task = "UL-043", proof = [] },
+  { text = "只接通兩種形狀不能宣告四類完成", task = "UL-043", proof = [] },
+]
 to = ["UL-043"]
 relation = "對應"
 note = ""
@@ -494,6 +678,10 @@ title = "建立完整參照面板"
 package = "M4a　建立獨立評估基準"
 goal = "另取新規則與新初態，小面板全程觀察，不依分數提前淘汰。"
 accept = "能計算真正漏失數，評估面板與調參資料不混用。"
+clauses = [
+  { text = "能計算真正漏失數", task = "UL-048", proof = [] },
+  { text = "評估面板與調參資料不混用", task = "UL-046", proof = [] },
+]
 to = ["UL-046", "UL-048"]
 relation = "拆分"
 note = "持出面板在 UL-046，漏失計算在 UL-048。"
@@ -507,6 +695,10 @@ title = "校準觀測器"
 package = "M4a　建立獨立評估基準"
 goal = "加入固定、長短週期、局部平移、對稱、等密度雜訊與不同尺度。"
 accept = "列出錯分與未知類。打亂、邊界和渲染假象不計為發現。"
+clauses = [
+  { text = "列出錯分與未知類", task = "UL-044", proof = [] },
+  { text = "打亂、邊界和渲染假象不計為發現", task = "UL-044", proof = [] },
+]
 to = ["UL-044", "UL-045"]
 relation = "拆分"
 note = "對照組在 UL-044，局部結構與資訊傳遞在 UL-045。"
@@ -520,6 +712,10 @@ title = "建立未知事件檔案"
 package = "M4a　建立獨立評估基準"
 goal = "保存候選前後原始狀態、尺度、替代描述及無法分類的理由。"
 accept = "隱藏一種已知罕見類型可測找回率。沒有合適分類仍能留案。"
+clauses = [
+  { text = "隱藏一種已知罕見類型可測找回率", task = "UL-048", proof = [] },
+  { text = "沒有合適分類仍能留案", task = "UL-048", proof = [] },
+]
 to = ["UL-048"]
 relation = "對應"
 note = ""
@@ -533,6 +729,11 @@ title = "建立同成本帳本"
 package = "M4a　建立獨立評估基準"
 goal = "計入提案、模擬、打分、推論、重演、I/O 與重試，分列 CPU、GPU 及讓步時間。"
 accept = "同池同機輪替，分組成本可對帳，費用無重複歸屬。"
+clauses = [
+  { text = "同池同機輪替", task = "UL-047", proof = [] },
+  { text = "分組成本可對帳", task = "UL-047", proof = ["tests/test_batch.py::test_volumes_stop_resume_and_count_once"], missing = "已有部分基礎，承接的任務尚未開始" },
+  { text = "費用無重複歸屬", task = "UL-047", proof = ["tests/test_batch.py::test_volumes_stop_resume_and_count_once", "tests/test_batch.py::test_lost_process_is_charged_and_blocks_export"], missing = "已有部分基礎，承接的任務尚未開始" },
+]
 to = ["UL-034", "UL-047"]
 relation = "拆分"
 note = "計量在 UL-034，同成本比較在 UL-047。現行表原先漏列 GPU 與讓步時間，已補進 UL-047 驗收。"
@@ -546,6 +747,11 @@ title = "凍結盲測與抽查規則"
 package = "M4a　建立獨立評估基準"
 goal = "固定分類器、特徵縮放、各族抽查下限、抽取機率與面板退役政策。"
 accept = "低分樣本有被觀察的機會，預算占比不當入選機率，已曝光面板不得再作盲測。"
+clauses = [
+  { text = "低分樣本有被觀察的機會", task = "UL-046", proof = [] },
+  { text = "預算占比不當入選機率", task = "UL-046", proof = [] },
+  { text = "已曝光面板不得再作盲測", task = "UL-046", proof = [] },
+]
 to = ["UL-046"]
 relation = "合併"
 note = "與原案 038 的面板部分合併。現行表原先漏列抽查下限與面板退役，已補進驗收。"
@@ -559,7 +765,11 @@ title = "建立三種搜尋策略"
 package = "M4b　搜尋比較與科學主張"
 goal = "分別實作隨機、單一活動率及多尺度多樣性選擇，保留隨機路徑。"
 accept = "相同候選池能回放每次選擇與拒因，評分器無法讀取答案。"
-to = ["UL-047"]
+clauses = [
+  { text = "相同候選池能回放每次選擇與拒因", task = "UL-047", proof = ["tests/test_selection.py::test_reconstruct_dispositions"], missing = "已有部分基礎，承接的任務尚未開始" },
+  { text = "評分器無法讀取答案", task = "UL-046", proof = [] },
+]
+to = ["UL-046", "UL-047"]
 relation = "合併"
 note = "與原案 044 合併。"
 code = []
@@ -572,6 +782,10 @@ title = "執行同成本盲測"
 package = "M4b　搜尋比較與科學主張"
 goal = "比較獨立重演後的新類別數、漏失、未分類、重演失敗與成本。"
 accept = "按規則和共用種子報告不確定性與敏感度，優勢不穩就保留簡單方法。"
+clauses = [
+  { text = "按規則和共用種子報告不確定性與敏感度", task = "UL-047", proof = [] },
+  { text = "優勢不穩就保留簡單方法", task = "UL-047", proof = [] },
+]
 to = ["UL-047"]
 relation = "合併"
 note = "與原案 043 合併。"
@@ -585,6 +799,11 @@ title = "驗證自然湧現的候選現象"
 package = "M4b　搜尋比較與科學主張"
 goal = "為局部持續、傳遞、記憶、複製、穩定差異等建立假說及反例，換初態與尺寸重驗。"
 accept = "區分現象與解釋。若無候選，留下已排除的條件和未知，不以意識出現作通關要求。"
+clauses = [
+  { text = "區分現象與解釋", task = "UL-076", proof = [] },
+  { text = "若無候選，留下已排除的條件和未知", task = "UL-076", proof = [] },
+  { text = "不以意識出現作通關要求", task = "UL-076", proof = [] },
+]
 to = ["UL-045", "UL-076"]
 relation = "缺失"
 note = "量測工具在 UL-045。候選現象的假說、反例、換初態與尺寸重驗現行表原先漏列，補為 UL-076。"
@@ -598,6 +817,11 @@ title = "建立文獻與更正流程"
 package = "M4b　搜尋比較與科學主張"
 goal = "索引最接近研究、差異、日期、限制及反證。測無網路和已撤回結論。"
 accept = "本地未見與文獻查新分開。可從主張回查證據與更正，無來源不得稱原創。"
+clauses = [
+  { text = "本地未見與文獻查新分開", task = "UL-077", proof = [] },
+  { text = "可從主張回查證據與更正", task = "UL-077", proof = ["tests/test_evidence.py::test_versions_and_history"], missing = "已有部分基礎，承接的任務尚未開始" },
+  { text = "無來源不得稱原創", task = "UL-077", proof = [] },
+]
 to = ["UL-077"]
 relation = "缺失"
 note = "現行表原先沒有對應項，補為 UL-077。"
@@ -611,6 +835,11 @@ title = "建立訓練資料卡"
 package = "M5a　R3 自訓預測"
 goal = "只取決策前特徵，規則與初態分組留出，處理沒有後續觀測的資料。"
 accept = "同一世界的時間切片不能跨組，終點與未來欄位不可見。0 正例不作升級依據。"
+clauses = [
+  { text = "同一世界的時間切片不能跨組", task = "UL-051", proof = [] },
+  { text = "終點與未來欄位不可見", task = "UL-051", proof = [] },
+  { text = "0 正例不作升級依據", task = "UL-051", proof = [] },
+]
 to = ["UL-051"]
 relation = "對應"
 note = ""
@@ -624,6 +853,11 @@ title = "建立預測基準"
 package = "M5a　R3 自訓預測"
 goal = "試問第 64 步時能否預測 65–256 步首次重複，與常數及簡單統計比較。"
 accept = "已重複個案另列，標籤可重算，回報召回、誤報、校準及成本。"
+clauses = [
+  { text = "已重複個案另列", task = "UL-052", proof = [] },
+  { text = "標籤可重算", task = "UL-052", proof = [] },
+  { text = "回報召回、誤報、校準及成本", task = "UL-052", proof = [] },
+]
 to = ["UL-052"]
 relation = "對應"
 note = ""
@@ -637,7 +871,11 @@ title = "訓練第一個時序模型"
 package = "M5a　R3 自訓預測"
 goal = "保留初始化、特徵、模型卡、訓練環境、損失及檢查點。"
 accept = "新初態、新規則及同時未見兩者分開報。模型未改善時不替換原策略。"
-to = ["UL-053"]
+clauses = [
+  { text = "新初態、新規則及同時未見兩者分開報", task = "UL-053", proof = [] },
+  { text = "模型未改善時不替換原策略", task = "UL-078", proof = [] },
+]
+to = ["UL-053", "UL-078"]
 relation = "對應"
 note = ""
 code = []
@@ -650,6 +888,11 @@ title = "驗收續算決策"
 package = "M5a　R3 自訓預測"
 goal = "把預測結果放到 M4 參照上測實際決策價值。"
 accept = "衡量覆蓋與漏失，不能用預測循環的準確率代替研究收益。未過就留在旁路。"
+clauses = [
+  { text = "衡量覆蓋與漏失", task = "UL-078", proof = [] },
+  { text = "不能用預測循環的準確率代替研究收益", task = "UL-078", proof = [] },
+  { text = "未過就留在旁路", task = "UL-078", proof = [] },
+]
 to = ["UL-078"]
 relation = "缺失"
 note = "現行表原先只比較預測能力，沒有續算決策的實際收益，補為 UL-078。"
@@ -663,6 +906,11 @@ title = "建立研究記憶與檢索"
 package = "M5b　R4 自研研究策略"
 goal = "串接問題、證據、錯誤、撤回、相近研究和待查事項。"
 accept = "遇同名實驗能辨正版本，缺證據時答未知，盲測答案不進檢索。"
+clauses = [
+  { text = "遇同名實驗能辨正版本", task = "UL-050", proof = [] },
+  { text = "缺證據時答未知", task = "UL-050", proof = [] },
+  { text = "盲測答案不進檢索", task = "UL-050", proof = [] },
+]
 to = ["UL-050"]
 relation = "對應"
 note = ""
@@ -676,6 +924,10 @@ title = "自動提出可驗證問題"
 package = "M5b　R4 自研研究策略"
 goal = "輸出機制、預測、替代解釋、參數、反證和成本。"
 accept = "拒絕指定種子、非法格式與無法驗證的聲明。重複提案需指出新條件。"
+clauses = [
+  { text = "拒絕指定種子、非法格式與無法驗證的聲明", task = "UL-054", proof = ["tests/test_scheduler.py::test_refuse_before_draw"], missing = "已有部分基礎，承接的任務尚未開始" },
+  { text = "重複提案需指出新條件", task = "UL-054", proof = [] },
+]
 to = ["UL-054"]
 relation = "合併"
 note = "與原案 054 合併。"
@@ -689,6 +941,10 @@ title = "建立反例搜尋與獨立驗證"
 package = "M5b　R4 自研研究策略"
 goal = "讓一個程序提出反例，另一個依凍結方法驗證。"
 accept = "能查出錯誤邊界、未來資料洩漏與假引用，作者不能修改本輪評估標準。"
+clauses = [
+  { text = "能查出錯誤邊界、未來資料洩漏與假引用", task = "UL-055", proof = [] },
+  { text = "作者不能修改本輪評估標準", task = "UL-055", proof = [] },
+]
 to = ["UL-055"]
 relation = "對應"
 note = ""
@@ -702,6 +958,11 @@ title = "讓策略分配觀測資源"
 package = "M5b　R4 自研研究策略"
 goal = "在續算、抽查、另開新世界、暫停、重演間選擇，始終保留無模型路徑。"
 accept = "已出生的世界不被改動，稀有類別漏失與全成本可查，正式預登記批次不被中途改組。"
+clauses = [
+  { text = "已出生的世界不被改動", task = "UL-054", proof = ["tests/test_scheduler.py::test_pair_and_paused_resume"], missing = "已有部分基礎，承接的任務尚未開始" },
+  { text = "稀有類別漏失與全成本可查", task = "UL-054", proof = [] },
+  { text = "正式預登記批次不被中途改組", task = "UL-054", proof = ["tests/test_batch.py::test_results_belong_to_one_design"], missing = "已有部分基礎，承接的任務尚未開始" },
+]
 to = ["UL-054"]
 relation = "合併"
 note = "與原案 052 合併。"
@@ -715,6 +976,12 @@ title = "盲測、試用與退回 R4"
 package = "M5b　R4 自研研究策略"
 goal = "先旁路再小批試用，以新面板和已凍結容許差決定任務移交。"
 accept = "至少兩批獨立比較，有收益、漏失與成本證據。未達標不切換，保留失敗案例與改善方向。"
+clauses = [
+  { text = "至少兩批獨立比較", task = "UL-079", proof = [] },
+  { text = "有收益、漏失與成本證據", task = "UL-079", proof = [] },
+  { text = "未達標不切換", task = "UL-079", proof = [] },
+  { text = "保留失敗案例與改善方向", task = "UL-079", proof = [] },
+]
 to = ["UL-079"]
 relation = "缺失"
 note = "現行表原先沒有旁路試用與退回步驟，補為 UL-079。"
@@ -728,6 +995,10 @@ title = "整合日常研究閉環"
 package = "M5c　R5 離線研究循環"
 goal = "由問題自動走到提案、運算、獨立驗證、繁中研究卡和下一步。"
 accept = "每項結論、數字、成本與反例可追查，研究員不自我認證。"
+clauses = [
+  { text = "每項結論、數字、成本與反例可追查", task = "UL-056", proof = [] },
+  { text = "研究員不自我認證", task = "UL-056", proof = [] },
+]
 to = ["UL-056", "UL-057"]
 relation = "拆分"
 note = "報告在 UL-056，整輪閉環在 UL-057。"
@@ -741,6 +1012,11 @@ title = "拔除外部帳號與網路"
 package = "M5c　R5 離線研究循環"
 goal = "在隔離環境測正常研究、模型中斷、假設失敗與重啟接續。"
 accept = "無外部 AI 仍可完成整輪。列出仍使用的第三方本機權重，降級不能算原能力通過。"
+clauses = [
+  { text = "無外部 AI 仍可完成整輪", task = "UL-057", proof = [] },
+  { text = "列出仍使用的第三方本機權重", task = "UL-057", proof = [] },
+  { text = "降級不能算原能力通過", task = "UL-057", proof = [] },
+]
 to = ["UL-057"]
 relation = "對應"
 note = ""
@@ -754,7 +1030,12 @@ title = "驗收 R5 任務移交"
 package = "M5c　R5 離線研究循環"
 goal = "逐一登記記憶、提案、續算、反證、報告、工程工具的目前版本與退回版。"
 accept = "本機可重建下一步，未過關任務不能標已接手。R5 尚不代表完全自研。"
-to = ["UL-058"]
+clauses = [
+  { text = "本機可重建下一步", task = "UL-057", proof = [] },
+  { text = "未過關任務不能標已接手", task = "UL-058", proof = [] },
+  { text = "R5 尚不代表完全自研", task = "UL-058", proof = [] },
+]
+to = ["UL-057", "UL-058"]
 relation = "對應"
 note = ""
 code = []
@@ -767,6 +1048,11 @@ title = "建立本機月額度帳本"
 package = "M6a　資源和月預算"
 goal = "新增服務費預設 US$0，排除正常用電和既有訂閱基本費。實作預留、待結、結算與跨月。"
 accept = "用模擬帳單測競爭、超額、重送、未知費用與降額，只有確需提高上限才詢問，不做真實扣款測試。"
+clauses = [
+  { text = "用模擬帳單測競爭、超額、重送、未知費用與降額", task = "UL-080", proof = [] },
+  { text = "只有確需提高上限才詢問", task = "UL-080", proof = [] },
+  { text = "不做真實扣款測試", task = "UL-080", proof = [] },
+]
 to = ["UL-080"]
 relation = "缺失"
 note = "現行表原先只要求額度為零仍可運作，沒有帳本，補為 UL-080。"
@@ -780,6 +1066,11 @@ title = "建立前景效能基準"
 package = "M6a　資源和月預算"
 goal = "前景工作在研究開關兩種狀態各至少五次，輪換順序並量 CPU、GPU、RAM、顯存與磁碟。"
 accept = "列中位數、最差值及實機上限。以 5% 增幅為初始校準目標，沒有量測不宣稱無感。"
+clauses = [
+  { text = "列中位數、最差值及實機上限", task = "UL-059", proof = [] },
+  { text = "以 5% 增幅為初始校準目標", task = "UL-059", proof = [] },
+  { text = "沒有量測不宣稱無感", task = "UL-059", proof = [] },
+]
 to = ["UL-059"]
 relation = "合併"
 note = "與原案 061 合併。現行表原先漏列開關各五次與 5% 目標，已補進驗收。"
@@ -793,7 +1084,11 @@ title = "完成閒置升載與即時退讓"
 package = "M6a　資源和月預算"
 goal = "按前景活動和系統壓力調度模擬、訓練及推論，設定恢復等待與手動暫停。"
 accept = "測遊戲或編譯切換、感測失效和低磁碟。超標自動縮批或禁用背景加速。"
-to = ["UL-059"]
+clauses = [
+  { text = "測遊戲或編譯切換、感測失效和低磁碟", task = "UL-059", proof = [] },
+  { text = "超標自動縮批或禁用背景加速", task = "UL-059", proof = [] },
+]
+to = ["UL-059", "UL-060"]
 relation = "合併"
 note = "與原案 060 合併。"
 code = []
@@ -806,6 +1101,11 @@ title = "驗證乾淨重建與跨平台啟停"
 package = "M6b　自動改版、部署與公開"
 goal = "比對程式、環境與前端建置指紋，補 Windows 故障測試與 Linux 回歸。"
 accept = "舊 dist 和舊套件能被發現，離線缺依賴可回復，啟停不遺留工作程序。"
+clauses = [
+  { text = "舊 dist 和舊套件能被發現", task = "UL-061", proof = [] },
+  { text = "離線缺依賴可回復", task = "UL-061", proof = [] },
+  { text = "啟停不遺留工作程序", task = "UL-061", proof = [] },
+]
 to = ["UL-061"]
 relation = "對應"
 note = "現行表原先漏列建置指紋與啟停殘留，已補進驗收。"
@@ -819,6 +1119,10 @@ title = "讓 AI 在隔離分支自行修補"
 package = "M6b　自動改版、部署與公開"
 goal = "從故障建立最小案例，產生候選，獨立比較正確性、成本及退回能力。"
 accept = "故意使測試放寬的候選不被採用。舊決策、原始資料及測試不能遭候選覆寫。"
+clauses = [
+  { text = "故意使測試放寬的候選不被採用", task = "UL-073", proof = [] },
+  { text = "舊決策、原始資料及測試不能遭候選覆寫", task = "UL-073", proof = [] },
+]
 to = ["UL-073"]
 relation = "對應"
 note = ""
@@ -832,6 +1136,10 @@ title = "演練自動推送與合併"
 package = "M6b　自動改版、部署與公開"
 goal = "在隔離測試倉庫先查機密、附件與可發範圍，再驗證基準、CI 和合併規則。"
 accept = "虛構金鑰不外傳。舊提交綠燈、衝突與失敗 CI 都不能放行。"
+clauses = [
+  { text = "虛構金鑰不外傳", task = "UL-081", proof = [] },
+  { text = "舊提交綠燈、衝突與失敗 CI 都不能放行", task = "UL-081", proof = [] },
+]
 to = ["UL-081"]
 relation = "缺失"
 note = "與原案 065 合併補為 UL-081。"
@@ -845,6 +1153,11 @@ title = "演練本機部署與回復"
 package = "M6b　自動改版、部署與公開"
 goal = "留可恢復備份，先小範圍部署，再以健康與重演檢查決定切換。"
 accept = "故障版本能回到已知合格版，保留事件，舊資料沒有被新版污染。"
+clauses = [
+  { text = "故障版本能回到已知合格版", task = "UL-081", proof = [] },
+  { text = "保留事件", task = "UL-081", proof = [] },
+  { text = "舊資料沒有被新版污染", task = "UL-081", proof = [] },
+]
 to = ["UL-081"]
 relation = "缺失"
 note = "與原案 064 合併補為 UL-081。"
@@ -858,7 +1171,12 @@ title = "驗收自主研究發布"
 package = "M6b　自動改版、部署與公開"
 goal = "從允許清單重建研究包，測試重演、隱私、來源、重複發布與撤回，逐項啟用合格流程。"
 accept = "測試發布可重建且不洩漏資料，未過只阻擋該動作。公開成果要能更正與追溯。"
-to = ["UL-082"]
+clauses = [
+  { text = "測試發布可重建且不洩漏資料", task = "UL-082", proof = [] },
+  { text = "未過只阻擋該動作", task = "UL-082", proof = [] },
+  { text = "公開成果要能更正與追溯", task = "UL-082", proof = [] },
+]
+to = ["UL-061", "UL-082"]
 relation = "缺失"
 note = "隱私反例在 UL-061，研究包重建、重複發布與撤回補為 UL-082。"
 code = []
@@ -871,7 +1189,12 @@ title = "完成故障與換機演練"
 package = "M6c　長測與換機"
 goal = "測強制結束、休眠、斷網、損壞、容量不足和異機或乾淨環境備份還原。"
 accept = "原始索引與共同前綴一致，無重複提交或扣款。未做實體換機要明列限制。"
-to = ["UL-060", "UL-061"]
+clauses = [
+  { text = "原始索引與共同前綴一致", task = "UL-061", proof = [] },
+  { text = "無重複提交或扣款", task = "UL-080", proof = [] },
+  { text = "未做實體換機要明列限制", task = "UL-061", proof = [] },
+]
+to = ["UL-060", "UL-061", "UL-080"]
 relation = "拆分"
 note = "故障在 UL-060，換機還原在 UL-061。"
 code = []
@@ -884,6 +1207,12 @@ title = "通過 24 小時離線測試"
 package = "M6c　長測與換機"
 goal = "以實際時間記錄實算、讓步、停機、異常、峰值與重演差異。"
 accept = "完整 24 小時報告符合預登記門檻，無靜默遺失。失敗修正後重驗，不能用加速模擬代替。"
+clauses = [
+  { text = "完整 24 小時報告符合預登記門檻", task = "UL-062", proof = [] },
+  { text = "無靜默遺失", task = "UL-062", proof = [] },
+  { text = "失敗修正後重驗", task = "UL-062", proof = [] },
+  { text = "不能用加速模擬代替", task = "UL-062", proof = [] },
+]
 to = ["UL-062"]
 relation = "對應"
 note = ""
@@ -897,6 +1226,12 @@ title = "通過 7 天日常測試"
 package = "M6c　長測與換機"
 goal = "在平常使用情境運作，檢查資源、模型退回、資料增長、帳本與前景影響。"
 accept = "連續觀察 7 天，列出實際停機。換空白對話可從 Git 與本機證據接手。未達標項目重驗。"
+clauses = [
+  { text = "連續觀察 7 天", task = "UL-064", proof = [] },
+  { text = "列出實際停機", task = "UL-064", proof = [] },
+  { text = "換空白對話可從 Git 與本機證據接手", task = "UL-064", proof = [] },
+  { text = "未達標項目重驗", task = "UL-064", proof = [] },
+]
 to = ["UL-064"]
 relation = "對應"
 note = "新表在 24 小時與 7 天之間加入 72 小時，之後加入 30 天。"
@@ -910,6 +1245,10 @@ title = "完成自研語料清單"
 package = "L0–L1　語料、詞表與微型模型"
 goal = "承接 M1 來源登錄，分開一般語料、科研、合成練習、外來產物與盲測，去重後分組切分。"
 accept = "可追查來源和撤回影響，最終從零基準排除外部教師與來源不明資料。"
+clauses = [
+  { text = "可追查來源和撤回影響", task = "UL-066", proof = [] },
+  { text = "最終從零基準排除外部教師與來源不明資料", task = "UL-066", proof = [] },
+]
 to = ["UL-066"]
 relation = "對應"
 note = ""
@@ -923,7 +1262,12 @@ title = "建立可逆編碼與自有詞表"
 package = "L0–L1　語料、詞表與微型模型"
 goal = "在訓練組建立位元組或自研分詞，測繁中、英文、罕見字與數值。"
 accept = "往返無失真，詞表指紋可重建，持出集不參與建立。"
-to = ["UL-067"]
+clauses = [
+  { text = "往返無失真", task = "UL-067", proof = [] },
+  { text = "詞表指紋可重建", task = "UL-067", proof = [] },
+  { text = "持出集不參與建立", task = "UL-066", proof = [] },
+]
+to = ["UL-066", "UL-067"]
 relation = "對應"
 note = ""
 code = []
@@ -936,6 +1280,11 @@ title = "量測可負擔的訓練規模"
 package = "L0–L1　語料、詞表與微型模型"
 goal = "用極小批次估計吞吐、記憶體、檢查點、閒置時間與費用，選下一個能執行的規模。"
 accept = "列資源假設與上限。超出能力先縮小，不假設一定能訓練大型模型。"
+clauses = [
+  { text = "列資源假設與上限", task = "UL-068", proof = [] },
+  { text = "超出能力先縮小", task = "UL-068", proof = [] },
+  { text = "不假設一定能訓練大型模型", task = "UL-068", proof = [] },
+]
 to = ["UL-068"]
 relation = "合併"
 note = "與原案 073、074 合併。現行表原先漏列規模量測，已補進驗收。"
@@ -949,6 +1298,11 @@ title = "從隨機初始化訓練微型模型"
 package = "L0–L1　語料、詞表與微型模型"
 goal = "自建因果序列模型、損失、更新流程、取樣與停止機制。"
 accept = "極小樣本可刻意記住。改未來 token 不影響較早輸出，梯度與數值穩定。"
+clauses = [
+  { text = "極小樣本可刻意記住", task = "UL-068", proof = [] },
+  { text = "改未來 token 不影響較早輸出", task = "UL-068", proof = [] },
+  { text = "梯度與數值穩定", task = "UL-068", proof = [] },
+]
 to = ["UL-068"]
 relation = "合併"
 note = "與原案 072、074 合併。"
@@ -962,6 +1316,11 @@ title = "驗證斷點與從頭重建"
 package = "L0–L1　語料、詞表與微型模型"
 goal = "保存初始參數、詞表、批次、最佳化、亂數、學習率與環境。"
 accept = "比較續訓與未中斷下一批，滿足聲明的重現等級。無第三方權重。"
+clauses = [
+  { text = "比較續訓與未中斷下一批", task = "UL-068", proof = [] },
+  { text = "滿足聲明的重現等級", task = "UL-068", proof = [] },
+  { text = "無第三方權重", task = "UL-068", proof = [] },
+]
 to = ["UL-068"]
 relation = "合併"
 note = "與原案 072、073 合併。"
@@ -975,6 +1334,10 @@ title = "設計首個自主架構假說"
 package = "L2–L3　原創架構實驗與通用能力"
 goal = "規格化嵌入、位置、序列、記憶與輸出，提出長期事件記憶能否增加有效反例的問題。"
 accept = "可畫出張量形狀、資料流、成本和可推翻條件，清楚區分沿用方法與新猜想。"
+clauses = [
+  { text = "可畫出張量形狀、資料流、成本和可推翻條件", task = "UL-083", proof = [] },
+  { text = "清楚區分沿用方法與新猜想", task = "UL-083", proof = [] },
+]
 to = ["UL-083"]
 relation = "缺失"
 note = "與原案 076 合併補為 UL-083。"
@@ -988,6 +1351,10 @@ title = "執行等成本消融"
 package = "L2–L3　原創架構實驗與通用能力"
 goal = "比較移除長記憶、打亂檢索、短狀態、完整候選，核對每位元組損失與實際成本。"
 accept = "若打亂記憶無影響則撤回相關主張，沒有優勢保留簡單版。"
+clauses = [
+  { text = "若打亂記憶無影響則撤回相關主張", task = "UL-083", proof = [] },
+  { text = "沒有優勢保留簡單版", task = "UL-083", proof = [] },
+]
 to = ["UL-083"]
 relation = "缺失"
 note = "與原案 075 合併補為 UL-083。"
@@ -1001,6 +1368,10 @@ title = "凍結通用能力評估"
 package = "L2–L3　原創架構實驗與通用能力"
 goal = "建立繁中與英文新題、至少三個非宇宙領域、跨格式及未知題，從開發集設定絕對合格線。"
 accept = "閱讀、摘要、多輪、推理、程式及新規則都有對照，保留兩批新盲測資料。"
+clauses = [
+  { text = "閱讀、摘要、多輪、推理、程式及新規則都有對照", task = "UL-084", proof = [] },
+  { text = "保留兩批新盲測資料", task = "UL-084", proof = [] },
+]
 to = ["UL-084"]
 relation = "缺失"
 note = "評估題組須在訓練前凍結，現行表原先把它放在訓練後，補為 UL-084。"
@@ -1014,7 +1385,11 @@ title = "分階段訓練通用語言模型"
 package = "L2–L3　原創架構實驗與通用能力"
 goal = "用合規來源進行預訓練與指令學習，每次只擴大一個因素，追蹤損失與舊能力。"
 accept = "保留實際成本與檢查點。發散、遺忘或無持出改善時可停下回退。"
-to = ["UL-069"]
+clauses = [
+  { text = "保留實際成本與檢查點", task = "UL-069", proof = [] },
+  { text = "發散、遺忘或無持出改善時可停下回退", task = "UL-069", proof = [] },
+]
+to = ["UL-068", "UL-069"]
 relation = "對應"
 note = ""
 code = []
@@ -1027,7 +1402,12 @@ title = "驗收 L3 跨領域能力"
 package = "L2–L3　原創架構實驗與通用能力"
 goal = "移除宇宙專用模組分項測試，加入無答案、假前提及干擾手冊。"
 accept = "兩批獨立面板各必要領域都達標，無重大證據捏造和資料洩漏。不足時停在試驗版。"
-to = ["UL-070"]
+clauses = [
+  { text = "兩批獨立面板各必要領域都達標", task = "UL-070", proof = [] },
+  { text = "無重大證據捏造和資料洩漏", task = "UL-070", proof = [] },
+  { text = "不足時停在試驗版", task = "UL-070", proof = [] },
+]
+to = ["UL-070", "UL-084"]
 relation = "對應"
 note = ""
 code = []
@@ -1040,6 +1420,10 @@ title = "接入自研語言與研究模組"
 package = "L4–L5　整合、重建與 R6 最終驗收"
 goal = "整合自研記憶、觀測編碼、規劃、反證、工程、語言和驗證，逐項替換外部元件。"
 accept = "能從輸入到報告追查全部必要模組、資料與權重來源，與 R5 同成本對照。"
+clauses = [
+  { text = "能從輸入到報告追查全部必要模組、資料與權重來源", task = "UL-071", proof = [] },
+  { text = "與 R5 同成本對照", task = "UL-071", proof = [] },
+]
 to = ["UL-071"]
 relation = "對應"
 note = ""
@@ -1053,6 +1437,11 @@ title = "在乾淨環境重建"
 package = "L4–L5　整合、重建與 R6 最終驗收"
 goal = "依清單重建小型訓練與正式推論，核對依賴、版本、檔案來源和停止機制。"
 accept = "未再次全量訓練需明列。移除必要元件應明確報錯或標降級，不得暗用第三方替代。"
+clauses = [
+  { text = "未再次全量訓練需明列", task = "UL-072", proof = [] },
+  { text = "移除必要元件應明確報錯或標降級", task = "UL-072", proof = [] },
+  { text = "不得暗用第三方替代", task = "UL-072", proof = [] },
+]
 to = ["UL-061", "UL-072"]
 relation = "拆分"
 note = "乾淨重建在 UL-061，無外來權重的重建在 UL-072。"
@@ -1066,6 +1455,10 @@ title = "完成 R6 斷網雙案例"
 package = "L4–L5　整合、重建與 R6 最終驗收"
 goal = "停用外部帳號、網路、推論端點及第三方權重，使用未見問題測一次成功、一次反證或證據不足。"
 accept = "兩輪皆能自研完成、重算數字、保留反例與繁中交接。載入清單證明無隱性外來權重。"
+clauses = [
+  { text = "兩輪皆能自研完成、重算數字、保留反例與繁中交接", task = "UL-072", proof = [] },
+  { text = "載入清單證明無隱性外來權重", task = "UL-072", proof = [] },
+]
 to = ["UL-072"]
 relation = "合併"
 note = "與原案 083 合併。現行表原先漏列一次成功與一次反證，已補進驗收。"
@@ -1079,6 +1472,13 @@ title = "驗收整套自研平台"
 package = "L4–L5　整合、重建與 R6 最終驗收"
 goal = "使用最終整合版重驗 M6 受影響項目，核對 R0–R6、L0–L5、32 項缺口、退回與公開證據包。"
 accept = "所有必要能力有證據才標 R6。若仍有依賴，列缺口與最近合格版。通過後選一個新研究問題，開始下一輪。"
+clauses = [
+  { text = "所有必要能力有證據才標 R6", task = "UL-072", proof = [] },
+  { text = "若仍有依賴", task = "UL-072", proof = [] },
+  { text = "列缺口與最近合格版", task = "UL-072", proof = [] },
+  { text = "通過後選一個新研究問題", task = "UL-072", proof = [] },
+  { text = "開始下一輪", task = "UL-072", proof = [] },
+]
 to = ["UL-072"]
 relation = "合併"
 note = "與原案 082 合併。"

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from tools import tasks as T
+from tools import ci, tasks as T
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRESS = (ROOT / "docs/PROGRESS.md").read_text(encoding="utf-8")
@@ -16,6 +16,38 @@ def rows():
 
 def row(tasks, name):
     return next(t for t in tasks if t["id"] == name)
+
+
+def test_done_needs_a_covering_ci_run_and_main():
+    tasks = rows()
+    with pytest.raises(ValueError, match="UL-001: done without a passing CI run"):
+        T.check(tasks, PROGRESS, COVERAGE, tested=lambda t: False)
+    with pytest.raises(ValueError, match="UL-039: done before its commits reached main"):
+        T.check(tasks, PROGRESS, COVERAGE, integrated=lambda t: t["id"] != "UL-039")
+
+
+def test_ci_run_counts_only_when_it_contains_the_work():
+    #   a - b - d (merge)      c is on another branch
+    #    \- c -/
+    a, b, c, d = ("a" * 40, "b" * 40, "c" * 40, "d" * 40)
+    past = ci.History(f"{d} {b} {c}\n{c} {a}\n{b} {a}\n{a}")
+    runs = [dict(databaseId=n, headSha=s, createdAt=str(n)) for n, s in enumerate((a, b, d, "e" * 40))]
+    task = lambda *commits: dict(id="UL-001", commit=list(commits))
+    pick = lambda *commits: ci.choose([task(*commits)], runs, past).get("UL-001", {}).get("run")
+    assert (pick(a), pick(b), pick(c), pick(b, c)) == (0, 1, 2, 2)
+    assert pick() is None and pick("f" * 40) is None
+    assert ci.covered(task(a[:7]), {"UL-001": dict(commit=b)}, past)
+    assert not ci.covered(task(c[:7]), {"UL-001": dict(commit=b)}, past)  # Tested, but without the work.
+    assert not ci.covered(task(a), {}, past)
+
+
+def test_steps_are_read_from_files_and_git_not_from_the_status():
+    task = dict(row(rows(), "UL-083"), status="done", commit=["0" * 7])
+    steps = dict(T.progress_of(task, ci.git, {}, ci.History(""), None))
+    assert steps["已設計"] and steps["已驗收"]
+    assert not any(steps[k] for k in ("已有測試", "已提交", "CI 通過", "已整合到 main"))
+    assert T.named_files("lab/exp005.py、exp005_analysis.py，公開表 005.md") == [
+        "lab/exp005.py", "lab/exp005_analysis.py", "lab/005.md"]
 
 
 def test_current_list_is_complete():
