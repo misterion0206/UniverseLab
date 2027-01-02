@@ -16,7 +16,8 @@ from . import batch, exp004, panels, worlds
 from .sampler import draw
 from reference import volume_reference as ref
 
-COLUMNS = ("key", "rule", "level", "seed", "world", "first_repeat", "entry", "period")
+COLUMNS = ("key", "rule", "level", "seed", "first_repeat", "entry", "period")
+ANSWER = COLUMNS[4:]
 STARTS = dict(open=2026125101, P1=2026125102, P2=2026125103)
 END = exp004.END
 
@@ -54,10 +55,12 @@ def make(side, count, output):
         raise PermissionError(f"Open {side} for a committed design first")
     writer = csv.DictWriter(output, COLUMNS, lineterminator="\n")
     writer.writeheader()
-    for n, case in enumerate(cases(side, count)):
-        world = exp004.world(case)
-        found = first_return(worlds.replay(worlds.law(world), END))
-        writer.writerow(dict(case, world=world.world_id, **dict(zip(COLUMNS[5:], found or ("", "", "")))))
+    drawn = cases(side, count)
+    if side == "open":
+        panels.for_choice(c["rule"] for c in drawn)
+    for n, case in enumerate(drawn):
+        found = first_return(worlds.replay(worlds.law(exp004.world(case)), END))
+        writer.writerow(dict(case, **dict(zip(ANSWER, found or ("", "", "")))))
         rest(n)
 
 
@@ -87,7 +90,7 @@ if __name__ == "__main__":
             lines = list(csv.DictReader(file))[int(args[2])::int(args[1])]
         wrong = []
         for n, line in enumerate(lines):
-            if again(line) != [line[c] for c in COLUMNS[5:]]:
+            if again(line) != [line[c] for c in ANSWER]:
                 wrong.append(line["key"])
             rest(n)
         out = dict(checked=len(lines), wrong=wrong)

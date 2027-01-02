@@ -51,7 +51,7 @@ class WhatAPredictorMaySeeTests(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(out.getvalue())))
         self.assertEqual(len(rows), 3)
         for row in rows:                       # Two implementations give the same answer.
-            self.assertEqual(early_data.again(row), [row[c] for c in early_data.COLUMNS[5:]])
+            self.assertEqual(early_data.again(row), [row[c] for c in early_data.ANSWER])
 
 
 class LearnerTests(unittest.TestCase):
@@ -85,7 +85,7 @@ class LearnerTests(unittest.TestCase):
         plain = early.loss(early.base_rate(self.x, y)(self.x), y)
         for name in ("logistic", "nearest", "trees"):
             fit, choices = early.OPPONENTS[name]
-            p = (fit(self.x, y, 5) if name == "trees" else fit(self.x, y, choices[0]))(self.x)
+            p = (fit(self.x, y, (5, 3)) if name == "trees" else fit(self.x, y, choices[0]))(self.x)
             self.assertTrue(((p >= 0) & (p <= 1)).all())
             self.assertLess(early.loss(p, y), plain)
 

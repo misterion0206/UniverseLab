@@ -75,6 +75,8 @@ def examples(which):
     for name in OPEN if which in ("train", "develop") else (f"early/{which}.csv",):
         with open(DOCS / name, encoding="utf-8", newline="") as file:
             lines = [r for r in csv.DictReader(file) if r.get("status", "done") == "done" and part(r["rule"]) == which]
+        if which in ("train", "develop"):
+            panels.for_choice(r["rule"] for r in lines)
         for row in lines:
             first = int(row["first_repeat"]) if row["first_repeat"] else None
             states = start(row)
@@ -142,28 +144,30 @@ def nearest(x, y, k=15):
     return guess
 
 
-def trees(x, y, rounds=100, depth=3, rate=.1, leaf=10):
-    """Boosted trees on log loss, written here. Splits are tried at up to 16 quantiles of a column."""
+def trees(x, y, setting=(100, 3), rate=.1, leaf=10):
+    """Boosted trees on log loss, written here. Splits are tried at up to 15 quantiles of a column."""
+    rounds, depth = setting
     edges = [np.unique(np.quantile(c, np.linspace(0, 1, 17)[1:-1])) for c in x.T]
+    width = 16
+    place = np.stack([np.searchsorted(e, c, "left") for e, c in zip(edges, x.T)], 1)    # x <= edge k when place <= k.
+    place += width * np.arange(x.shape[1])
+    valid = np.stack([np.arange(width) < len(e) for e in edges])
+
+    def table(rows, weight):
+        flat = np.bincount(place[rows].ravel(), np.repeat(weight, x.shape[1]), width * x.shape[1])
+        return flat.reshape(-1, width).cumsum(1)
 
     def grow(rows, slope, bend, left):
-        value = slope[rows].sum() / (bend[rows].sum() + 1)
-        best = (1e-6, None, None)
+        G, H = slope[rows].sum(), bend[rows].sum()
         if left:
-            for c, cuts in enumerate(edges):
-                for cut in cuts:
-                    m = x[rows, c] <= cut
-                    if leaf <= m.sum() <= len(rows) - leaf:
-                        g, h = slope[rows][m], bend[rows][m]
-                        G, H = slope[rows].sum(), bend[rows].sum()
-                        gain = (g.sum() ** 2 / (h.sum() + 1) + (G - g.sum()) ** 2 / (H - h.sum() + 1)
-                                - G ** 2 / (H + 1))
-                        if gain > best[0]:
-                            best = gain, c, cut
-        if best[1] is None:
-            return value
-        m = x[rows, best[1]] <= best[2]
-        return best[1], best[2], grow(rows[m], slope, bend, left - 1), grow(rows[~m], slope, bend, left - 1)
+            g, h, n = (table(rows, w) for w in (slope[rows], bend[rows], np.ones(len(rows))))
+            gain = g ** 2 / (h + 1) + (G - g) ** 2 / (H - h + 1) - G ** 2 / (H + 1)
+            gain[~valid | (n < leaf) | (n > len(rows) - leaf)] = 0
+            c, k = divmod(int(gain.argmax()), width)
+            if gain[c, k] > 1e-6:
+                m = x[rows, c] <= edges[c][k]
+                return c, edges[c][k], *(grow(rows[part], slope, bend, left - 1) for part in (m, ~m))
+        return G / (H + 1)
 
     def read(tree, z):
         if not isinstance(tree, tuple):
@@ -181,7 +185,7 @@ def trees(x, y, rounds=100, depth=3, rate=.1, leaf=10):
 
 OPPONENTS = {"base rate": (base_rate, (None,)), "fixed rule": (fixed_rule, (None,)),
              "logistic": (logistic, (.3, 1, 3, 10, 30, 100, 300)), "nearest": (nearest, (5, 10, 15, 25, 50)),
-             "trees": (trees, (25, 50, 100))}
+             "trees": (trees, [(n, d) for d in (2, 3, 4, 5) for n in (50, 100, 200)])}
 
 
 def loss(p, y):

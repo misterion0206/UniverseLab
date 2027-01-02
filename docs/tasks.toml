@@ -558,8 +558,8 @@ accept = "能分開全靜止、短長週期、平移、等密度打亂與隨機�
 falsify = "描述器把等密度打亂排得和有結構者一樣高，或把平移當成新類別"
 budget = "校準 600 CPU 秒內"
 tests = "tests/test_descriptors.py、tests/test_descriptors2.py、tests/test_world_measure.py"
-result = "第三版通過三項固定條件：150 個世界搬亂格子後 0 次誤認。有結構在抽籤規則中占 83%，只能當門檻"
-next = "交給沒有參與設計者覆核"
+result = "第三版通過三項固定條件，獨立覆核重現全部數字。搬亂對照幾乎必過，有結構只能當門檻，不得支持發現"
+next = "CI 通過並整合後驗收"
 commit = []
 
 [[task]]
@@ -576,8 +576,8 @@ accept = "在已知滑翔體與獨立雜訊上方向正確，替代資料給出�
 falsify = "打亂時間後指標不下降"
 budget = "校準 600 CPU 秒內"
 tests = "tests/test_transfer.py、tests/test_transfer2.py"
-result = "追蹤與方向正確，獨立雜訊接近零。第二版第 5 項未通過（3／50），不用於選擇，只作描述"
-next = "待 UL-044 第三版通過後判斷是否改用介入量測"
+result = "追蹤與方向正確，獨立雜訊接近零。第二版第 5 項未通過（3／50），只作描述，不用於選擇"
+next = "CI 通過並整合後驗收，使用限制寫在結果頁"
 commit = []
 
 [[task]]
@@ -594,8 +594,8 @@ accept = "依規則整組分割，選擇器無法讀到持出答案。各族抽�
 falsify = "同一規則或種子同時出現在兩側"
 budget = "文件與測試"
 tests = "tests/test_panels.py"
-result = "分邊、開啟紀錄、退役與抽查規則已寫成程式，六個面板都未開啟"
-next = "覆核並等 UL-044 驗收"
+result = "分邊、單次開啟、退役與抽查規則已寫成程式。獨立覆核的七個漏洞都已修正，六個面板都未開啟"
+next = "CI 通過並整合後驗收"
 commit = []
 
 [[task]]

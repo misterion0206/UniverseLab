@@ -17,6 +17,7 @@ class SplitTests(unittest.TestCase):
         self.assertNotEqual(P.family("B3/S23"), P.family("3D:B3/S2,3"))
         self.assertNotEqual(P.family("B3/S23"), P.family("B36/S23"))
         self.assertEqual(P.family((35038, 59589)), P.family((35499, 59999)))
+        self.assertEqual(P.family("G:B3,9/S2,3"), "G:3,9/2,3")                 # Nine neighbours exist on graphs only.
         for bad in ("B9/S", "3D:B27/S", "life"):
             with self.assertRaises(ValueError):
                 P.family(bad)
@@ -35,6 +36,7 @@ class SplitTests(unittest.TestCase):
             self.assertTrue(all(P.family(r) in P.exposed() for r in rules), name)
             for side in P.PANELS:
                 self.assertEqual(P.unseen(rules, side), [])
+        self.assertIn(P.family("B7/S012347"), P.exposed())                       # Run by a test only.
 
     def test_a_selector_cannot_ask_for_a_held_out_rule(self):
         rules = [f"B{n}/S{m}" for n in range(1, 9) for m in range(9)]
@@ -51,21 +53,32 @@ class OpeningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             (root / "docs/panels").mkdir(parents=True)
+            page = "docs/design.md"
             git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a],
                                             cwd=root, check=True, capture_output=True)
             git("init", "-q")
-            (root / "design.md").write_text("fixed\n", encoding="utf-8")
-            with self.assertRaises(PermissionError):
-                P.open_panel("P1", "UL-000", "design.md", root)          # Not committed.
+            (root / page).write_text("UL-000 uses P1\n", encoding="utf-8")
+            (root / "docs/other.md").write_text("nothing\n", encoding="utf-8")
+
+            def refused(panel="P1", task="UL-000", design=page):
+                with self.assertRaises(PermissionError):
+                    P.open_panel(panel, task, design, root)
+            refused()                                                     # Not committed.
             git("add", "-A"), git("commit", "-qm", "design")
-            (root / "design.md").write_text("changed\n", encoding="utf-8")
-            with self.assertRaises(PermissionError):
-                P.open_panel("P1", "UL-000", "design.md", root)          # Changed since.
-            (root / "design.md").write_text("fixed\n", encoding="utf-8")
-            P.open_panel("P1", "UL-000", "design.md", root)
+            (root / page).write_text("UL-000 uses P1, changed\n", encoding="utf-8")
+            refused()                                                     # Changed since.
+            (root / page).write_text("UL-000 uses P1\n", encoding="utf-8")
+            refused(panel="P2"), refused(task='say "x"'), refused(design="docs/other.md")
+            lock = root / (P.RECORD + ".lock")
+            lock.touch()
+            refused()                                                     # Someone else is opening.
+            lock.unlink()
+            P.open_panel("P1", "UL-000", page, root)
             self.assertNotIn("P1", P.sealed(root))
-            with self.assertRaises(PermissionError):
-                P.open_panel("P1", "UL-001", "design.md", root)          # Retired.
+            refused()                                                     # Retired.
+            git("add", "-A"), git("commit", "-qm", "opened")
+            (root / P.RECORD).unlink()
+            self.assertNotIn("P1", P.sealed(root))                        # Deleting the record changes nothing.
 
     def test_the_record_names_real_committed_designs(self):
         seen = [o["panel"] for o in P.opened()]

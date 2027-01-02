@@ -11,6 +11,7 @@ import csv
 from functools import lru_cache
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORD = "docs/panels/access.toml"
 PANELS = tuple(f"P{n}" for n in range(1, 7))
 SHARE = 5                 # Percent of all rule families in each held-out panel. The rest is open.
+RULE = re.compile(r"(?<![\w:])((?:3D:|G:)?B[0-9,]*/S[0-9,]*)")
 FIELD_CELL = 500          # Feed and kill within half a thousandth are one family.
 
 
@@ -29,7 +31,9 @@ def family(rule):
     """One name for rules that must stay together.
 
     A rule and its twin with on and off exchanged give mirrored histories on regular networks.
-    The same counts on a 2D grid and on a graph are one law, so the G: mark is dropped.
+    The same counts on a 2D grid and on a graph are one law, so the G: mark is dropped. Names only
+    compare the written rule: two rules of different families can still give the same history when
+    the counts that set them apart never occur.
     A field is given as (feed, kill) in millionths.
     """
     if not isinstance(rule, str):
@@ -42,6 +46,8 @@ def family(rule):
         raise ValueError(f"Unknown rule form: {rule}")
     wide = solid or rule.startswith("G:")
     born, stay = ({int(n) for n in (p.split(",") if wide else p) if n} for p in parts.groups())
+    if rule.startswith("G:") and max(born | stay, default=0) > most:      # Possible on a graph only.
+        return f"G:{','.join(map(str, sorted(born)))}/{','.join(map(str, sorted(stay)))}"
     if any(n > most for n in born | stay):
         raise ValueError(f"Count out of range: {rule}")
     every = range(most + 1)
@@ -70,12 +76,24 @@ def _rules(value):
 
 @lru_cache(maxsize=1)
 def exposed():
-    """Families of every rule in a published panel, calibration, legacy record or descriptor trial."""
+    """Families of every rule in a published panel, calibration, legacy record or descriptor trial,
+    and of every rule written out in the programs, tests and documents.
+
+    The set grows with the project, so a draw of unseen rules can only be repeated at its commit.
+    The drawn table itself is the record.
+    """
     found = {family(r) for r in (*world_controls.ACTIVE, *world_controls.drawn(100))}
+    for folder, kind in (("lab", "*.py"), ("tests", "*.py"), ("reference", "*.py"), ("docs", "*.md")):
+        for path in (ROOT / folder).rglob(kind):
+            for text in RULE.findall(path.read_text(encoding="utf-8")):
+                try:
+                    found.add(family(text))
+                except ValueError:
+                    pass                   # An example of a rule that is refused.
     with open(ROOT / "reference/universe_observations.csv", encoding="utf-8", newline="") as file:
         found |= {family(row["rule"]) for row in csv.DictReader(file) if re.fullmatch(r"B\d*/S\d*", row["rule"])}
     for path in sorted((ROOT / "docs/experiments").glob("*.json")):
-        if re.fullmatch(r"00\d-(panel|calibration)\.json|field-calibration\.json", path.name):
+        if re.fullmatch(r"\d{3}-(panel|calibration)\.json|field-calibration\.json", path.name):
             found |= {family(r) for r in _rules(json.loads(path.read_text(encoding="utf-8")))}
     return frozenset(found)
 
@@ -86,7 +104,10 @@ def opened(root=ROOT):
 
 
 def sealed(root=ROOT):
-    used = {o["panel"] for o in opened(root)}
+    """Panels never opened, now or anywhere in the history. Deleting the record unseals nothing."""
+    log = subprocess.run(["git", "log", "-p", "--format=", "--", RECORD], cwd=root, capture_output=True, text=True,
+                         encoding="utf-8")
+    used = {o["panel"] for o in opened(root)} | set(re.findall(r'^\+panel = "(P\d+)"', log.stdout or "", re.M))
     return [p for p in PANELS if p not in used]
 
 
@@ -105,17 +126,29 @@ def unseen(rules, panel):
 
 
 def open_panel(panel, task, design, root=ROOT):
-    """Open a panel once. Its design page must already be committed exactly as it stands."""
-    if panel not in sealed(root):
-        raise PermissionError(f"{panel} was opened before and cannot be a blind test again")
-    shown = subprocess.run(["git", "show", f"HEAD:{design}"], cwd=root, capture_output=True)
-    page = (root / design).read_bytes().replace(b"\r\n", b"\n")
-    if shown.returncode or shown.stdout.replace(b"\r\n", b"\n") != page:
-        raise PermissionError(f"Commit {design} before opening a panel")
-    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
-    with open(root / RECORD, "a", encoding="utf-8", newline="\n") as file:
-        file.write(f'\n[[opening]]\npanel = "{panel}"\ntask = "{task}"\ndesign = "{design}"\n'
-                   f'sha256 = "{sha256(page).hexdigest()}"\ncommit = "{head}"\n')
+    """Open a panel once. Its design page must name it and already be committed exactly as it stands."""
+    lock = root / (RECORD + ".lock")
+    try:
+        os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+    except FileExistsError:
+        raise PermissionError("Another opening is under way") from None
+    try:
+        if panel not in sealed(root):
+            raise PermissionError(f"{panel} was opened before and cannot be a blind test again")
+        page = (root / design).read_bytes().replace(b"\r\n", b"\n")
+        text = page.decode("utf-8")
+        if not (design.startswith("docs/") and ".." not in design and panel in text and re.fullmatch(r"UL-\d{3}", task)
+                and task in text):
+            raise PermissionError(f"{design} is not a design that names {panel} and {task}")
+        shown = subprocess.run(["git", "show", f"HEAD:{design}"], cwd=root, capture_output=True)
+        if shown.returncode or shown.stdout.replace(b"\r\n", b"\n") != page:
+            raise PermissionError(f"Commit {design} before opening a panel")
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+        with open(root / RECORD, "a", encoding="utf-8", newline="\n") as file:
+            file.write(f'\n[[opening]]\npanel = "{panel}"\ntask = "{task}"\ndesign = {json.dumps(design)}\n'
+                       f'sha256 = "{sha256(page).hexdigest()}"\ncommit = "{head}"\n')
+    finally:
+        lock.unlink()
     return panel
 
 

@@ -1,3 +1,5 @@
+from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
@@ -13,7 +15,7 @@ class ExamTests(unittest.TestCase):
         cls.x = rng.normal(size=(500, 100))
         cls.groups = np.repeat(np.arange(100), 5)
         cls.plain = {n: dict(develop_loss=1, choice=early.OPPONENTS[n][1][0]) for n in E.OPPONENTS}
-        cls.plain["trees"]["choice"] = 3
+        cls.plain["trees"]["choice"] = (3, 3)
         cls.plain["logistic"]["develop_loss"] = .5
 
     def verdict(self, y):
@@ -27,6 +29,24 @@ class ExamTests(unittest.TestCase):
         self.assertFalse(found["verdict"]["better"])
         self.assertEqual(len(found["network"]["each"]), 5)
         self.assertEqual(len({n["sha256"] for n in found["network"]["each"]}), 5)
+
+    def test_a_column_that_holds_the_answer_is_named(self):
+        """Shuffled answers cannot show this. An independent review proved it with this input."""
+        y = (self.x[:, 0] > .2).astype(float)
+        x = self.x.copy()
+        self.assertEqual(E.telling(x[:, 1:], y), [])
+        x[:, 60] = y
+        self.assertIn(60, E.telling(x, y))
+
+    def test_a_changed_program_stops_the_examination(self):
+        with tempfile.TemporaryDirectory() as name:
+            page = Path(name) / "page.md"
+            page.write_text("0" * 64 + "  lab/early.py\n", encoding="utf-8")
+            with self.assertRaises(PermissionError):
+                E.fixed(page)
+            page.write_text("nothing listed\n", encoding="utf-8")
+            with self.assertRaises(PermissionError):
+                E.fixed(page)
 
     def test_interval_moves_whole_families(self):
         gap = np.r_[np.full(50, -1.), np.full(50, 1.)]

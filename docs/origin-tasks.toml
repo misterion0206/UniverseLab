@@ -767,7 +767,7 @@ goal = "分別實作隨機、單一活動率及多尺度多樣性選擇，保留
 accept = "相同候選池能回放每次選擇與拒因，評分器無法讀取答案。"
 clauses = [
   { text = "相同候選池能回放每次選擇與拒因", task = "UL-047", proof = ["tests/test_selection.py::test_reconstruct_dispositions"], missing = "已有部分基礎，承接的任務尚未開始" },
-  { text = "評分器無法讀取答案", task = "UL-046", proof = [] },
+  { text = "評分器無法讀取答案", task = "UL-046", proof = ["tests/test_panels.py::test_a_selector_cannot_ask_for_a_held_out_rule", "tests/test_early.py::test_nothing_after_the_cut_changes_a_feature"] },
 ]
 to = ["UL-046", "UL-047"]
 relation = "合併"

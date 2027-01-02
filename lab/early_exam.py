@@ -3,8 +3,10 @@
 python -m lab.early_exam settings          choose every setting on development rows only
 python -m lab.early_exam test PANEL        use the written settings once on an opened panel
 """
+from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -12,7 +14,9 @@ import numpy as np
 
 from . import batch, early, network
 
-SETTINGS = Path(__file__).resolve().parents[1] / "docs/early/settings.json"
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "docs/early"
+SETTINGS = FOLDER / "settings.json"
 GRID = [(hidden, decay) for hidden in (8, 16, 32) for decay in (.003, .01, .03, .1)]
 TUNING_SEEDS, SEEDS, DRAWS = (101, 102, 103), (1, 2, 3, 4, 5), 2000
 OPPONENTS = ("base rate", "fixed rule", "logistic", "nearest", "trees")
@@ -29,6 +33,25 @@ def choose(train, develop):
     tried = [(float(np.mean([early.loss(network.train(x, y, *g, seed=s)(X), Y) for s in TUNING_SEEDS])), g) for g in GRID]
     out["network"] = dict(zip(("develop_loss", "choice"), min(tried, key=lambda t: t[0])))
     return out
+
+
+def telling(x, y, limit=.995):
+    """Columns that alone rank the answers almost perfectly. A feature that holds the answer does."""
+    out = []
+    for c in range(x.shape[1]):
+        chance = early.score(x[:, c], y)["ranked"] if np.ptp(x[:, c]) else .5
+        if max(chance, 1 - chance) >= limit:
+            out.append(c)
+    return out
+
+
+def fixed(page=FOLDER / "PROTOCOL.md"):
+    """Every file the design page lists must still have its listed SHA-256."""
+    listed = re.findall(r"^([0-9a-f]{64})  (\S+)$", page.read_text(encoding="utf-8"), re.M)
+    changed = [name for digest, name in listed
+               if sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest]
+    if changed or not listed:
+        raise PermissionError(f"Not what the design fixed: {changed or 'no list'}")
 
 
 def losses(p, y):
@@ -77,7 +100,8 @@ def examine(train, test, groups, settings):
     out["verdict"] = dict(
         rival=rival, gap=float(gap.mean()), interval=bounds,
         better=bounds[1] < 0 and all(v < out[rival]["log_loss"] for v in single),
-        leak=min(false) < out["base rate"]["log_loss"] - .01)
+        telling_columns=telling(x, y),
+        broken_training=min(false) < out["base rate"]["log_loss"] - .01)    # Says nothing about leaking features.
     out["rows"] = dict(train=len(y), train_repeated=int(y.sum()), test=len(Y), test_repeated=int(Y.sum()),
                        test_families=len(set(groups)))
     return out
@@ -93,5 +117,7 @@ if __name__ == "__main__":
         SETTINGS.write_text(json.dumps(found, indent=1) + "\n", encoding="ascii", newline="\n")
         print(json.dumps(found, indent=1))
     else:
+        fixed()
         X, Y, G, _ = early.examples(sys.argv[2])
-        print(json.dumps(examine((x, y), (X, Y), G, json.loads(SETTINGS.read_text())), indent=1))
+        with open(FOLDER / f"result-{sys.argv[2]}.json", "x", encoding="ascii", newline="\n") as file:    # Once only.
+            file.write(json.dumps(examine((x, y), (X, Y), G, json.loads(SETTINGS.read_text())), indent=1) + "\n")
